@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Critical Thinking Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident, tactile card table — the Fintellect deck brought to a phone.
+   IDEA: a green felt table where Question Cards are dealt and Option Cards are played from your hand.
+   PICTURE: the cards themselves — Fintellect green Question Cards, five-colour Option Cards, a dark Wild Card.
+   COLOUR and TYPE: felt green field, white cards, Fintellect option inks, one gold accent; Plus Jakarta Sans + Inter.
+   LAYOUT: single phone column (max 480px), stage rail on top, table in the middle, action bar pinned to the bottom. */
+:root{color-scheme:dark;--jk:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--felt:#0d3a2e;--felt2:#165a47;--deep:#082219;--card:#fff;--ink:#11211c;--muted:#5d6f69;--green:#1f5c4a;--gold:#f5c04a;--line:rgba(255,255,255,.14);
+--o0:#c8203a;--o1:#8e1f8e;--o2:#2e3192;--o3:#00a651;--o4:#f04e23;--ok:#14a46c;--bad:#e2475a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 70% at 50% -10%,var(--felt2),var(--felt) 45%,var(--deep));background-attachment:fixed;color:#eef6f2;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1px);background-size:3px 3px;mix-blend-mode:overlay}
+h1,h2,h3,.jk{font-family:var(--jk);margin:0;line-height:1.1;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 0}
+.rail{display:flex;gap:6px;padding:12px 14px 8px;position:sticky;top:0;z-index:20;background:linear-gradient(var(--deep),rgba(8,34,25,.85) 70%,transparent);backdrop-filter:blur(6px)}
+.rail button{flex:1;font-size:11.5px;font-weight:600;padding:7px 2px 6px;border-radius:10px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.45);position:relative;min-height:40px}
+.rail button .n{display:block;font-family:var(--jk);font-size:13px;font-weight:800}
+.rail button.open{color:#fff;background:rgba(255,255,255,.12)}
+.rail button.cur{background:var(--gold);color:#1a1300}
+.rail button.done::after{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:#7ee2b0}
+.rail button.cur::after{background:#1a1300}
+.rail button:disabled{cursor:not-allowed}
+main{flex:1;padding:6px 16px 120px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--deep) 35%)}
+.bar .in{max-width:448px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.btn{min-height:50px;border-radius:14px;padding:0 18px;font-weight:700;font-family:var(--jk);font-size:15.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.pri{background:var(--gold);color:#1a1300;flex:1;box-shadow:0 6px 18px rgba(245,192,74,.25)}
+.sec{background:rgba(255,255,255,.1);color:#fff}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.lbl{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:.01em}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:8px 2px 12px}
+.hd h2{font-size:24px}
+/* generic white card */
+.card{background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -12px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.tri{position:absolute;width:86px;height:86px;background:var(--green);clip-path:polygon(0 0,100% 0,0 100%)}
+.tri.br{right:0;bottom:0;left:auto;top:auto;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.num{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:800 16px var(--jk)}
+.pill{display:inline-block;background:var(--green);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px}
+.brand{font:800 12px var(--jk);color:var(--green)}
+/* lobby */
+.fan{position:relative;height:300px;margin:18px 0 8px}
+.fan>.card{position:absolute;width:168px;height:236px;left:50%;top:22px;transform-origin:50% 120%}
+.fan>.f1{transform:translateX(-50%) rotate(-16deg) translateX(-62px)}
+.fan>.f2{transform:translateX(-50%) rotate(14deg) translateX(62px)}
+.fan>.f0{transform:translateX(-50%);z-index:2;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-8px)}}
+.qfront{padding:52px 10px 14px;text-align:center;height:100%}
+.fan .tri{width:50px;height:50px}.fan .num{width:34px;height:34px;font-size:13px;top:10px;right:10px}.qfront .brand{font-size:10px}
+.qfront h3{color:var(--green);font-size:17px;font-weight:800;margin-bottom:10px}
+.qfront svg{width:92px;height:72px;display:block;margin:0 auto 8px}
+.steps{display:grid;gap:8px;margin:18px 0}
+.steps div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.steps b{width:30px;height:30px;flex:none;border-radius:9px;background:rgba(245,192,74,.16);color:var(--gold);display:grid;place-items:center;font:800 14px var(--jk)}
+.steps span{font-size:14px}.steps small{display:block;color:rgba(255,255,255,.55);font-size:12.5px}
+/* profile */
+.pcard{padding:26px 20px 22px;min-height:360px}
+.pcard h2{font-size:22px;margin:48px 0 6px}
+.pcard p{color:var(--muted);margin:0 0 16px;font-size:14px}
+.chips{display:grid;gap:9px}
+.chip{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid #dde6e2;color:var(--ink);font-size:15px;font-weight:500;min-height:50px;transition:all .15s}
+.chip i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #b8c8c1;position:relative}
+.chip.m i{border-radius:6px}
+.chip.on{border-color:var(--green);background:#eaf4f0}
+.chip.on i{border-color:var(--green);background:var(--green)}
+.chip.on i::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scale .chip{flex-direction:column;justify-content:center;gap:2px;padding:10px 4px;text-align:center;font:800 20px var(--jk)}
+.scale .chip small{font:500 10.5px Inter;color:var(--muted)}
+.scale .chip.on{background:var(--green);color:#fff}.scale .chip.on small{color:#cfe8de}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots i.on{background:var(--gold);width:22px;border-radius:9px}
+/* lectures */
+.screen{aspect-ratio:16/9;background:#06140f;border-radius:16px;overflow:hidden;position:relative;display:grid;place-items:center;border:1px solid var(--line)}
+.screen video{width:100%;height:100%;background:#000}
+.demo{text-align:center;padding:16px}
+.demo .play{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 10px;color:#1a1300}
+.prog{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:12px 0 4px}
+.prog i{display:block;height:100%;background:var(--gold);transition:width .3s linear}
+.lecs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}
+.lec{aspect-ratio:3/4;border-radius:12px;background:#fff;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:8px;font-size:10.5px;font-weight:600;line-height:1.2;text-align:left;position:relative;overflow:hidden}
+.lec b{font:800 18px var(--jk);color:var(--green)}
+.lec.lock{background:rgba(255,255,255,.08);color:rgba(255,255,255,.4)}.lec.lock b{color:rgba(255,255,255,.3)}
+.lec.cur{outline:3px solid var(--gold);outline-offset:2px}
+.lec .tick{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--ok)}
+.lec .tick::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lec svg{width:14px;height:14px}
+.note{font-size:13px;color:rgba(255,255,255,.6)}
+/* case file deck */
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 2px 14px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center}
+.slide .card{border-radius:16px;padding:0}
+.slide img{display:block;width:100%;aspect-ratio:1.4;object-fit:cover;background:#dfe7e4}
+.slide .cap{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px}
+.slide .cap b{font:800 14.5px var(--jk)}
+.slide .cap span{font-size:12px;color:var(--muted);white-space:nowrap}
+.zoomhint{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--green);font-weight:700}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.thumbs button{flex:none;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.08);font:700 12px var(--jk);color:rgba(255,255,255,.6)}
+.thumbs button.seen{background:rgba(255,255,255,.2);color:#fff}
+.thumbs button.on{background:var(--gold);color:#1a1300}
+/* play */
+.pips{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin:2px 0 12px}
+.pips button{height:26px;border-radius:6px;background:rgba(255,255,255,.1);font:700 10px var(--jk);color:rgba(255,255,255,.55)}
+.pips button.ans{background:rgba(126,226,176,.35);color:#fff}
+.pips button.on{background:var(--gold);color:#1a1300}
+.qcard{padding:20px 18px 16px;touch-action:pan-y}
+.qcard .tri{width:70px;height:70px}
+.qcard .num{top:12px;right:12px}
+.qcard .kick{font-size:11.5px;font-weight:700;color:var(--green);margin:6px 0 2px 64px}
+.qcard h2{font-size:21px;margin:4px 0 12px 64px;padding-right:46px;min-height:44px;display:flex;align-items:center}
+.qcard .sc{font-size:14.5px;color:#33433e}
+.qcard .sc ul{margin:6px 0;padding-left:18px}
+.qcard table{border-collapse:collapse;font-size:13px;margin:8px 0;width:100%}
+.qcard td,.qcard th{padding:5px 6px;border-bottom:1px solid #e3ebe7;text-align:right}
+.qcard td:first-child,.qcard th:first-child{text-align:left}
+.ask{margin-top:12px;background:#eaf4f0;border-left:0;border-radius:12px;padding:11px 13px;font-weight:700;color:var(--green);font-size:15px;line-height:1.4}
+.slot{margin-top:12px;border:2px dashed #c9d8d2;border-radius:14px;min-height:62px;display:flex;align-items:center;justify-content:center;color:#8aa098;font-size:13px;font-weight:600;padding:8px 12px;text-align:center}
+.slot.full{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);color:var(--ink);justify-content:flex-start;gap:10px;text-align:left;animation:pop .35s ease}
+.slot .sw{flex:none;width:28px;height:38px;border-radius:6px;background:var(--c)}
+.slot small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+@keyframes pop{0%{transform:scale(.94);opacity:.4}100%{transform:none;opacity:1}}
+.handhd{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}
+.hand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ocard{--c:var(--o0);min-height:162px;padding:34px 12px 34px;text-align:center;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:600;line-height:1.3;color:var(--ink);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,opacity .22s;touch-action:pan-y;user-select:none}
+.ocard:nth-child(odd){transform:rotate(-1.2deg)}.ocard:nth-child(even){transform:rotate(1.2deg)}
+.ocard .t1{position:absolute;right:0;top:0;width:34%;height:44%;background:var(--c);clip-path:polygon(0 0,100% 0,100% 100%)}
+.ocard .t2{position:absolute;left:0;bottom:0;width:24%;height:40%;background:var(--c);clip-path:polygon(0 0,100% 100%,0 100%)}
+.ocard .k{position:absolute;left:10px;top:9px;font-size:9.5px;font-weight:700;color:#333}
+.ocard .qn{position:absolute;right:8px;top:4px;font:800 19px var(--jk);color:#fff}
+.ocard .qn2{position:absolute;left:7px;bottom:4px;font:800 19px var(--jk);color:#fff}
+.ocard .fb{position:absolute;right:10px;bottom:8px;font:800 10.5px var(--jk);color:var(--c)}
+.ocard .tx{position:relative;z-index:1;background:rgba(255,255,255,.9);border-radius:8px;padding:2px 4px}
+.ocard.wild{--c:var(--gold);background:#16241f;color:#fff}
+.ocard.wild .tx{background:none;font:800 15px var(--jk)}
+.ocard.wild .k{color:var(--gold)}.ocard.wild .tx small{display:block;font:500 11px Inter;color:rgba(255,255,255,.6);margin-top:4px}
+.ocard.wild .qn,.ocard.wild .qn2{color:#16241f}
+.hand.has .ocard{opacity:.55}
+.hand .ocard.sel{opacity:1;transform:translateY(-10px) rotate(0) scale(1.03);box-shadow:0 0 0 3px var(--c),0 22px 40px -10px rgba(0,0,0,.6)}
+.hand .ocard.played{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--c)}
+.ocard.fly{transition:transform .38s cubic-bezier(.5,0,.75,0),opacity .38s;transform:translateY(-260px) scale(.4) rotate(-8deg)!important;opacity:0!important}
+.swipehint{font-size:12px;color:rgba(255,255,255,.55);text-align:center;margin-top:12px}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(4,16,12,.92);backdrop-filter:blur(8px);display:flex;flex-direction:column;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.ov .top{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;gap:10px;max-width:480px;width:100%;margin:0 auto}
+.ov .body{flex:1;overflow:auto;padding:0 16px 24px;max-width:480px;width:100%;margin:0 auto}
+.x{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.zoomwrap{flex:1;overflow:auto;touch-action:pan-x pan-y pinch-zoom}
+.zoomwrap img{display:block;width:100%;transition:width .25s}
+.zoomwrap.z img{width:260%}
+.dlg{margin:auto;max-width:360px;width:calc(100% - 32px);padding:24px 20px 18px;text-align:center}
+.dlg h3{font-size:21px;margin-bottom:8px}.dlg p{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+.dlg .row{display:flex;gap:10px}.dlg .sec{background:#eef3f1;color:var(--ink)}
+/* reveal */
+.score{display:flex;align-items:center;gap:18px;padding:20px;margin-bottom:16px}
+.ring{width:96px;height:96px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--p)*1%),#e3ebe7 0)}
+.ring div{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 24px var(--jk);color:var(--green)}
+.score h2{font-size:22px;margin-bottom:4px}.score p{margin:0;color:var(--muted);font-size:13.5px}
+.flips{display:grid;gap:12px}
+.flip{perspective:1200px;text-align:left;width:100%}
+.flip .in{display:grid;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .back{transform:rotateY(180deg)}
+.flip .front{display:flex;align-items:center;gap:14px;padding:16px;min-height:84px;border-left:8px solid var(--green)}
+.flip .front .tri{width:64px;height:64px}
+.flip .front .num{position:static;flex:none;width:40px;height:40px;font-size:14px;background:#fff;color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.flip .front h3{font-size:16.5px;color:var(--ink)}.flip .front small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.flip .back{padding:16px}
+.flip .back h3{font-size:15px;color:var(--green);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.verdict{font:800 11.5px var(--jk);padding:3px 9px;border-radius:99px;color:#fff;white-space:nowrap;align-self:flex-start}
+.verdict.y{background:var(--ok)}.verdict.n{background:var(--bad)}
+.ans{border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px;border-left:5px solid var(--c);background:#f4f7f6}
+.ans small{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.ans b{font-weight:600}
+.tag{font-size:12px;color:var(--muted);margin-top:8px}
+.flip .front .vd{margin-left:auto;width:12px;height:12px;border-radius:50%;flex:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:700px){main{padding-top:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail" id="rail" aria-label="Game stages"></nav>
+  <main id="main"></main>
+</div>
+<div class="bar" id="bar"><div class="in" id="barin"></div></div>
+<div id="layer"></div>
+<script>
+{
+/* ---------- CONTENT ---------- */
+// Lecture videos: put a file path or URL in src (e.g. "videos/lecture1.mp4"). Empty src = demo timer.
+const LECTURES=[
+ {t:"Step Back",d:"Assess the overall business position and what has changed.",src:""},
+ {t:"Recognize Patterns",d:"Spot relationships, trends and contradictions in the evidence.",src:""},
+ {t:"Identify Root Causes",d:"Develop explanations and support each with evidence.",src:""},
+ {t:"Challenge Assumptions",d:"Question beliefs and plans that may no longer hold.",src:""},
+ {t:"Define the Real Problem",d:"Frame the most significant problem that needs a decision.",src:""}];
+const DEMO_SECONDS=8;
+
+const PROFILE=[
+ {q:"Have you received formal training in critical thinking before?",h:"Pick the closest match.",o:["Never","A short workshop (under one day)","A full course or programme","Certified / I train others"]},
+ {q:"How would you rate your critical-thinking skills today?",h:"1 = beginner, 5 = expert.",scale:true,o:["1","2","3","4","5"],lab:["New","","","","Expert"]},
+ {q:"How often do you use data or evidence to make decisions at work?",h:"Think about the last three months.",o:["Rarely","Monthly","Weekly","Daily"]},
+ {q:"Which of these methods have you used?",h:"Select all that apply.",multi:true,o:["5 Whys","Fishbone / root-cause analysis","SWOT analysis","Issue trees / MECE","Business case studies or simulations","None of these"]},
+ {q:"What would you most like to improve?",h:"Your coach will focus on this.",o:["Spotting hidden assumptions","Interpreting evidence and data","Finding root causes","Deciding under uncertainty"]}];
+
+const CASE=["CEO's Message","Company Profile","Product Portfolio & Unit Economics","Product Lineup & Key Takeaways","Historical Sales Performance","Financial Statements","Customer & Competitor Intelligence","Manufacturing & Operations","Market Position & Customer Performance","Management Investigation","Industry News: A Tough Road Ahead","Banking Facilities & Borrowing"];
+
+const Q=[
+{t:"The Retail Expansion",s:"A national retail chain has opened 25 new stores over the past three years. Total sales increased by 30%, customer footfall increased by 18%, average transaction value declined, and sales at existing stores remained almost unchanged. Despite expansion, overall profitability has declined. Management considers the expansion a commercial success.",q:"Which factor should management examine first to determine whether its expansion strategy is creating business value?",o:["Growth in total customer footfall","Brand recognition in new markets","Incremental profitability of new stores","Declining average transaction value","Competitors' retail expansion strategies"],a:2},
+{t:"The Productivity Paradox",s:"A manufacturing company has invested heavily in automation. Production capacity increased by 40%, machine downtime declined, and employee productivity improved. However, finished goods inventory doubled while customer orders remained relatively unchanged. Management is considering further investment in production capacity.",q:"Which factor should primarily influence the decision to invest in additional capacity?",o:["Existing machinery utilization","Employee productivity levels","Technological advancement of competitors","Expected market demand relative to available capacity","Maintenance costs of existing equipment"],a:3},
+{t:"The Talent Migration",s:"A professional services company is experiencing increasing employee resignations. Management believes competitors are attracting employees through higher salaries. However, salaries are broadly competitive, resignations are concentrated in departments with limited career progression, employees receiving promotions rarely resign, and recent salary increases have had little impact on retention.",q:"Which action is most likely to address the underlying problem?",o:["Introduce higher performance bonuses","Redesign career development and progression opportunities","Reduce working hours across departments","Recruit experienced employees from competitors","Increase salaries across all departments"],a:1},
+{t:"The Digital Banking Challenge",s:"A commercial bank has invested substantially in mobile banking. Application downloads have increased, registered digital customers have doubled, and physical branch visits have declined. However, complaints regarding unsuccessful digital transactions have increased, and customers frequently visit branches to resolve these problems.",q:"Which measure would provide the strongest evidence that the digital transformation is achieving its intended purpose?",o:["Number of application downloads","Reduction in physical branch visits","Growth in registered digital customers","Average time spent using the application","Percentage of transactions completed digitally without further assistance"],a:4},
+{t:"The Supplier Dilemma",s:"A consumer goods company purchases a critical raw material from a reliable international supplier. A local supplier offers the same material at a 20% lower price, but its ability to maintain quality at the required production volume has not been tested. Imported material is exposed to currency fluctuations, while production interruptions could result in substantial losses.",q:"Which approach would best support a commercially sound decision?",o:["Qualify the local supplier through testing and gradually transfer purchasing volume based on performance","Retain the international supplier to avoid uncertainty","Immediately switch to the local supplier to reduce costs","Negotiate a long-term fixed-price contract with the international supplier","Increase inventory levels before switching entirely to the local supplier"],a:0},
+{t:"The Changing Consumer",s:"In an emerging economy, GDP growth has slowed, inflation has increased, interest rates remain high, and household incomes have not kept pace with rising prices. Consumer preferences have gradually shifted from luxury-oriented purchases towards essential spending. Although new vehicles offer improved technology and fuel efficiency, overall demand has declined.",q:"Which factor best explains the broad decline in consumers' willingness and ability to purchase new vehicles?",o:["Technological advancement","Expected resale value","Vehicle fuel consumption","Purchasing power","Price competitiveness between brands"],a:3},
+{t:"The Delivery Network",s:"A logistics company receives increasing complaints about late deliveries. The transport manager argues that additional vehicles are needed. The company has collected the following information:<ul><li>Its fleet operates below maximum capacity.</li><li>Drivers frequently wait for consignments to be released.</li><li>Delivery routes vary in complexity.</li><li>Warehouse processing times have increased.</li><li>Some customers receive deliveries ahead of schedule.</li></ul>",q:"Which additional information would be most valuable in determining where delays are having the greatest impact?",o:["Time spent at each stage of the delivery process for late and on-time consignments","Average maintenance expenditure per vehicle","Total number of deliveries completed by each driver","Fleet capacity compared with major competitors","Customer complaints classified by geographic location"],a:0},
+{t:"The Hospital's Operating Challenge",s:"A private hospital operates a specialist outpatient clinic during evening hours. The clinic is financially less profitable than other departments. However, many working patients depend on evening appointments, specialist doctors are available during these hours, and the hospital receives referrals through the clinic. Management proposes closing it to improve overall profitability.",q:"Which factor should receive the greatest consideration before management decides to close the clinic?",o:["The percentage of hospital revenue generated by evening appointments","The salaries paid to specialist doctors","The profitability of competing hospitals","The availability of additional space during daytime hours","The overall financial and patient-service consequences of withdrawing the clinic"],a:4},
+{t:"The Marketing Success Story",s:"A food company launched an expensive digital marketing campaign. During the campaign period, sales increased by 22%. However, the campaign coincided with a festive season, retailers offered promotional discounts, and a major competitor experienced supply shortages. The marketing department attributes the entire sales increase to its campaign.",q:"Which information would provide the strongest evidence of the campaign's actual contribution?",o:["The number of people who viewed the advertisements","The percentage increase in website traffic","Sales performance in comparable markets without the campaign, accounting for seasonal and competitive factors","Customer feedback regarding the advertisements","The marketing campaign's total expenditure"],a:2},
+{t:"The Construction Contract",s:"A construction company has been awarded a commercial project with a strict completion deadline. Management must choose between several contractors. The lowest-priced contractor has limited experience with projects of this complexity. A more expensive contractor has a strong delivery record. The client imposes substantial penalties for delays, and quality failures could damage the company's reputation and future business.",q:"Which criterion should carry the greatest weight when selecting the contractor?",o:["The initial contract price","The expected total project cost, including delivery and quality risks","The contractor's number of permanent employees","The contractor's previous relationship with management","The percentage of work subcontracted to other companies"],a:1},
+{t:"The Regional Performance Review",s:"A national service company evaluates its North and South regional offices using customer complaint resolution rates.<table><tr><th>Complaint type</th><th>North</th><th>South</th></tr><tr><td>Simple complaints resolved</td><td>90%</td><td>95%</td></tr><tr><td>Complex complaints resolved</td><td>60%</td><td>70%</td></tr><tr><td><b>Overall resolution rate</b></td><td><b>84%</b></td><td><b>75%</b></td></tr></table>Management concludes that the North region is performing better and proposes transferring its operating practices to the South region.",q:"Which explanation should management investigate before accepting this conclusion?",o:["Differences in employee compensation between the two regions","Differences in the proportion of simple and complex complaints handled","Differences in regional marketing expenditure","Differences in the total number of employees","Differences in the number of years each region has operated"],a:1},
+{t:"The Technology Investment",s:"An insurance company has sufficient funds for only one major technology project this year. A new AI-based claims platform could improve future competitiveness, but it requires extensive customer data migration. The company's existing systems have unresolved security vulnerabilities, and a new regulatory deadline requires these vulnerabilities to be addressed within six months. Both projects require the same technical specialists.",q:"Which approach represents the most defensible strategic decision?",o:["Prioritize the AI platform because of its long-term growth potential","Divide the available funding equally between both projects","Outsource the AI platform and continue using existing systems","Seek an extension of the regulatory deadline before making a decision","Address mandatory security requirements first and prepare a phased roadmap for the AI platform"],a:4},
+{t:"The Hidden Cost of Quality",s:"A packaged food manufacturer has experienced a gradual increase in minor packaging defects. Most defective products are identified during final inspection and replaced before distribution. Customer complaints remain low, and management considers the situation under control. However, production waste is increasing, quality inspectors are working overtime, and several major retailers are demanding stricter delivery schedules.",q:"Which consequence of continuing the current approach deserves the greatest attention?",o:["Rising internal failure costs and eventual delivery or quality failures as production pressures increase","Higher spending on packaging design","Reduced employee satisfaction among quality inspectors","Increased demand for packaging inspection equipment","Greater difficulty negotiating prices with packaging suppliers"],a:0},
+{t:"The Execution Failure",s:"A distribution company has introduced a new inventory management system. The software has been installed successfully, employees have received training, and departmental managers support the initiative. Three months later, inventory accuracy has not improved. Sales, warehouse and finance departments each believe another department is responsible for updating inventory records. No one is accountable for overall inventory accuracy.",q:"Which action is most likely to improve implementation?",o:["Conduct another company-wide training session","Purchase additional inventory management software","Increase the frequency of management meetings","Assign an accountable process owner, define departmental responsibilities and monitor measurable outcomes","Introduce individual performance bonuses for all system users"],a:3},
+{t:"The Market Entry Decision",s:"A consumer electronics company launched a new product in three cities six months ago. The product received positive reviews, but sales remain below expectations. Further analysis reveals:<ul><li>Sales through demonstration outlets are performing well.</li><li>Sales through conventional retailers remain weak.</li><li>Customers who experience product demonstrations are more likely to purchase.</li><li>The product's price is comparable to competitors.</li><li>Awareness campaigns have generated considerable public interest.</li></ul>Management is considering withdrawing the product from the market.",q:"Which decision is best supported by the available evidence?",o:["Reduce the product's price across all markets","Increase general advertising expenditure","Test a demonstration-led distribution model before deciding whether to withdraw","Withdraw the product and redirect investment towards existing products","Expand conventional retail distribution to improve product availability"],a:2}];
+
+const STAGES=["Profile","Briefing","Case File","Scenario","Reveal"];
+const pad=n=>String(n).padStart(2,"0");
+const $=s=>document.querySelector(s);
+
+/* ---------- STATE ---------- */
+const KEY="ctg-sim-v1";
+const fresh=()=>({stage:-1,unlocked:0,pIdx:0,profile:{},lIdx:0,lProg:[0,0,0,0,0],watched:[0,0,0,0,0],cIdx:0,cSeen:[0],qIdx:0,deals:deal(),picks:Array(15).fill(null),submitted:false,flipped:[]});
+function deal(){return Q.map(()=>{const a=[0,1,2,3,4];for(let i=4;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return [...a.slice(0,3),"N"]})}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let sel=null,timer=null;
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+const correctKey=i=>S.deals[i].includes(Q[i].a)?Q[i].a:"N";
+const isRight=i=>S.picks[i]!==null&&S.picks[i]===correctKey(i);
+const optText=(i,k)=>k==="N"?"None of these":Q[i].o[k];
+const optColor=k=>k==="N"?"#f5c04a":`var(--o${k})`;
+
+/* ---------- RENDER ---------- */
+function go(st){stopDemo();S.stage=st;S.unlocked=Math.max(S.unlocked,st);sel=null;save();render();scrollTo(0,0)}
+function rail(){
+  const r=$("#rail");
+  if(S.stage<0){r.style.display="none";return}
+  r.style.display="";
+  r.innerHTML=STAGES.map((n,i)=>{const open=i<=S.unlocked&&!(i===4&&!S.submitted);
+    return `<button data-act="stage" data-i="${i}" class="${i===S.stage?"cur":""} ${open?"open":""} ${i<S.unlocked||(i===4&&S.submitted)?"done":""}" ${open?"":"disabled"} aria-current="${i===S.stage}"><span class="n">${i+1}</span>${n}</button>`}).join("")}
+function bar(html){$("#barin").innerHTML=html;$("#bar").style.display=html?"":"none"}
+
+function render(){
+  rail();
+  const m=$("#main");
+  [lobby,profile,lectures,caseFile,play,reveal][S.stage+1](m);
+}
+
+function qCardFront(){return `<div class="card qfront"><div class="tri"></div><div class="tri br"></div><div class="num">01</div>
+<h3>CRITICAL THINKING</h3>
+<svg viewBox="0 0 92 72" aria-hidden="true"><g fill="none" stroke="#1f5c4a" stroke-width="2"><circle cx="46" cy="22" r="13" fill="#f5c04a" stroke="none"/><path d="M40 36h12M41 40h10" /><path d="M14 22h8M70 22h8M22 6l5 5M70 6l-5 5"/></g><path d="M24 70c2-14 12-22 22-22s20 8 22 22z" fill="#0f2f4a"/><circle cx="46" cy="40" r="8" fill="#0f2f4a"/></svg>
+<div style="font-size:9px;font-weight:800;color:#11211c;margin-bottom:6px;white-space:nowrap">PRE-SIMULATION SCENARIO</div><span class="pill">Question Card</span>
+<div class="brand" style="position:absolute;left:12px;bottom:10px">Fintellect®</div></div>`}
+
+function lobby(m){
+  const started=S.unlocked>0||S.pIdx>0||Object.keys(S.profile).length;
+  m.innerHTML=`<div style="padding-top:22px"><div class="lbl">Fintellect® · Pre-Simulation Scenario</div>
+<h1 style="font-size:36px;margin-top:6px">Critical Thinking Simulation</h1>
+<div class="fan" aria-hidden="true">
+ <div class="card f1">${miniOpt(0,"Incremental profitability of new stores",1)}</div>
+ <div class="card f2">${miniOpt(3,"Expected market demand relative to available capacity",2)}</div>
+ <div class="card f0">${qCardFront()}</div></div>
+<div class="steps">
+ <div><b>1</b><span>Player Profile<small>5 quick cards about your experience</small></span></div>
+ <div><b>2</b><span>Briefing<small>5 video lectures, unlocked one at a time</small></span></div>
+ <div><b>3</b><span>Case File<small>12 cards on Abacus Motors, Yaramaika</small></span></div>
+ <div><b>4</b><span>Scenario round<small>15 Question Cards — play one Option Card on each</small></span></div>
+ <div><b>5</b><span>Reveal<small>Answer Cards flip to show how you did</small></span></div></div></div>`;
+  bar(started?`<button class="btn sec" data-act="reset">New game</button><button class="btn pri" data-act="resume">Continue</button>`:`<button class="btn pri" data-act="start">Deal me in</button>`);
+}
+function miniOpt(c,txt,n){return `<div class="ocard" style="--c:var(--o${c});height:100%;transform:none"><span class="t1"></span><span class="t2"></span><span class="k">Pre-Simulation</span><span class="qn">${n}</span><span class="qn2">${n}</span><span class="tx">${txt}</span><span class="fb">Fintellect</span></div>`}
+
+function profile(m){
+  const i=S.pIdx,p=PROFILE[i],v=S.profile[i];
+  const chosen=k=>p.multi?(v||[]).includes(k):v===k;
+  const opts=p.scale?`<div class="scale">${p.o.map((o,k)=>`<button class="chip ${chosen(k)?"on":""}" data-act="pick" data-k="${k}" aria-pressed="${chosen(k)}">${o}<small>${p.lab[k]||"&nbsp;"}</small></button>`).join("")}</div>`
+   :`<div class="chips">${p.o.map((o,k)=>`<button class="chip ${p.multi?"m":""} ${chosen(k)?"on":""}" data-act="pick" data-k="${k}" aria-pressed="${chosen(k)}"><i></i>${o}</button>`).join("")}</div>`;
+  m.innerHTML=`<div class="hd"><div><div class="lbl">Stage 1 · Player Profile</div><h2>Profile Card ${i+1} of 5</h2></div></div>
+<div class="card pcard"><div class="tri" style="width:56px;height:56px"></div><div class="num">${pad(i+1)}</div><h2>${p.q}</h2><p>${p.h}</p>${opts}</div>
+<div class="dots">${PROFILE.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>`;
+  const ok=p.multi?(v||[]).length>0:v!==undefined;
+  bar(`<button class="btn sec" data-act="pback" ${i===0?"disabled":""} aria-label="Previous card">Back</button><button class="btn pri" data-act="pnext" ${ok?"":"disabled"}>${i===4?"Finish profile":"Next card"}</button>`);
+}
+
+function lectures(m){
+  const i=S.lIdx,L=LECTURES[i],w=S.watched[i];
+  const canOpen=k=>k===0||S.watched[k-1];
+  m.innerHTML=`<div class="hd"><div><div class="lbl">Stage 2 · Briefing</div><h2>Lecture ${i+1}: ${L.t}</h2></div></div>
+<div class="screen" id="screen">${L.src?`<video id="vid" src="${L.src}" controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>`
+ :`<div class="demo"><button class="play" data-act="demo" aria-label="Play lecture"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button><div class="jk" style="font-weight:700">${w?"Watched — tap to replay":"Tap to play"}</div><div class="note">Video coming soon · ${DEMO_SECONDS}s demo timer stands in for it</div></div>`}</div>
+<div class="prog"><i id="pbar" style="width:${w?100:S.lProg[i]}%"></i></div>
+<div class="note">${L.d} ${w?"<b style='color:#7ee2b0'>Completed.</b>":"Watch to the end to unlock the next lecture."}</div>
+<div class="lecs">${LECTURES.map((l,k)=>`<button class="lec ${canOpen(k)?"":"lock"} ${k===i?"cur":""}" data-act="lec" data-k="${k}" ${canOpen(k)?"":"disabled"} aria-label="Lecture ${k+1} ${l.t}">${S.watched[k]?'<span class="tick"></span>':""}<b>${k+1}</b>${canOpen(k)?l.t:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 10V8a6 6 0 1 1 12 0v2h1v12H5V10zm2 0h8V8a4 4 0 1 0-8 0z"/></svg>'}</button>`).join("")}</div>`;
+  const last=i===4;
+  bar(`<button class="btn sec" data-act="lprev" ${i===0?"disabled":""}>Back</button><button class="btn pri" data-act="lnext" ${w?"":"disabled"}>${last?"Open the Case File":"Next lecture"}</button>`);
+  const v=$("#vid");
+  if(v){let max=w?1e9:0;
+    v.addEventListener("timeupdate",()=>{if(!v.seeking&&v.currentTime>max)max=v.currentTime;if(v.duration){$("#pbar").style.width=(S.watched[i]?100:Math.round(max/v.duration*100))+"%"}});
+    v.addEventListener("seeking",()=>{if(v.currentTime>max+1)v.currentTime=max});
+    v.addEventListener("ended",()=>{S.watched[i]=1;save();render()});}
+}
+function startDemo(){
+  stopDemo();const i=S.lIdx;if(S.watched[i])S.lProg[i]=0;
+  const sc=$("#screen");sc.innerHTML=`<div class="demo"><div class="jk" style="font-size:20px;font-weight:800">${LECTURES[i].t}</div><div class="note" id="tleft">Playing…</div></div>`;
+  timer=setInterval(()=>{S.lProg[i]=Math.min(100,S.lProg[i]+100/(DEMO_SECONDS*4));const b=$("#pbar");if(b)b.style.width=S.lProg[i]+"%";
+    const t=$("#tleft");if(t)t.textContent=Math.ceil((100-S.lProg[i])/100*DEMO_SECONDS)+"s left";
+    if(S.lProg[i]>=100){stopDemo();S.watched[i]=1;save();render()}},250)}
+function stopDemo(){if(timer){clearInterval(timer);timer=null}}
+
+function deckHTML(){return `<div class="deck" id="deck">${CASE.map((t,k)=>`<div class="slide"><div class="card"><button style="display:block;width:100%" data-act="zoom" data-k="${k}" aria-label="Open card ${k+1} full screen"><img src="case/c${pad(k+1)}.jpg" alt="Abacus Motors case card ${k+1}: ${t}" loading="${k<2?"eager":"lazy"}"></button>
+<div class="cap"><div><span>Card ${pad(k+1)} of 12</span><br><b>${t}</b></div><span class="zoomhint">Tap to zoom</span></div></div></div>`).join("")}</div>
+<div class="thumbs" id="thumbs">${CASE.map((_,k)=>`<button data-act="cgo" data-k="${k}" aria-label="Go to card ${k+1}">${k+1}</button>`).join("")}</div>`}
+function bindDeck(onIdx){
+  const d=$("#deck");if(!d)return;
+  const mark=()=>{const k=Math.round(d.scrollLeft/d.clientWidth);S.cIdx=k;if(!S.cSeen.includes(k))S.cSeen.push(k);
+    document.querySelectorAll("#thumbs button").forEach((b,j)=>{b.className=(j===k?"on":"")+(S.cSeen.includes(j)?" seen":"")});save();onIdx&&onIdx()};
+  let t;d.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(mark,80)});
+  requestAnimationFrame(()=>{d.scrollLeft=S.cIdx*d.clientWidth;mark()});
+}
+const cGo=k=>{const d=$("#deck");d&&d.scrollTo({left:k*d.clientWidth,behavior:"smooth"})};
+function caseFile(m){
+  m.innerHTML=`<div class="hd"><div><div class="lbl">Stage 3 · Case File</div><h2>Abacus Motors, Yaramaika</h2></div></div>
+<p class="note" style="margin:-4px 2px 12px">Swipe through all 12 cards. You can reopen the Case File at any time during the scenario round.</p>${deckHTML()}`;
+  const upd=()=>{const all=S.cSeen.length>=12;bar(`<button class="btn sec" data-act="cprev" aria-label="Previous case card">‹</button><button class="btn sec" data-act="cnext" aria-label="Next case card">›</button><button class="btn pri" data-act="todeal" ${all?"":"disabled"}>${all?"Deal the scenario":`Read ${12-S.cSeen.length} more`}</button>`)};
+  upd();bindDeck(upd);
+}
+
+function play(m){
+  const i=S.qIdx,q=Q[i],pick=S.picks[i],hand=S.deals[i],done=S.picks.filter(p=>p!==null).length;
+  m.innerHTML=`<div class="hd" style="margin-bottom:8px"><div><div class="lbl">Stage 4 · Pre-Simulation Scenario</div><h2>${done} of 15 played</h2></div>
+<button class="btn sec" data-act="drawer" style="min-height:44px;font-size:13.5px;padding:0 12px">Case File</button></div>
+<div class="pips">${Q.map((_,k)=>`<button class="${k===i?"on":""} ${S.picks[k]!==null?"ans":""}" data-act="qgo" data-k="${k}" aria-label="Question card ${k+1}${S.picks[k]!==null?", played":""}">${k+1}</button>`).join("")}</div>
+<article class="card qcard" id="qcard"><div class="tri"></div><div class="num">${pad(i+1)}</div>
+<div class="kick">Question Card</div><h2>${q.t}</h2><div class="sc">${q.s}</div><div class="ask">${q.q}</div>
+<div class="slot ${pick!==null?"full":""}" id="slot" style="--c:${pick!==null?optColor(pick):"#ccc"}">${pick!==null?`<span class="sw"></span><div><small>Played card${S.submitted?"":" · tap another card to swap"}</small>${optText(i,pick)}</div>`:"Play an Option Card here"}</div></article>
+<div class="handhd"><div class="jk" style="font-weight:800;font-size:17px">Your hand</div><div class="lbl">Tap a card, then play it</div></div>
+<div class="hand ${sel!==null||pick!==null?"has":""}" id="hand">${hand.map(k=>k==="N"
+ ?`<button class="card ocard wild ${sel==="N"?"sel":""} ${pick==="N"&&sel===null?"played":""}" data-act="sel" data-k="N"><span class="k">Wild Card</span><span class="t1"></span><span class="t2"></span><span class="qn">${i+1}</span><span class="qn2">${i+1}</span><span class="tx">None of these<small>Play if no card in your hand is the best answer</small></span><span class="fb">Fintellect</span></button>`
+ :`<button class="card ocard ${sel===k?"sel":""} ${pick===k&&sel===null?"played":""}" style="--c:var(--o${k})" data-act="sel" data-k="${k}"><span class="t1"></span><span class="t2"></span><span class="k">Pre-Simulation</span><span class="qn">${i+1}</span><span class="qn2">${i+1}</span><span class="tx">${q.o[k]}</span><span class="fb">Fintellect</span></button>`).join("")}</div>
+<p class="swipehint">Swipe a selected card up to play it · swipe the Question Card left or right to move between cards</p>`;
+  playBar();
+  bindSwipes();
+}
+function playBar(){
+  const i=S.qIdx,done=S.picks.filter(p=>p!==null).length,all=done===15;
+  if(S.submitted)bar(`<button class="btn sec" data-act="qprev" ${i===0?"disabled":""} aria-label="Previous question">‹</button><button class="btn sec" data-act="qnext" ${i===14?"disabled":""} aria-label="Next question">›</button><button class="btn pri" data-act="toreveal">Back to Reveal</button>`);
+  else if(sel!==null)bar(`<button class="btn sec" data-act="unsel">Cancel</button><button class="btn pri" data-act="playcard">Play card</button>`);
+  else bar(`<button class="btn sec" data-act="qprev" ${i===0?"disabled":""} aria-label="Previous question">‹</button><button class="btn sec" data-act="qnext" ${i===14?"disabled":""} aria-label="Next question">›</button><button class="btn pri" data-act="submit" ${all?"":"disabled"}>${all?"Submit hand":`Submit (${done}/15)`}</button>`);
+}
+function paintHand(){
+  const pick=S.picks[S.qIdx];
+  document.querySelectorAll("#hand .ocard").forEach(c=>{const v=c.dataset.k==="N"?"N":+c.dataset.k;c.classList.toggle("sel",v===sel);c.classList.toggle("played",sel===null&&v===pick)});
+  $("#hand").classList.toggle("has",sel!==null||pick!==null);playBar();
+}
+function bindSwipes(){
+  const qc=$("#qcard");let sx=null,sy=0;
+  qc.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY});
+  qc.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)moveQ(dx<0?1:-1)});
+  document.querySelectorAll(".ocard").forEach(c=>{let y0=null,x0=0;
+    c.addEventListener("pointerdown",e=>{y0=e.clientY;x0=e.clientX});
+    c.addEventListener("pointerup",e=>{if(y0===null)return;const dy=e.clientY-y0,dx=e.clientX-x0;y0=null;if(dy<-50&&Math.abs(dy)>Math.abs(dx)&&!S.submitted){c.dataset.swiped=1;sel=c.dataset.k==="N"?"N":+c.dataset.k;playCard()}})});
+}
+function moveQ(d){const n=S.qIdx+d;if(n<0||n>14)return;S.qIdx=n;sel=null;save();render();$("#qcard").scrollIntoView({block:"start",behavior:"smooth"})}
+function playCard(){
+  if(sel===null||S.submitted)return;
+  const k=sel,i=S.qIdx,el=document.querySelector(`.ocard[data-k="${k}"]`);
+  buzz();if(el)el.classList.add("fly");
+  setTimeout(()=>{S.picks[i]=k;sel=null;save();
+    const nxt=S.picks.findIndex((p,j)=>p===null&&j>i),any=S.picks.findIndex(p=>p===null);
+    render();$("#slot").scrollIntoView({block:"center",behavior:"smooth"});
+    if(nxt>=0||any>=0)setTimeout(()=>{if(S.stage===3&&S.qIdx===i){S.qIdx=nxt>=0?nxt:any;save();render();scrollTo({top:0,behavior:"smooth"})}},850)},matchMedia("(prefers-reduced-motion:reduce)").matches?0:360);
+}
+
+function reveal(m){
+  const sc=Q.filter((_,i)=>isRight(i)).length,pct=Math.round(sc/15*100);
+  const msg=pct>=80?"Sharp thinking. You read past the surface evidence.":pct>=55?"Solid round. Check the cards you missed for the hidden pattern.":"Good start. Flip each card to see where the evidence pointed.";
+  m.innerHTML=`<div class="hd"><div><div class="lbl">Stage 5 · Reveal</div><h2>Answer Cards</h2></div></div>
+<div class="card score"><div class="ring" style="--p:${pct}"><div>${sc}/15</div></div><div><h2>${pct}% correct</h2><p>${msg}</p></div></div>
+<div class="flips">${Q.map((q,i)=>{const ck=correctKey(i),ok=isRight(i),on=S.flipped.includes(i);
+ return `<button class="flip ${on?"on":""}" data-act="flip" data-k="${i}" aria-expanded="${on}"><div class="in">
+ <div class="face front card"><div class="num">${pad(i+1)}</div><div><h3>${q.t}</h3><small>Answer Card · tap to flip</small></div><span class="vd" style="background:${ok?"var(--ok)":"var(--bad)"}"></span></div>
+ <div class="face back card"><h3><span>${pad(i+1)} · ${q.t}</span><span class="verdict ${ok?"y":"n"}">${ok?"Correct":"Missed"}</span></h3>
+ <div class="ans" style="--c:${optColor(S.picks[i])}"><small>You played</small><b>${optText(i,S.picks[i])}</b></div>
+ ${ok?"":`<div class="ans" style="--c:${optColor(ck)}"><small>Winning card</small><b>${optText(i,ck)}</b></div>`}
+ ${ck==="N"?`<div class="tag">The best answer wasn't in your hand, so the Wild Card won. Best answer: <b>${q.o[q.a]}</b></div>`:""}</div></div></button>`}).join("")}</div>`;
+  bar(`<button class="btn sec" data-act="flipall">${S.flipped.length===15?"Hide all":"Flip all"}</button><button class="btn sec" data-act="review">Review hand</button><button class="btn pri" data-act="again">Play again</button>`);
+}
+
+/* ---------- OVERLAYS ---------- */
+function layer(h){$("#layer").innerHTML=h;document.body.style.overflow=h?"hidden":""}
+function drawer(){layer(`<div class="ov" role="dialog" aria-label="Case File"><div class="top"><div><div class="lbl">Case File</div><h2 style="font-size:20px">Abacus Motors</h2></div><button class="x" data-act="close" aria-label="Close">${X}</button></div><div class="body">${deckHTML()}</div></div>`);bindDeck()}
+function zoom(k){layer(`<div class="ov" role="dialog" aria-label="Case card ${k+1}"><div class="top"><div><div class="lbl">Card ${pad(k+1)} of 12</div><h2 style="font-size:18px">${CASE[k]}</h2></div><div style="display:flex;gap:8px"><button class="x" data-act="zt" aria-label="Zoom in or out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button class="x" data-act="${S.stage===3?"drawer":"close"}" aria-label="Close">${X}</button></div></div><div class="zoomwrap" id="zw"><img src="case/c${pad(k+1)}.jpg" alt="Abacus Motors case card ${k+1}"></div><div class="note" style="text-align:center;padding:8px 16px calc(10px + env(safe-area-inset-bottom))">Double-tap or use the magnifier to zoom, then drag to read</div></div>`);
+  const z=$("#zw");z.addEventListener("dblclick",e=>{const r=z.getBoundingClientRect(),fx=(e.clientX-r.left+z.scrollLeft)/z.scrollWidth,fy=(e.clientY-r.top+z.scrollTop)/z.scrollHeight;z.classList.toggle("z");requestAnimationFrame(()=>{z.scrollLeft=fx*z.scrollWidth-r.width/2;z.scrollTop=fy*z.scrollHeight-r.height/2})})}
+function dialog(t,p,yes,act){layer(`<div class="ov" role="dialog" aria-label="${t}"><div class="card dlg"><h3>${t}</h3><p>${p}</p><div class="row"><button class="btn sec" style="flex:1" data-act="close">Not yet</button><button class="btn pri" data-act="${act}">${yes}</button></div></div></div>`)}
+const X=`<svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4"><path d="M5 5l14 14M19 5L5 19"/></svg>`;
+
+/* ---------- EVENTS ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b||b.disabled)return;
+  const a=b.dataset.act,k=b.dataset.k;
+  const A={
+   start:()=>go(0),resume:()=>go(Math.max(0,S.stage<0?S.unlocked:S.stage)),
+   reset:()=>dialog("Start a new game?","Your profile answers, lecture progress and played cards will be cleared.","New game","doreset"),
+   doreset:()=>{S=fresh();save();layer("");go(0)},
+   stage:()=>go(+b.dataset.i),
+   pick:()=>{const p=PROFILE[S.pIdx],n=+k;
+     if(p.multi){let v=S.profile[S.pIdx]||[];const none=p.o.length-1;
+       if(n===none)v=v.includes(n)?[]:[n];else{v=v.filter(x=>x!==none);v=v.includes(n)?v.filter(x=>x!==n):[...v,n]}
+       S.profile[S.pIdx]=v;save();render()}
+     else{S.profile[S.pIdx]=n;save();render();buzz();if(S.pIdx<4)setTimeout(()=>{if(S.stage===0&&S.profile[S.pIdx]===n){S.pIdx++;save();render()}},380)}},
+   pback:()=>{S.pIdx--;save();render()},
+   pnext:()=>{if(S.pIdx<4){S.pIdx++;save();render()}else go(1)},
+   lec:()=>{stopDemo();S.lIdx=+k;save();render()},demo:startDemo,
+   lprev:()=>{stopDemo();S.lIdx--;save();render()},
+   lnext:()=>{stopDemo();if(S.lIdx<4){S.lIdx++;save();render()}else go(2)},
+   cprev:()=>cGo(Math.max(0,S.cIdx-1)),cnext:()=>cGo(Math.min(11,S.cIdx+1)),cgo:()=>cGo(+k),
+   zoom:()=>zoom(+k),zt:()=>$("#zw").classList.toggle("z"),
+   todeal:()=>go(3),drawer:drawer,close:()=>layer(""),
+   qgo:()=>{S.qIdx=+k;sel=null;save();render()},qprev:()=>moveQ(-1),qnext:()=>moveQ(1),
+   sel:()=>{if(b.dataset.swiped){delete b.dataset.swiped;return}if(S.submitted)return;const v=k==="N"?"N":+k;if(sel===v){playCard();return}sel=v;buzz();paintHand()},
+   unsel:()=>{sel=null;paintHand()},playcard:playCard,
+   submit:()=>dialog("Submit your hand?","All 15 Option Cards will be locked in and the Answer Cards revealed.","Submit hand","dosubmit"),
+   dosubmit:()=>{S.submitted=true;S.unlocked=4;layer("");go(4)},
+   toreveal:()=>go(4),
+   flip:()=>{const n=+k;S.flipped=S.flipped.includes(n)?S.flipped.filter(x=>x!==n):[...S.flipped,n];save();b.classList.toggle("on");b.setAttribute("aria-expanded",S.flipped.includes(n));const fa=document.querySelector('[data-act="flipall"]');if(fa)fa.textContent=S.flipped.length===15?"Hide all":"Flip all"},
+   flipall:()=>{S.flipped=S.flipped.length===15?[]:Q.map((_,i)=>i);save();render()},
+   review:()=>{S.qIdx=0;go(3)},
+   again:()=>dialog("Play the scenario again?","You'll get a fresh deal of Option Cards. Your profile and lectures stay complete.","Deal again","doagain"),
+   doagain:()=>{Object.assign(S,{deals:deal(),picks:Array(15).fill(null),submitted:false,flipped:[],qIdx:0,unlocked:3});layer("");go(3)}};
+  A[a]&&A[a]();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&$("#layer").innerHTML){layer("");return}
+  if(S.stage===3&&!$("#layer").innerHTML){if(e.key==="ArrowRight")moveQ(1);if(e.key==="ArrowLeft")moveQ(-1)}
+  if(S.stage===2){if(e.key==="ArrowRight")cGo(Math.min(11,S.cIdx+1));if(e.key==="ArrowLeft")cGo(Math.max(0,S.cIdx-1))}
+});
+render();
+}
+</script>
+</body>
+</html>
