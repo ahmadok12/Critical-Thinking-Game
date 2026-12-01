@@ -8,34 +8,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, premium, tactile — a deck of widget-like cards on a dark table.
-   IDEA: every screen is a hand of soft-gradient cards you pick up, drag and lay down.
-   PICTURE: rounded gradient cards with white matte 3D objects, glass pills, a deck you are dealt from.
-   COLOUR and TYPE: near-black table, six soft gradient inks, dark pills on light cards; Plus Jakarta Sans + Inter.
+/* VOICE: calm, premium, tactile — a quiet deck of cards on a dark table.
+   IDEA: every screen is a card you flick away or lay down; colour is reserved for what matters.
+   PICTURE: graphite tiles with white matte 3D objects, warm paper Option Cards, a stacked deck behind each card.
+   COLOUR and TYPE: near-black, graphite, warm paper, one gold accent for actions and progress; Plus Jakarta Sans + Inter.
    LAYOUT: phone column (max 480px), glass stage rail, card table in the middle, action pills docked at the bottom. */
 :root{color-scheme:dark;--jk:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
---bg:#0c0d11;--tile:#1b1d22;--tile2:#25272d;--ink:#f3f4f6;--mute:#9a9ea9;--dark:#141519;--gold:#ffc94d;--ok:#3ccf8e;--bad:#ff5d6c;--r:30px}
+--bg:#0c0d11;--tile:#1b1d22;--tile2:#25272d;--ink:#f3f4f6;--mute:#9a9ea9;--dark:#141519;--gold:#f2c55c;--ok:#8fd9ae;--bad:#f08080;--r:30px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:-20% -20% auto;height:70vh;pointer-events:none;background:radial-gradient(50% 50% at 30% 30%,rgba(140,120,255,.10),transparent),radial-gradient(40% 40% at 80% 10%,rgba(60,200,190,.08),transparent)}
+body::before{content:"";position:fixed;inset:-20% -20% auto;height:60vh;pointer-events:none;background:radial-gradient(50% 50% at 50% 20%,rgba(255,255,255,.04),transparent)}
 h1,h2,h3,h4{font-family:var(--jk);margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);position:relative}
 main{flex:1;padding:4px 16px 128px}
 /* gradients (cards) */
-.g-lilac{--c1:#f6d3ff;--c2:#d99cf4;--c3:#b47ae3;--fg:#1d1024}
-.g-teal{--c1:#b6f0ea;--c2:#5ec7c0;--c3:#2b8f8b;--fg:#08201f}
-.g-peri{--c1:#d0d4ff;--c2:#8f97f3;--c3:#5d63d8;--fg:#121433}
-.g-orange{--c1:#ffb37e;--c2:#ff6a33;--c3:#e2441a;--fg:#fff}
-.g-lime{--c1:#e2f2b0;--c2:#a9c96a;--c3:#79a03d;--fg:#15200a}
-.g-blue{--c1:#cfe4fa;--c2:#7eaedf;--c3:#4f7fbb;--fg:#0c1a2b}
-.g-coral{--c1:#ffb2b2;--c2:#ff6474;--c3:#d7304a;--fg:#fff}
-.g-pink{--c1:#ffe0ec;--c2:#f7a9c8;--c3:#e07aa6;--fg:#2a0f1b}
-.g-slate{--c1:#5b6170;--c2:#343842;--c3:#1f2228;--fg:#fff}
-.g-gold{--c1:#ffe7a6;--c2:#ffc94d;--c3:#f0a21f;--fg:#231500}
-.g-dark{--c1:#2b2e35;--c2:#1d1f24;--c3:#16171b;--fg:#f3f4f6}
+.g-lilac,.g-teal,.g-peri,.g-orange,.g-lime,.g-blue,.g-coral,.g-pink,.g-slate,.g-gold,.g-dark{--c1:#2b2d33;--c2:#1f2025;--c3:#18191d;--fg:#f3f4f6}
+.g-paper{--c1:#ffffff;--c2:#f2f1ed;--c3:#e2e0da;--fg:#17181c}
+.g-accent{--c1:#ffe3a0;--c2:#f2c55c;--c3:#dcaa3c;--fg:#1e1500}
 .grad{background:radial-gradient(120% 85% at 18% 0%,var(--c1),var(--c2) 55%,var(--c3));color:var(--fg)}
 .tile{border-radius:var(--r);position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -30px 60px -30px rgba(0,0,0,.25),0 24px 40px -22px rgba(0,0,0,.8)}
 .tile.flat{background:var(--tile);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 40px -22px rgba(0,0,0,.8)}
@@ -54,7 +46,7 @@ main{flex:1;padding:4px 16px 128px}
 .seg button{height:34px;border-radius:99px;font:700 11.5px var(--jk);color:#6d717c;position:relative}
 .seg button.open{color:#c9ccd4}
 .seg button.done{color:#fff}
-.seg button.done::after{content:"";position:absolute;top:5px;right:9px;width:5px;height:5px;border-radius:50%;background:var(--ok)}
+.seg button.done::after{content:"";position:absolute;top:5px;right:9px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
 .seg button.cur{background:#fff;color:#111}
 .seg button:disabled{cursor:not-allowed}
 .hd{margin:10px 4px 16px}.hd h2{font-size:28px;margin-top:4px}.hd .kick{color:var(--mute);opacity:1}
@@ -72,7 +64,7 @@ main{flex:1;padding:4px 16px 128px}
 .st h3{font-size:19px}.st .n{font:800 13px var(--jk);opacity:.65}
 .st .obj{position:absolute;right:-6px;bottom:-6px;width:58%;height:58%;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,.25))}
 .st .badge{position:absolute;top:12px;right:12px}
-.st.lock{filter:saturate(.25) brightness(.6)}
+.st.lock{opacity:.45}
 .st.wide{grid-column:1/-1;aspect-ratio:auto;min-height:150px}
 .ring{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.18)}
 .ring.ok{background:#15161a}
@@ -81,10 +73,10 @@ main{flex:1;padding:4px 16px 128px}
 .pcard h2{font-size:24px;margin:18px 0 6px}
 .pcard p{margin:0 0 16px;opacity:.72;font-size:14px}
 .chips{display:grid;gap:8px}
-.chip{display:flex;align-items:center;gap:12px;text-align:left;min-height:52px;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.45);font-weight:600;font-size:15px;transition:background .15s,transform .15s}
-.chip i{width:22px;height:22px;flex:none;border-radius:50%;background:rgba(0,0,0,.08);border:2px solid rgba(0,0,0,.18);display:grid;place-items:center}
+.chip{display:flex;align-items:center;gap:12px;text-align:left;min-height:52px;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-weight:600;font-size:15px;transition:background .15s,transform .15s}
+.chip i{width:22px;height:22px;flex:none;border-radius:50%;background:none;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center}
 .chip.m i{border-radius:7px}
-.chip.on{background:#15161a;color:#fff;border-color:#15161a}
+.chip.on{background:#f2f1ed;color:#17181c;border-color:#f2f1ed}
 .chip.on i{background:var(--gold);border-color:var(--gold)}
 .chip.on i::after{content:"";width:5px;height:10px;border:solid #1e1300;border-width:0 2.4px 2.4px 0;transform:translateY(-1px) rotate(45deg)}
 .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -136,7 +128,7 @@ main{flex:1;padding:4px 16px 128px}
 .num{margin:0;padding-left:20px}.num li{margin-bottom:6px}
 .meta{font-size:13px;color:var(--mute)}
 .fn{font-size:12.5px;color:var(--mute);margin-top:8px!important}
-.call{background:rgba(255,201,77,.1);border-radius:16px;padding:12px 14px;color:#ffe3a1}
+.call{background:rgba(242,197,92,.08);border-radius:16px;padding:12px 14px;color:#ffe3a1}
 .quote{background:var(--tile2);border-radius:20px;padding:16px;margin-bottom:12px}
 .quote p{font:700 18px/1.35 var(--jk);color:#fff;margin:0 0 12px}
 .who b{display:block;font-size:14px}.who span{font-size:12px;color:var(--mute)}
@@ -147,7 +139,7 @@ main{flex:1;padding:4px 16px 128px}
 .stats div{background:var(--tile2);border-radius:18px;padding:12px}
 .stats b{display:block;font:800 clamp(17px,5vw,21px) var(--jk);white-space:nowrap}.stats span{font-size:12px;color:var(--mute)}
 .tl{list-style:none;margin:0;padding:0;border-left:2px solid #34373f;margin-left:6px}
-.tl li{position:relative;padding:0 0 10px 18px}.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--tile);border:2px solid #8f97f3}
+.tl li{position:relative;padding:0 0 10px 18px}.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--tile);border:2px solid var(--gold)}
 .tl b{display:inline-block;width:46px;color:#fff}
 .steps5{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
 .steps5 li{background:var(--tile2);border-radius:18px;padding:12px 14px 12px 54px;position:relative;counter-increment:s}
@@ -163,23 +155,23 @@ tr.tot td{font-weight:700;color:#fff;background:rgba(255,255,255,.04)}
 table.stack td,table.stack th{white-space:normal;text-align:left}
 table.wide{min-width:640px}
 .bars{display:grid;gap:7px}
-.br{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.br{display:grid;grid-template-columns:minmax(96px,128px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
 .br span{color:#c9ccd3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.br i{height:12px;border-radius:9px;background:#2a2d33;overflow:hidden}.br i b{display:block;height:100%;border-radius:9px;background:#8f97f3}.br i b.hi{background:var(--gold)}
+.br i{height:12px;border-radius:9px;background:#2a2d33;overflow:hidden}.br i b{display:block;height:100%;border-radius:9px;background:#6a6e78}.br i b.hi{background:var(--gold)}
 .br em{font-style:normal;font-weight:600;color:#fff;font-size:12.5px;white-space:nowrap}
 /* play */
 .pips{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin:0 0 12px}
 .pips button{height:28px;border-radius:9px;background:var(--tile);font:700 10.5px var(--jk);color:#6d717c}
-.pips button.ans{background:#2f3a35;color:#b8f0d4}
+.pips button.ans{background:#2a2b30;color:var(--gold)}
 .pips button.on{background:#fff;color:#111}
 .qcard{padding:18px 18px 20px;touch-action:pan-y;transform-origin:50% 100%}
 .qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.qnum{font:800 13px var(--jk);background:rgba(0,0,0,.16);padding:6px 12px;border-radius:99px}
+.qnum{font:800 13px var(--jk);background:rgba(128,128,128,.18);padding:6px 12px;border-radius:99px}
 .qcard h2{font-size:26px;margin-bottom:10px}
 .qcard .sc{font-size:14.5px;line-height:1.55;opacity:.86}
 .qcard .sc ul{margin:6px 0;padding-left:18px}
-.qcard table{margin:8px 0;font-size:13px}.qcard th{color:inherit;opacity:.65;border-color:rgba(0,0,0,.15)}.qcard td{border-color:rgba(0,0,0,.1)}.qcard td:first-child{color:inherit}
-.ask{margin-top:14px;background:#15161a;color:#fff;border-radius:20px;padding:13px 15px;font:700 15.5px/1.38 var(--jk)}
+.qcard table{margin:8px 0;font-size:13px}.qcard th{color:inherit;opacity:.65}.qcard td:first-child{color:inherit}
+.ask{margin-top:14px;background:#f2f1ed;color:#17181c;border-radius:20px;padding:13px 15px;font:700 15.5px/1.38 var(--jk)}
 .table{user-select:none;-webkit-user-select:none;margin:14px 0 6px;border-radius:26px;min-height:112px;border:2px dashed #3a3d45;display:flex;align-items:center;justify-content:center;gap:10px;color:#7d818c;font:600 13.5px Inter;text-align:center;padding:12px;transition:border-color .2s,background .2s,transform .2s;position:relative}
 .table.hot{border-color:var(--gold);background:rgba(255,201,77,.08);color:var(--gold);transform:scale(1.02)}
 .table.full{border:0;padding:0;display:block;background:none}
@@ -201,12 +193,13 @@ table.wide{min-width:640px}
 .ocard .top{display:flex;justify-content:space-between;align-items:center}
 .ocard .lab{font:700 10.5px Inter;opacity:.7}
 .ocard .tx{font:700 14px/1.28 var(--jk);margin-top:10px}
-.ocard .cn{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font:800 12px var(--jk)}
+.ocard .cn{width:30px;height:30px;border-radius:50%;background:rgba(128,128,128,.14);display:grid;place-items:center;font:800 12px var(--jk)}
 .ocard .bk{position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(45deg,#24262d 0 8px,#1c1e23 8px 16px);opacity:0;pointer-events:none;display:grid;place-items:center}
 .ocard .bk::after{content:"";width:44px;height:44px;border-radius:50%;border:2px solid var(--gold)}
 .ocard.sel{transform:translateY(-12px) rotate(0) scale(1.03);box-shadow:0 0 0 3px #fff,0 30px 40px -16px rgba(0,0,0,.9)}
 .ocard.drag{transition:none;z-index:40;cursor:grabbing;box-shadow:0 40px 60px -18px rgba(0,0,0,.95)}
 .ocard.ghost{opacity:.22;filter:grayscale(1)}
+.ocard.wild{box-shadow:inset 0 0 0 1.5px rgba(242,197,92,.55),0 24px 40px -22px rgba(0,0,0,.8)}
 .ocard.wild .tx small{display:block;font:500 11.5px Inter;opacity:.65;margin-top:4px}
 .hint{font-size:12.5px;color:#6d717c;text-align:center;margin:14px 0 0}
 /* overlays */
@@ -219,7 +212,7 @@ table.wide{min-width:640px}
 .drawer .in{max-width:448px;margin:0 auto}
 /* reveal */
 .score{grid-column:1/-1;padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.score .big{font:800 64px/1 var(--jk);letter-spacing:-.03em;margin:8px 0 2px}
+.score .big{color:var(--gold);font:800 64px/1 var(--jk);letter-spacing:-.03em;margin:8px 0 2px}
 .score .pc{font:700 16px var(--jk);opacity:.75}
 .score p{margin:10px 0 0;font-size:14px;opacity:.8;max-width:300px}
 .flips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
@@ -236,7 +229,7 @@ table.wide{min-width:640px}
 .flip .back{padding:16px}
 .flip .back h3{font-size:16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
 .vd{font:800 11px var(--jk);padding:4px 10px;border-radius:99px;white-space:nowrap;align-self:flex-start}
-.vd.y{background:var(--ok);color:#06200f}.vd.n{background:var(--bad);color:#fff}
+.vd.y{background:rgba(143,217,174,.16);color:var(--ok)}.vd.n{background:rgba(240,128,128,.16);color:var(--bad)}
 .ans{border-radius:18px;padding:10px 12px;margin-top:8px;display:flex;gap:10px;align-items:flex-start}
 .ans .sw{width:14px;height:30px;border-radius:5px;flex:none;margin-top:2px}
 .ans small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
@@ -244,6 +237,94 @@ table.wide{min-width:640px}
 .tag{font-size:12.5px;color:var(--mute);margin-top:10px}
 .score .obj{position:absolute;right:-8px;top:-8px;width:104px;height:104px;opacity:.95}
 .art .obj{position:absolute;right:-4px;bottom:-12px;width:52%;height:80%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+.stackw{position:relative;isolation:isolate}
+.stackw::before,.stackw::after{content:"";position:absolute;left:14px;right:14px;bottom:-9px;height:60px;border-radius:var(--r);background:#1a1b1f;z-index:-1;box-shadow:0 10px 20px -10px rgba(0,0,0,.7)}
+.stackw::after{left:28px;right:28px;bottom:-18px;background:#141519;z-index:-2}
+.swipe{touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.hintbar{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;font:600 13px Inter;color:var(--mute);min-height:48px}
+.hintbar .ar{display:inline-flex;animation:nudge 1.8s ease-in-out infinite}.hintbar .ar.r{animation-direction:reverse}
+@keyframes nudge{50%{transform:translateX(-4px)}}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:#f2f1ed;color:#17181c;font:700 13.5px var(--jk);padding:10px 16px;border-radius:99px;box-shadow:0 12px 30px -10px rgba(0,0,0,.8);animation:fade .2s;white-space:nowrap}
+.doc{background:none;padding:0;font-size:15px;color:#d3d6dc}
+.doc>.sec,.doc>.pull,.doc>.paper,.doc>.big1{background:var(--tile);border-radius:24px;padding:16px;margin:0 0 12px}
+.doc>.stats{margin-bottom:12px}
+.sec h4{font-size:16px;margin:0 0 4px;color:#fff}
+.sec .sub{font-size:12.5px;color:var(--mute);margin:0 0 12px;line-height:1.45}
+.sec h4+.tiles2,.sec h4+.keys,.sec h4+div,.sec h4+figure,.sec h4+ol{margin-top:12px}
+.lead{font-size:16px;line-height:1.6;color:#e7e9ed;margin:4px 4px 14px}
+.pull blockquote{margin:0 0 16px;font:700 21px/1.32 var(--jk);color:#fff;text-wrap:balance}
+.pull blockquote::before{content:"“";display:block;font:800 54px/0.6 Georgia,serif;color:var(--gold);margin-bottom:6px}
+.pull figcaption{display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;border-radius:50%;background:#f2f1ed;color:#17181c;display:grid;place-items:center;font:800 14px var(--jk);flex:none}
+.pull figcaption b{display:block;font-size:14px;color:#fff}.pull figcaption span{font-size:12px;color:var(--mute)}
+.cq{margin:0 0 12px;background:#f2f1ed;color:#17181c;border-radius:24px;padding:16px 18px;font:700 16.5px/1.4 var(--jk)}
+.cq small{display:block;font:600 12px Inter;color:#6a6c72;margin-bottom:4px}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:k}
+.keys li{counter-increment:k;background:var(--tile2);border-radius:18px;padding:12px 14px 12px 48px;position:relative}
+.keys li::before{content:counter(k);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;border:1.5px solid #4a4d55;color:#fff;display:grid;place-items:center;font:800 12px var(--jk)}
+.keys b{display:block;color:#fff;font-size:14.5px;margin-bottom:2px}.keys span{font-size:13.5px;color:#b9bdc5;line-height:1.5}
+.keys.sm li{padding:10px 12px 10px 46px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stats div{background:var(--tile2);border-radius:18px;padding:12px 14px}
+.doc>.stats div{background:var(--tile)}
+.stats b{display:block;font:800 clamp(16px,4.8vw,20px)/1.2 var(--jk);color:#fff}
+.stats span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.stats em{display:block;font-style:normal;font-size:11.5px;color:#7c808a;margin-top:4px}
+.kpi{margin-top:10px;background:var(--tile2);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+.kpi span{font-size:12.5px;color:var(--mute)}.kpi>b{font:800 20px var(--jk);color:var(--gold)}
+.kpi i{grid-column:1/-1;height:8px;border-radius:9px;background:#33353c;overflow:hidden}.kpi i b{display:block;height:100%;background:var(--gold);border-radius:9px}
+.tlh{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:none;margin-top:10px}
+.tlh::-webkit-scrollbar{display:none}
+.tlh div{flex:0 0 128px;scroll-snap-align:start;background:var(--tile2);border-radius:18px;padding:12px;position:relative}
+.tlh b{display:block;font:800 18px var(--jk);color:#fff}.tlh span{font-size:12.5px;color:#b9bdc5;line-height:1.35;display:block;margin-top:4px}
+.tlh .fut{background:none;border:1.5px dashed #4a4d55}.tlh .fut b{color:var(--gold)}
+.tiles2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tiles2 div{background:var(--tile2);border-radius:18px;padding:12px;font-size:13.5px;line-height:1.4;color:#e3e5ea}
+.tiles2 em{display:block;font:800 12px var(--jk);font-style:normal;color:var(--gold);margin-bottom:6px}
+.tiles2.wide{grid-template-columns:1fr}.tiles2.wide b{display:block;color:#fff;font-size:14.5px;margin-bottom:4px}.tiles2.wide div{color:#b9bdc5;font-size:13.5px;line-height:1.5}
+.models{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;scroll-snap-type:x proximity}
+.models::-webkit-scrollbar{display:none}
+.mcard{flex:0 0 148px;scroll-snap-align:start;background:#f2f1ed;color:#17181c;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.mcard span{font-size:11.5px;font-weight:600;color:#6a6c72}.mcard b{font:800 22px var(--jk)}.mcard em{font-style:normal;font-size:12px;color:#55575d;line-height:1.35;flex:1}
+.mcard b{color:#17181c}.pull figcaption .av{color:#17181c;font-size:14px}.bars+.tw{margin-top:16px}
+.mcard strong{font:800 15px var(--jk);margin-top:10px}
+.views,.comp{display:grid;gap:8px}
+.views>div,.comp>div{background:var(--tile2);border-radius:18px;padding:12px 14px}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.vh b{color:#fff;font-size:15px}
+.chip2{font:700 11.5px Inter;background:#33353c;color:#e3e5ea;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.views p,.comp p{margin:0;font-size:13.5px;color:#b9bdc5;line-height:1.5}.views em{display:block;font-style:normal;font-size:12px;color:#7c808a;margin-top:6px}
+.comp .vs{color:#e3e5ea;margin-bottom:4px}.comp .vs strong{color:var(--gold)}
+.note2{margin:10px 0 0;font-size:13.5px;color:#b9bdc5}
+.ch{margin:0}.ch svg{width:100%;height:auto;display:block;overflow:visible}
+.ch .ax{font:500 10.5px Inter;fill:#7c808a}.ch .vl{font:700 10.5px Inter}
+.ch.mini .ax,.ch.mini line{display:none}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:#b9bdc5}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.donut{margin:0;display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center}
+.donut svg{width:132px;height:132px}.donut .dc{font:800 16px var(--jk);fill:#fff}.donut .ax{font:500 8.5px Inter;fill:#7c808a}
+.dl{display:grid;gap:7px}.dl div{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+.dl i{width:10px;height:10px;border-radius:3px}.dl span{color:#d3d6dc}.dl b{color:#fff;font-weight:600;font-size:12.5px;white-space:nowrap}
+@media(max-width:370px){.donut{grid-template-columns:1fr;justify-items:center}}
+.spks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.spk{background:var(--tile2);border-radius:18px;padding:12px 12px 6px}
+.spk span{display:block;font-size:12px;color:var(--mute);line-height:1.3;min-height:31px}.spk>b{font:800 22px var(--jk);color:#fff}.spk>em{display:block;font-style:normal;font-size:11.5px;color:var(--gold)}
+.meter{margin:10px 0}.mt{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin-bottom:6px}.mt b{color:#fff;font-weight:600;white-space:nowrap}
+.meter i{display:block;height:10px;border-radius:9px;background:#33353c;overflow:hidden}.meter i b{display:block;height:100%;background:var(--gold);border-radius:9px}
+.fac{display:grid;gap:8px}.fac>div{background:var(--tile2);border-radius:18px;padding:14px}
+.fac h5{margin:0;font:800 16px var(--jk);color:#fff}.fac .sub{margin:2px 0 0}
+.fac dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:13px}.fac dt{color:var(--mute)}.fac dd{margin:0;color:#fff;text-align:right}
+.big1 span{display:block;font-size:12.5px;color:var(--mute)}.big1 b{font:800 34px var(--jk);color:var(--gold)}
+.paper{background:#f2f1ed!important;color:#17181c}
+.paper .mast{font:600 11.5px Inter;color:#6a6c72;border-bottom:1px solid #d6d4ce;padding-bottom:8px;margin-bottom:10px}
+.paper h3{font:700 24px/1.15 Georgia,"Times New Roman",serif;margin:0 0 8px;color:#111}
+.paper .dek{margin:0;font:italic 14.5px/1.5 Georgia,serif;color:#45464b}
+.grid8{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:c}
+.grid8 li{counter-increment:c;background:var(--tile2);border-radius:16px;padding:10px 12px;font-size:13px;line-height:1.4;color:#e3e5ea}
+.grid8 li::before{content:counter(c,decimal-leading-zero);display:block;font:800 12px var(--jk);color:var(--gold);margin-bottom:4px}
+.dealer{background:var(--tile2);border-radius:18px;padding:12px 14px;margin-bottom:10px}.dealer small{font-size:12px;color:var(--mute)}.dealer ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:#e3e5ea}
+.voices p{background:#f2f1ed;color:#17181c;border-radius:20px 20px 20px 6px;padding:12px 14px;font:600 14.5px/1.45 var(--jk);font-style:normal;margin:0 0 8px}
+.voices p:nth-child(2){border-radius:20px 20px 6px 20px;margin-left:24px}
+.voices span{display:block;font:500 11.5px Inter;color:#6a6c72;margin-top:6px}
+tr.grp td{font:700 11.5px Inter;color:var(--gold)!important;padding-top:14px;border-bottom:1px solid #30333a}
+.steps5 li::before{background:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -319,116 +400,120 @@ const Q=[
 {t:"The Market Entry Decision",s:"A consumer electronics company launched a new product in three cities six months ago. The product received positive reviews, but sales remain below expectations. Further analysis reveals:<ul><li>Sales through demonstration outlets are performing well.</li><li>Sales through conventional retailers remain weak.</li><li>Customers who experience product demonstrations are more likely to purchase.</li><li>The product's price is comparable to competitors.</li><li>Awareness campaigns have generated considerable public interest.</li></ul>Management is considering withdrawing the product from the market.",q:"Which decision is best supported by the available evidence?",o:["Reduce the product's price across all markets","Increase general advertising expenditure","Test a demonstration-led distribution model before deciding whether to withdraw","Withdraw the product and redirect investment towards existing products","Expand conventional retail distribution to improve product availability"],a:2}];
 
 /* ---------- CASE FILE (from abacus_motors_company_profile_strategic_briefing.md) ---------- */
-const tbl=(h,rows,o={})=>`<div class="tw"><table class="${o.cls||""}"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.tot?"tot":""}">${(r.c||r).map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-const bars=(rows,max,unit="")=>`<div class="bars">${rows.map(([l,v,d,hi])=>`<div class="br"><span>${l}</span><i><b style="width:${Math.max(2,v/max*100)}%" class="${hi?"hi":""}"></b></i><em>${d??v+unit}</em></div>`).join("")}</div>`;
-const stats=a=>`<div class="stats">${a.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
-const T=(r,tot)=>tot?{c:r,tot:1}:r;
+const A="#f2c55c",W="#f2f1ed",G1="#8a8e98",G2="#5d616b",G3="#3d4048";
+const tbl=(h,rows,o={})=>`<div class="tw"><table class="${o.cls||""}"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>r.g?`<tr class="grp"><td colspan="${h.length}">${r.g}</td></tr>`:`<tr class="${r.tot?"tot":""}">${(r.c||r).map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const T=r=>({c:r,tot:1}),Gp=g=>({g});
+const sec=(t,body,sub)=>`<section class="sec"><h4>${t}</h4>${sub?`<p class="sub">${sub}</p>`:""}${body}</section>`;
+const stats=(a,cols=2)=>`<div class="stats c${cols}">${a.map(([v,l,s])=>`<div><b>${v}</b><span>${l}</span>${s?`<em>${s}</em>`:""}</div>`).join("")}</div>`;
+const leg=s=>`<div class="leg">${s.map(x=>`<span><i style="background:${x.c}"></i>${x.n}</span>`).join("")}</div>`;
+const hbars=(rows,max,o={})=>`<div class="bars">${rows.map(([l,v,d,hi])=>`<div class="br"><span>${l}</span><i><b style="width:${Math.max(2,v/max*100)}%;background:${hi?A:(o.c||G1)}"></b></i><em>${d??v}</em></div>`).join("")}</div>`;
+function lineChart(labels,series,o={}){
+  const Wd=340,H=o.h||172,P={l:36,r:16,t:16,b:26},all=series.flatMap(s=>s.v);
+  let mn=o.min??Math.min(...all),mx=o.max??Math.max(...all);const pd=(mx-mn)*.12||1;if(o.min===undefined)mn-=pd;if(o.max===undefined)mx+=pd;
+  const x=i=>P.l+i*(Wd-P.l-P.r)/(labels.length-1),y=v=>P.t+(mx-v)/(mx-mn)*(H-P.t-P.b),f=o.f||(v=>v);
+  let g="";for(let k=0;k<4;k++){const v=mn+(mx-mn)*k/3;g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#2c2e34"/><text x="${P.l-6}" y="${y(v)+3.5}" text-anchor="end" class="ax">${f(Math.round(v*10)/10)}</text>`}
+  labels.forEach((l,i)=>g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" class="ax">${l}</text>`);
+  series.forEach(s=>{g+=`<path d="${s.v.map((v,i)=>(i?"L":"M")+x(i)+" "+y(v)).join("")}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.v.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.4" fill="#1b1c20" stroke="${s.c}" stroke-width="2"/>`;if(o.vals!==false)g+=`<text x="${x(i)}" y="${y(v)+(s.below?16:-9)}" text-anchor="middle" class="vl" fill="${s.c}">${f(v)}</text>`})});
+  return `<figure class="ch"><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${o.label||"Line chart"}">${g}</svg>${series.length>1?leg(series):""}</figure>`}
+function colChart(labels,series,o={}){
+  const Wd=340,H=o.h||172,P={l:10,r:10,t:20,b:26},mx=o.max||Math.max(...series.flatMap(s=>s.v))*1.08,f=o.f||(v=>v);
+  const gw=(Wd-P.l-P.r)/labels.length,bw=Math.min(30,(gw-12)/series.length);let g=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${H-P.b}" y2="${H-P.b}" stroke="#34363d"/>`;
+  labels.forEach((l,i)=>{const cx=P.l+gw*i+gw/2;g+=`<text x="${cx}" y="${H-8}" text-anchor="middle" class="ax">${l}</text>`;
+    series.forEach((s,j)=>{const v=s.v[i],h=v/mx*(H-P.t-P.b),bx=cx-series.length*bw/2+j*bw+1;g+=`<rect x="${bx}" y="${H-P.b-h}" width="${bw-2}" height="${h}" rx="4" fill="${(s.hi&&s.hi.includes(i))?A:s.c}"/>`;
+      if(o.vals!==false)g+=`<text x="${bx+(bw-2)/2}" y="${H-P.b-h-5}" text-anchor="middle" class="vl" fill="#d6d8de">${f(v)}</text>`})});
+  return `<figure class="ch"><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${o.label||"Column chart"}">${g}</svg>${series.length>1?leg(series):""}</figure>`}
+function donut(parts,center,sub){
+  const r=46,C=2*Math.PI*r,tot=parts.reduce((a,p)=>a+p[1],0);let off=0,g="";
+  parts.forEach(([n,v,c])=>{const len=v/tot*C;g+=`<circle r="${r}" cx="60" cy="60" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${len-1.5} ${C-len+1.5}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len});
+  return `<figure class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="${sub}">${g}<text x="60" y="58" text-anchor="middle" class="dc">${center}</text><text x="60" y="73" text-anchor="middle" class="ax">${sub}</text></svg>
+  <div class="dl">${parts.map(([n,v,c,d])=>`<div><i style="background:${c}"></i><span>${n}</span><b>${d??v+"%"}</b></div>`).join("")}</div></figure>`}
+const spark=(t,vals,labels,d)=>`<div class="spk"><span>${t}</span><b>${vals[vals.length-1]}%</b><em>${d} since 2024</em>${lineChart(labels,[{n:t,v:vals,c:A}],{h:84,vals:false,f:v=>v+"%"}).replace('class="ch"','class="ch mini"')}</div>`;
+const meter=(lab,used,lim,note)=>`<div class="meter"><div class="mt"><span>${lab}</span><b>PKR ${used} of ${lim} Bn</b></div><i><b style="width:${used/lim*100}%"></b></i>${note?`<p class="sub">${note}</p>`:""}</div>`;
 
 const CASE=[
-{t:"CEO's Message",k:"Card 01 · Leadership",g:"g-lilac",ic:"msg",h:`
-<div class="quote"><p>As we approach the end of 2026, Abacus Motors stands at an important strategic moment.</p><div class="who"><b>James Piker</b><span>Chief Executive Officer · November 2026</span></div></div>
-<p class="meta">To the cross-functional management committee and Board of Directors.</p>
-<h4>Key strategic points</h4>
-<ul class="pts">
-<li><b>Financial and operational pressure.</b> Sales show signs of recovery, but financial performance, cost efficiency and operational effectiveness remain below expectations. Heavy investment in automation and business transformation has not yet delivered the expected productivity gains.</li>
-<li><b>Dealer network.</b> One of the strongest assets, but performance is uneven. Customer reach, sales conversion and after-sales effectiveness need to improve.</li>
-<li><b>New product performance.</b> The recently introduced vehicle has performed below expectations. This should push the company to learn faster and make better strategic choices, not discourage innovation.</li>
-<li><b>2027 priorities.</b> Hybrid and electric vehicles will play a growing role, while safety, technology and comfort must improve across the existing range without losing affordability.</li>
-<li><b>Limited resources.</b> Financial resources are limited, so priorities must be chosen carefully. The committee must recommend a practical strategic way forward for 2027.</li></ul>
-<p class="call">"I encourage you to challenge assumptions, question current practices and approach this task with confidence, ownership and critical thinking."</p>`},
+{t:"CEO's Message",k:"Card 01 · Leadership",ic:"msg",h:`
+<figure class="pull"><blockquote>As we approach the end of 2026, Abacus Motors stands at an important strategic moment.</blockquote>
+<figcaption><span class="av">JP</span><div><b>James Piker</b><span>Chief Executive Officer · November 2026</span></div></figcaption></figure>
+<p class="lead">Year-end message to the cross-functional management committee and the Board of Directors.</p>
+${sec("Key messages",`<ol class="keys">
+<li><b>Financial and operational pressure</b><span>Sales show signs of recovery, but financial performance, cost efficiency and operational effectiveness remain below expectations. Heavy investment in automation and business transformation has not yet delivered the expected productivity and efficiency gains.</span></li>
+<li><b>Dealer network</b><span>One of the strongest assets, but performance is uneven. Customer reach, sales conversion and after-sales effectiveness need to improve.</span></li>
+<li><b>New product performance</b><span>The recently introduced vehicle has performed below expectations. This should push the company to learn faster and make better strategic choices — not discourage innovation.</span></li>
+<li><b>2027 priorities</b><span>Hybrid and electric vehicles will play a growing role. Safety, technology and comfort must improve across the existing range while preserving affordability.</span></li>
+<li><b>Limited resources</b><span>Financial resources are limited, so priorities must be chosen carefully. The committee must review the current position and recommend a practical strategic way forward for 2027.</span></li></ol>`)}
+<blockquote class="cq">“I encourage you to challenge assumptions, question current practices and approach this task with confidence, ownership and critical thinking.”</blockquote>`},
 
-{t:"Company Profile",k:"Card 02 · Overview",g:"g-teal",ic:"factory",h:`
-<p>A leading Pakistani automotive manufacturer, assembling and manufacturing passenger cars for the domestic market. With a focus on quality, safety and value, it offers a diverse range of cars through a nationwide sales and service network.</p>
-<p class="call">Purpose: to deliver reliable, safe and increasingly sustainable mobility solutions for Pakistan and the region.</p>
-<h4>At a glance (2026)</h4>
-${stats([["1993","Established"],["~4,800","Employees"],["Karachi","Manufacturing plant"],["110+","Dealer cities"],["120,000","Installed capacity / yr"],["93,000","2026 production"],["85,000","2026 sales"],["77.5%","Capacity utilisation"]])}
-<h4>Our journey</h4>
-<ol class="tl">
-<li><b>1993</b>Company established</li><li><b>1996</b>Local car assembly commenced</li><li><b>2005</b>Nationwide dealership expansion</li><li><b>2015</b>Capacity and model range expanded</li><li><b>2022</b>Automation and quality upgrades initiated</li><li><b>2026</b>Terra mild hybrid and Eon limited launch</li><li><b>2027</b>EV expansion under review</li></ol>
-<h4>Core strengths</h4>
-<ul class="pts"><li>Local manufacturing and assembly</li><li>Nationwide sales and service support</li><li>Trusted brand with a large customer base</li><li>Capability in advanced and greener technologies (hybrid and EV)</li></ul>`},
+{t:"Company Profile",k:"Card 02 · Overview",ic:"factory",h:`
+<p class="lead">A leading Pakistani automotive manufacturer, assembling and manufacturing passenger cars for the domestic market. With a focus on quality, safety and value, Abacus offers a diverse range of cars through a nationwide sales and service network.</p>
+<blockquote class="cq"><small>Our purpose</small>To deliver reliable, safe and increasingly sustainable mobility solutions for Pakistan and the region.</blockquote>
+${sec("At a glance · 2026",stats([["1993","Established"],["~4,800","Employees"],["Karachi","Manufacturing plant"],["Passenger cars","Segment"],["110+ cities","Dealer network"],["120,000","Installed capacity / year"],["93,000","Vehicles produced"],["85,000","Vehicles sold"]])+`<div class="kpi"><span>Capacity utilisation</span><b>77.5%</b><i><b style="width:77.5%"></b></i></div>`)}
+${sec("Our journey",`<div class="tlh">${[["1993","Company established"],["1996","Local car assembly begins"],["2005","Nationwide dealership expansion"],["2015","Capacity and model range expanded"],["2022","Automation and quality upgrades"],["2026","Terra mild hybrid and Eon limited launch"],["2027","EV expansion under review"]].map(([y,t],i,a)=>`<div class="${i===a.length-1?"fut":""}"><b>${y}</b><span>${t}</span></div>`).join("")}</div>`,"Swipe the timeline sideways")}
+${sec("Core strengths",`<div class="tiles2">${["Local manufacturing and assembly","Nationwide sales and service support","Trusted brand with a large customer base","Capability in hybrid and EV technology"].map((t,i)=>`<div><em>0${i+1}</em>${t}</div>`).join("")}</div>`)}`},
 
-{t:"Products & Unit Economics",k:"Card 03 · Portfolio",g:"g-peri",ic:"car",h:`
-<h4>2026 product line-up</h4>
-${tbl(["Model","Type","Powertrain","Price"],[["Astra","Compact hatchback","660cc / 1.0L petrol","PKR 2.90M"],["Viva","Sedan","1,000cc / 1.3L petrol","PKR 4.50M"],["Evero","Multipurpose van","1,200cc petrol","PKR 3.40M"],["Terra","Crossover SUV","1,500cc mild hybrid (48V)","PKR 6.60M"],["Eon","Battery electric","Fully electric","PKR 7.00M"]],{cls:"stack"})}
-<h4>Unit economics — management estimates (PKR M per vehicle)</h4>
-${tbl(["","Astra","Viva","Evero","Terra","Eon*"],[["Net selling price","2.90","4.50","3.40","6.60","7.00"],["Variable mfg. cost","2.17","3.21","2.44","5.83","6.20"],["Total mfg. cost","2.36","3.51","2.67","6.53","6.85"],["Gross profit / unit","0.54","0.99","0.73","0.07","0.15"],["Variable selling & dist.","0.07","0.11","0.09","0.17","0.18"],T(["Contribution / unit","0.66","1.18","0.87","0.60","0.62"],1),T(["Contribution margin","22.8%","26.2%","25.6%","9.1%","8.9%"],1)])}
-<p class="fn">Net prices exclude sales taxes and dealer margins. Total manufacturing cost includes allocated fixed factory overhead. Contribution = price less variable manufacturing and selling costs. *Eon: indicative launch-year costs from earlier planning estimates.</p>
-<h4>Contribution margin by model</h4>
-${bars([["Astra",22.8,"22.8%"],["Viva",26.2,"26.2%"],["Evero",25.6,"25.6%"],["Terra",9.1,"9.1%",1],["Eon",8.9,"8.9%",1]],30)}
-<h4>Management view (infographic summary)</h4>
-<p class="fn">The infographic shows slightly lower figures than the detailed table above. Both appear in the original case.</p>
-${tbl(["Model","Mfg. cost","Contrib.","Margin","Assessment"],[["Astra","2.28","0.62","21%","Volume leader and entry-point product"],["Viva","3.46","1.04","23%","Strongest unit economics"],["Evero","2.96","0.44","13%","Niche segment, modest profitability"],["Terra","5.98","0.62","9%","Premium price, thinner margins from higher costs"],["Eon EV","—","—","—","2026 launch, low volume, high upfront investment, unproven margins; strategically important for technology and brand"]],{cls:"stack"})}`},
+{t:"Products & Unit Economics",k:"Card 03 · Portfolio",ic:"car",h:`
+${sec("2026 line-up",`<div class="models">${[["Astra","Compact hatchback","660cc / 1.0L petrol","2.90"],["Viva","Sedan","1,000cc / 1.3L petrol","4.50"],["Evero","Multipurpose van","1,200cc petrol","3.40"],["Terra","Crossover SUV","1,500cc mild hybrid · 48V","6.60"],["Eon","Battery electric SUV","Fully electric · limited 2026 launch","7.00"]].map(([n,t,e,p])=>`<div class="mcard"><span>${t}</span><b>${n}</b><em>${e}</em><strong>PKR ${p}M</strong></div>`).join("")}</div>`,"Net selling prices. Engine sizes differ slightly between the infographic and the Card 03 table; both are shown.")}
+${sec("Contribution margin by model",colChart(["Astra","Viva","Evero","Terra","Eon"],[{n:"Margin",v:[22.8,26.2,25.6,9.1,8.9],c:G1}],{f:v=>v+"%",max:30,label:"Contribution margin by model"}),"Card 03 management estimates")}
+${sec("Unit economics · PKR million per vehicle",tbl(["","Astra","Viva","Evero","Terra","Eon*"],[["Net selling price","2.90","4.50","3.40","6.60","7.00"],["Variable manufacturing cost","2.17","3.21","2.44","5.83","6.20"],["Total manufacturing cost","2.36","3.51","2.67","6.53","6.85"],["Gross profit per unit","0.54","0.99","0.73","0.07","0.15"],["Variable selling & distribution","0.07","0.11","0.09","0.17","0.18"],T(["Contribution per unit","0.66","1.18","0.87","0.60","0.62"]),T(["Contribution margin","22.8%","26.2%","25.6%","9.1%","8.9%"])])+`<p class="fn">Prices exclude sales taxes and dealer margins. Total manufacturing cost includes allocated fixed factory overhead. Contribution = price less variable manufacturing and selling costs (excludes corporate overhead, financing and taxes). *Eon: indicative launch-year costs from earlier planning estimates.</p>`)}
+${sec("Management view",`<div class="views">${[["Astra","21%","Volume leader and entry-point product.","2.28","0.62"],["Viva","23%","Delivers the strongest unit economics.","3.46","1.04"],["Evero","13%","Serves a niche segment with modest profitability.","2.96","0.44"],["Terra","9%","Premium pricing but thinner margins due to higher costs.","5.98","0.62"]].map(([n,m,t,c,u])=>`<div><div class="vh"><b>${n}</b><span class="chip2">${m} margin</span></div><p>${t}</p><em>Mfg. cost PKR ${c}M · contribution PKR ${u}M</em></div>`).join("")}</div>`,"Infographic summary — figures are slightly lower than the detailed table above; both appear in the original case.")}
+${sec("Eon EV · launch overview",stats([["2026","Launch phase"],["Low","Expected volume"],["High","Upfront investment"],["Not yet proven","Margin outlook"]])+`<p class="note2">Strategic role: future technology and brand positioning.</p>`)}`},
 
-{t:"Sales, Revenue & Inventory",k:"Card 04 · Performance",g:"g-orange",ic:"chart",h:`
-${stats([["407,000","Units sold 2022–26"],["~3.5%","5-year sales CAGR"],["85,000","2026 sales"],["PKR 292 Bn","2026 revenue"]])}
-<h4>Annual sales by model (units)</h4>
-${tbl(["Model","2022","2023","2024","2025","2026","5-yr units","5-yr rev. (Bn)","Share"],[["Astra","37,400","39,000","41,200","43,900","42,500","204,000","574.8","~50%"],["Viva","18,300","19,500","21,100","22,000","21,300","102,200","287.4","~25%"],["Evero","6,200","6,800","7,000","7,200","6,800","34,000","91.9","~8%"],["Terra","12,100","12,700","13,700","13,900","12,800","65,200","172.5","~15%"],["Eon EV","0","0","0","0","1,600","1,600","23.0","~2%"],T(["Total","74,000","78,000","83,000","87,000","85,000","407,000","1,149.6","100%"],1)],{cls:"wide"})}
-<h4>Revenue trend (PKR Bn)</h4>
-${bars([["2022",205],["2023",228],["2024",252],["2025",279],["2026",292,null,1]],300)}
-<h4>Finished-vehicle inventory, end of 2026</h4>
-${tbl(["Model","Units","Value at cost (Bn)","Weeks of sales"],[["Astra","3,800","6.6","4.1"],["Viva","2,100","7.3","5.1"],["Evero","1,300","3.5","8.9"],["Terra","3,000","16.8","11.4"],["Eon EV","800","5.5","19.5"],T(["Total","11,000","39.7","6.7"],1)])}`},
+{t:"Sales, Revenue & Inventory",k:"Card 04 · Performance",ic:"chart",h:`
+${stats([["407,000","Units sold 2022–26"],["~3.5%","Five-year sales CAGR"],["85,000","Units sold in 2026"],["PKR 292 Bn","Revenue in 2026"]])}
+${sec("Total units sold",colChart(["2022","2023","2024","2025","2026"],[{n:"Units",v:[74000,78000,83000,87000,85000],c:G1,hi:[4]}],{f:v=>(v/1000)+"k",label:"Units sold per year"}))}
+${sec("Revenue · PKR billion",lineChart(["2022","2023","2024","2025","2026"],[{n:"Revenue",v:[205,228,252,279,292],c:A}],{label:"Revenue trend"}),"2025 audited revenue: PKR 279.12 Bn")}
+${sec("Five-year revenue mix",donut([["Astra",50,W],["Viva",25,A],["Terra",15,G1],["Evero",8,G2],["Eon EV",2,G3]],"1,149.6","PKR Bn, 2022–26"))}
+${sec("Units by model",tbl(["Model","2022","2023","2024","2025","2026","5-yr units","5-yr rev. (Bn)"],[["Astra","37,400","39,000","41,200","43,900","42,500","204,000","574.8"],["Viva","18,300","19,500","21,100","22,000","21,300","102,200","287.4"],["Evero","6,200","6,800","7,000","7,200","6,800","34,000","91.9"],["Terra","12,100","12,700","13,700","13,900","12,800","65,200","172.5"],["Eon EV","0","0","0","0","1,600","1,600","23.0"],T(["Total","74,000","78,000","83,000","87,000","85,000","407,000","1,149.6"])],{cls:"wide"}),"Scroll the table sideways")}
+${sec("Finished-vehicle inventory · end of 2026",hbars([["Astra",4.1,"4.1 wks"],["Viva",5.1,"5.1 wks"],["Evero",8.9,"8.9 wks"],["Terra",11.4,"11.4 wks"],["Eon EV",19.5,"19.5 wks"]],20)+tbl(["Model","Units","Value at cost (PKR Bn)","Weeks of sales"],[["Astra","3,800","6.6","4.1"],["Viva","2,100","7.3","5.1"],["Evero","1,300","3.5","8.9"],["Terra","3,000","16.8","11.4"],["Eon EV","800","5.5","19.5"],T(["Total","11,000","39.7","6.7"])]),"Weeks of sales held in stock")}`},
 
-{t:"Financial Statements",k:"Card 05 · Finance",g:"g-lime",ic:"coins",h:`
-<h4>Statement of comprehensive income (PKR Bn)</h4>
-<p class="fn">2024 and 2025 audited; 2026 provisional.</p>
-${tbl(["","2024","2025","2026"],[["Revenue from vehicle sales","252.00","279.12","292.00"],["Cost of goods sold","(202.95)","(229.86)","(244.12)"],T(["Gross profit","49.05","49.26","47.88"],1),["Operating expenses","(23.18)","(24.95)","(27.14)"],T(["Operating profit","25.87","24.31","20.74"],1),["Finance cost","(7.20)","(8.46)","(9.85)"],["Other income","1.32","1.28","1.35"],T(["Profit before tax","19.99","17.13","12.24"],1),["Taxation","(6.00)","(5.31)","(3.80)"],T(["Profit for the year","13.99","11.82","8.44"],1)])}
-<h4>Key ratios</h4>
-${tbl(["","2024","2025","2026"],[["Gross profit margin","19.5%","17.6%","16.4%"],["Operating margin","10.3%","8.7%","7.1%"],["Net profit margin","5.6%","4.2%","2.9%"]])}
-<h4>Statement of financial position (PKR Bn, 31 Dec)</h4>
-${tbl(["","2024","2025","2026"],[["Property, plant & equipment","92.40","107.12","123.80"],["Other non-current assets","5.20","5.48","5.77"],T(["Total non-current assets","97.60","112.60","129.57"],1),["Inventories (vehicles & parts)","19.60","24.90","45.00"],["Trade receivables","12.80","14.95","16.40"],["Cash and bank balances","8.20","6.73","5.76"],["Other current assets","4.10","4.56","5.12"],T(["Total current assets","44.70","51.14","72.28"],1),T(["Total assets","142.30","163.74","201.85"],1),["Share capital","30.00","30.00","30.00"],["Retained earnings","34.22","41.79","47.23"],T(["Total equity","64.22","71.79","77.23"],1),["Long-term borrowings","28.50","35.00","41.00"],["Deferred tax liability","3.40","3.71","4.05"],T(["Total non-current liabilities","31.90","38.71","45.05"],1),["Short-term borrowings (working capital)","32.00","36.50","59.18"],["Trade and other payables","14.18","16.74","20.39"],T(["Total current liabilities","46.18","53.24","79.57"],1),T(["Total equity and liabilities","142.30","163.74","201.85"],1)])}`},
+{t:"Financial Statements",k:"Card 05A · Finance",ic:"coins",h:`
+${stats([["PKR 292.00 Bn","Revenue 2026","2025: 279.12"],["PKR 47.88 Bn","Gross profit 2026","2025: 49.26"],["PKR 20.74 Bn","Operating profit 2026","2025: 24.31"],["PKR 8.44 Bn","Profit for the year 2026","2025: 11.82"]])}
+${sec("Profitability ratios",lineChart(["2024","2025","2026"],[{n:"Gross margin",v:[19.5,17.6,16.4],c:W},{n:"Operating margin",v:[10.3,8.7,7.1],c:A},{n:"Net margin",v:[5.6,4.2,2.9],c:G1,below:true}],{min:0,max:22,f:v=>v+"%",label:"Margins"}))}
+${sec("Statement of comprehensive income · PKR Bn",tbl(["","2024","2025","2026"],[["Revenue from vehicle sales","252.00","279.12","292.00"],["Cost of goods sold","(202.95)","(229.86)","(244.12)"],T(["Gross profit","49.05","49.26","47.88"]),["Operating expenses","(23.18)","(24.95)","(27.14)"],T(["Operating profit","25.87","24.31","20.74"]),["Finance cost","(7.20)","(8.46)","(9.85)"],["Other income","1.32","1.28","1.35"],T(["Profit before tax","19.99","17.13","12.24"]),["Taxation","(6.00)","(5.31)","(3.80)"],T(["Profit for the year","13.99","11.82","8.44"])]),"2024 and 2025 audited · 2026 provisional · year ended 31 December")}
+${sec("Borrowings · PKR Bn",colChart(["2024","2025","2026"],[{n:"Long-term",v:[28.5,35,41],c:G1},{n:"Short-term (working capital)",v:[32,36.5,59.18],c:A}],{label:"Borrowings"}))}
+${sec("Statement of financial position · PKR Bn",tbl(["","2024","2025","2026"],[Gp("Assets"),["Property, plant & equipment","92.40","107.12","123.80"],["Other non-current assets","5.20","5.48","5.77"],T(["Total non-current assets","97.60","112.60","129.57"]),["Inventories (vehicles & parts)","19.60","24.90","45.00"],["Trade receivables","12.80","14.95","16.40"],["Cash and bank balances","8.20","6.73","5.76"],["Other current assets","4.10","4.56","5.12"],T(["Total current assets","44.70","51.14","72.28"]),T(["Total assets","142.30","163.74","201.85"]),Gp("Equity"),["Share capital","30.00","30.00","30.00"],["Retained earnings","34.22","41.79","47.23"],T(["Total equity","64.22","71.79","77.23"]),Gp("Liabilities"),["Long-term borrowings","28.50","35.00","41.00"],["Deferred tax liability","3.40","3.71","4.05"],T(["Total non-current liabilities","31.90","38.71","45.05"]),["Short-term borrowings","32.00","36.50","59.18"],["Trade and other payables","14.18","16.74","20.39"],T(["Total current liabilities","46.18","53.24","79.57"]),T(["Total equity and liabilities","142.30","163.74","201.85"])]),"As at 31 December")}`},
 
-{t:"Banking & Borrowing",k:"Card 05B · Financing",g:"g-blue",ic:"bank",h:`
-${stats([["PKR 9.85 Bn","Finance cost in 2026"],["PKR 100.18 Bn","Total outstanding, Dec 2026"]])}
-<h4>Existing banking facilities</h4>
-${tbl(["","Running finance","Demand finance"],[["Purpose","Working capital","Plant & machinery"],["Approved limit","PKR 75.00 Bn","PKR 50.00 Bn"],["Outstanding (Dec 2026)","PKR 59.18 Bn","PKR 41.00 Bn"],["Interest rate","13%","11%"],["Interest structure","Floating","Fixed"],["Repayment","Flexible","Scheduled"]])}
-<h4>Limit used</h4>
-${bars([["Running",78.9,"78.9%",1],["Demand",82,"82.0%"]],100)}
-<p class="call">Participants must understand the existing borrowing before making the Q3 financing decision.</p>`},
+{t:"Banking & Borrowing",k:"Card 05B · Financing",ic:"bank",h:`
+<div class="big1"><span>Finance cost in 2026</span><b>PKR 9.85 Bn</b></div>
+${sec("Existing facilities",`<div class="fac">
+<div><h5>Running finance</h5><p class="sub">Working capital</p>${meter("Outstanding, Dec 2026","59.18","75.00")}<dl><dt>Interest</dt><dd>13% floating</dd><dt>Repayment</dt><dd>Flexible</dd></dl></div>
+<div><h5>Demand finance</h5><p class="sub">Plant & machinery</p>${meter("Outstanding, Dec 2026","41.00","50.00")}<dl><dt>Interest</dt><dd>11% fixed</dd><dt>Repayment</dt><dd>Scheduled</dd></dl></div></div>`)}
+${sec("Side by side",tbl(["","Running finance","Demand finance"],[["Purpose","Working capital","Plant & machinery"],["Approved limit","PKR 75.00 Bn","PKR 50.00 Bn"],["Outstanding (Dec 2026)","PKR 59.18 Bn","PKR 41.00 Bn"],["Interest rate","13%","11%"],["Interest structure","Floating","Fixed"],["Repayment","Flexible","Scheduled"]]))}
+<blockquote class="cq"><small>Instruction</small>Participants must understand the existing borrowing before making the Q3 financing decision.</blockquote>`},
 
-{t:"Manufacturing & Operations",k:"Card 06 · Operations",g:"g-coral",ic:"gear",h:`
-<p>Installed capacity is 120,000 vehicles a year. In 2026E, 27,000 units of capacity were unused (77.5% utilisation).</p>
-<h4>Production vs sales</h4>
-${tbl(["","2022","2023","2024","2025","2026E"],[["Production","74,500","78,500","83,500","87,500","93,000"],["Sales","74,000","78,000","83,000","87,000","85,000"],T(["Gap","500","500","500","500","8,000"],1)])}
-<h4>Model-wise manufacturing, 2026E</h4>
-${tbl(["Model","Capacity","Opening","Produced","Sold","Ready stock","Utilisation","Local parts*","Defect rate**"],[["Astra","60,000","1,500","44,800","42,500","3,800","74.7%","55%","1.8%"],["Viva","24,000","900","22,500","21,300","2,100","93.8%","52%","2.5%"],["Evero","12,000","600","7,500","6,800","1,300","62.5%","48%","3.1%"],["Terra","18,000","0","15,800","12,800","3,000","87.8%","29%","5.8%"],["Eon EV","6,000","0","2,400","1,600","800","40.0%","20%","8.5%"],T(["Total","120,000","3,000","93,000","85,000","11,000","77.5%","—","2.9%"],1)],{cls:"wide"})}
-<p class="fn">*Local parts as % of total component cost; the rest is imported. **Initial inspection failures; overall rate weighted by output.</p>
-<h4>Efficiency, quality & automation</h4>
-${tbl(["","2024","2025","2026E"],[["Direct labour hours / vehicle","20","21","23"],["Unplanned downtime","6.0%","6.8%","7.2%"],["Initial inspection defect rate","2.6%","2.8%","2.9%"],["Warranty claims / 1,000 sales","9.1","9.8","11.6"],["Automation investment (PKR Bn)","5.0","7.5","8.0"],["Automation coverage","38%","45%","52%"],["Digital / smart systems","5","7","8"],["Workforce trained (employees)","480","620","710"]])}`},
+{t:"Manufacturing & Operations",k:"Card 06 · Operations",ic:"gear",h:`
+${stats([["120,000","Installed capacity / year"],["27,000","Unused capacity, 2026E"]])}
+${sec("Production vs sales",colChart(["2022","2023","2024","2025","2026E"],[{n:"Production",v:[74500,78500,83500,87500,93000],c:W},{n:"Sales",v:[74000,78000,83000,87000,85000],c:G2}],{f:v=>(v/1000).toFixed(1).replace(".0","")+"k",label:"Production vs sales"}),"Vehicles")}
+${sec("Capacity utilisation by model · 2026E",hbars([["Viva",93.8,"93.8%"],["Terra",87.8,"87.8%"],["Astra",74.7,"74.7%"],["Evero",62.5,"62.5%"],["Eon EV",40,"40.0%"]],100))}
+${sec("Initial defect rate by model · 2026E",hbars([["Astra",1.8,"1.8%"],["Viva",2.5,"2.5%"],["Evero",3.1,"3.1%"],["Terra",5.8,"5.8%"],["Eon EV",8.5,"8.5%"]],10),"Initial inspection failures. Overall rate weighted by output: 2.9%")}
+${sec("Model-wise manufacturing · 2026E",tbl(["Model","Capacity","Opening","Produced","Sold","Ready stock","Utilisation","Local parts*"],[["Astra","60,000","1,500","44,800","42,500","3,800","74.7%","55%"],["Viva","24,000","900","22,500","21,300","2,100","93.8%","52%"],["Evero","12,000","600","7,500","6,800","1,300","62.5%","48%"],["Terra","18,000","0","15,800","12,800","3,000","87.8%","29%"],["Eon EV","6,000","0","2,400","1,600","800","40.0%","20%"],T(["Total","120,000","3,000","93,000","85,000","11,000","77.5%","—"])],{cls:"wide"})+`<p class="fn">*Local parts as % of total component cost; the rest is imported.</p>`,"Scroll the table sideways")}
+${sec("Efficiency, quality & automation",tbl(["","2024","2025","2026E"],[Gp("Efficiency & quality"),["Direct labour hours / vehicle","20","21","23"],["Unplanned downtime","6.0%","6.8%","7.2%"],["Initial inspection defect rate","2.6%","2.8%","2.9%"],["Warranty claims / 1,000 sales","9.1","9.8","11.6"],Gp("Technology & automation"),["Automation investment (PKR Bn)","5.0","7.5","8.0"],["Automation coverage","38%","45%","52%"],["Digital / smart systems","5","7","8"],["Workforce trained (employees)","480","620","710"]]))}`},
 
-{t:"Customers & Competitors",k:"Card 07 · Market",g:"g-pink",ic:"people",h:`
-<h4>Customer segments (% of sales)</h4>
-${tbl(["Segment","2022","2023","2024","2025","2026"],[["Individual buyers","60%","60%","58%","58%","58%"],["Corporate & fleet","18%","18%","18%","18%","18%"],["Government & public sector","11%","11%","12%","12%","12%"],["Commercial operators","7%","7%","8%","8%","8%"],["Others (export / special)","4%","4%","4%","4%","4%"]])}
-<h4>What customers buy on</h4>
-<ul class="pts"><li><b>Value for money</b> — price, running cost and resale value</li><li><b>Reliability and durability</b> — proven performance, low maintenance</li><li><b>Fuel efficiency</b> — more important as fuel prices rise</li><li><b>After-sales service</b> — spare parts and service network</li><li><b>Safety and features</b> — growing interest in comfort and safety</li></ul>
-<h4>Industry and market share (Card 07A)</h4>
-${tbl(["","2024","2025","2026E"],[["Total industry sales","218,000","256,000","293,000"],["Abacus sales","83,000","87,000","85,000"],T(["Abacus market share","38%","34%","29%"],1),["Nearest competitor share","25%","26%","27%"],["Abacus ranking","1st","1st","1st"]])}
-<h4>Passenger-car share, 2026 (Card 06, ~170,000 market)</h4>
-<p class="fn">Card 06 uses a narrower passenger-vehicle market than Card 07A.</p>
-${bars([["Abacus",34,"34% · ~57,800",1],["Suzuki",28,"28% · ~47,600"],["Toyota",18,"18% · ~30,600"],["Honda",12,"12% · ~20,400"],["Others",8,"8% · ~13,600"]],40)}
-<h4>Competitor models, 2026</h4>
-${tbl(["Segment","Abacus","Suzuki","Toyota","Honda","Competitor strengths"],[["Hatchback 660–1,000cc","Astra","Alto","Passo","N-One","Suzuki lowest price and wide reach; Toyota higher resale; Honda features and brand"],["Compact sedan 1,000–1,400cc","Viva","Cultus","Yaris","City","Toyota brand and reliability; Honda premium comfort; Suzuki pricing"],["Multipurpose van 1,200cc","Evero","Bolan","TownAce","N-Van","Suzuki low cost and availability; Toyota durability and load capacity"],["Crossover SUV 1,500cc","Terra","Vitara","Corolla Cross","HR-V","Toyota SUV reputation; Honda features and safety; Suzuki pricing"],["Electric SUV","Eon","eVX (upcoming)","bZ4X (limited)","e:Ny1 (limited)","Early-mover advantage; growing interest in EVs"]],{cls:"stack wide"})}
-<h4>Customer behaviour</h4>
-${tbl(["Indicator","2024","2025","2026E","Change"],[["Repeat purchase rate","82%","76%","68%","−14 pp"],["First-time buyers choosing Abacus","42%","35%","27%","−15 pp"],["Enquiry-to-booking conversion","52%","46%","40%","−12 pp"],["Previous owners switching brand","12%","18%","26%","+14 pp"]])}
-<h4>Why bookings were lost (survey of 200, 2026)</h4>
-${bars([["Purchase price",30,"30%",1],["Financing",20,"20%"],["Availability / delivery",18,"18%"],["Competitor features",14,"14%"],["After-sales concerns",10,"10%"],["Undecided / other",8,"8%"]],32)}
-<h4>Dealer and customer voice</h4>
-<p>Dealers report strong demand for Astra and Viva, growing interest in Terra in major cities, and an urgent need for better spare-parts availability and shorter lead times.</p>
-<div class="voices"><p>"Astra gives me the best value for my daily commute."</p><p>"I like the Terra's design and space, but after-sales service needs to be stronger in my city."</p></div>`},
+{t:"Customers & Competitors",k:"Card 06 & 07A · Market",ic:"people",h:`
+${sec("Market share vs industry",lineChart(["2024","2025","2026E"],[{n:"Abacus",v:[38,34,29],c:A},{n:"Nearest competitor",v:[25,26,27],c:W,below:true}],{min:20,max:42,f:v=>v+"%",label:"Market share"}),"Card 07A · Abacus ranked 1st in all three years")}
+${sec("Industry vs Abacus sales",colChart(["2024","2025","2026E"],[{n:"Industry",v:[218000,256000,293000],c:G2},{n:"Abacus",v:[83000,87000,85000],c:A}],{f:v=>Math.round(v/1000)+"k",label:"Industry vs Abacus sales"}),"Units")}
+${sec("Passenger-car share · 2026",donut([["Abacus Motors",34,A,"34% · ~57,800"],["Suzuki",28,W,"28% · ~47,600"],["Toyota",18,G1,"18% · ~30,600"],["Honda",12,G2,"12% · ~20,400"],["Others",8,G3,"8% · ~13,600"]],"~170k","total market"),"Card 06 uses a narrower passenger-vehicle benchmark than Card 07A")}
+${sec("Customer behaviour",`<div class="spks">${spark("Repeat purchase rate",[82,76,68],["24","25","26"],"−14 pp")}${spark("First-time buyers choosing Abacus",[42,35,27],["24","25","26"],"−15 pp")}${spark("Enquiry-to-booking conversion",[52,46,40],["24","25","26"],"−12 pp")}${spark("Previous owners switching brand",[12,18,26],["24","25","26"],"+14 pp")}</div>`,"2024 to 2026E")}
+${sec("Why bookings were lost",hbars([["Purchase price",30,"30%",1],["Financing affordability",20,"20%"],["Availability / delivery",18,"18%"],["Competitor features",14,"14%"],["After-sales concerns",10,"10%"],["Undecided / other",8,"8%"]],32),"Survey of 200 prospective customers who enquired but did not book in 2026")}
+${sec("What customers buy on",`<ol class="keys sm"><li><b>Value for money</b><span>Price, running cost and resale value</span></li><li><b>Reliability and durability</b><span>Proven performance, low maintenance</span></li><li><b>Fuel efficiency</b><span>More important as fuel prices rise</span></li><li><b>After-sales service</b><span>Spare parts and service network</span></li><li><b>Safety and features</b><span>Growing interest in comfort and safety</span></li></ol>`)}
+${sec("Customer segments · % of sales",tbl(["Segment","2022","2023","2024","2025","2026"],[["Individual buyers","60%","60%","58%","58%","58%"],["Corporate & fleet","18%","18%","18%","18%","18%"],["Government & public sector","11%","11%","12%","12%","12%"],["Commercial operators","7%","7%","8%","8%","8%"],["Others (export / special)","4%","4%","4%","4%","4%"]]))}
+${sec("Competitor models · 2026",`<div class="comp">${[["Hatchback","660–1,000cc","Astra","Alto · Passo · N-One","Suzuki: lowest price and wide reach. Toyota: higher resale value. Honda: features and brand appeal."],["Compact sedan","1,000–1,400cc","Viva","Cultus · Yaris · City","Toyota: strong brand and reliability. Honda: premium features and comfort. Suzuki: competitive pricing."],["Multipurpose van","1,200cc","Evero","Bolan · TownAce · N-Van","Suzuki: low cost and availability. Toyota: durability and higher load capacity."],["Crossover SUV","1,500cc","Terra","Vitara · Corolla Cross · HR-V","Toyota: strong SUV reputation. Honda: advanced features and safety. Suzuki: competitive pricing."],["Electric SUV","BEV","Eon","eVX (upcoming) · bZ4X (limited) · e:Ny1 (limited)","Early-mover advantage with limited options; growing customer interest in EVs."]].map(([s,c,a,r,t])=>`<div><div class="vh"><b>${s}</b><span class="chip2">${c}</span></div><p class="vs"><strong>${a}</strong> vs ${r}</p><p>${t}</p></div>`).join("")}</div>`)}
+${sec("Dealer and customer voice",`<div class="dealer"><small>Dealer feedback</small><ul><li>Strong demand for Astra and Viva</li><li>Growing interest in Terra (SUV) across major cities</li><li>Urgent need for better spare-parts availability and shorter lead times</li></ul></div>
+<div class="voices"><p>“Astra gives me the best value for my daily commute.”<span>Customer</span></p><p>“I like the Terra's design and space, but after-sales service needs to be stronger in my city.”<span>Customer</span></p></div>`)}`},
 
-{t:"Industry Outlook",k:"Card 08 · External context",g:"g-slate",ic:"news",h:`
-<div class="news"><span>Business Recorder · 12 November 2026</span><b>Pakistan's automotive industry: a tough road ahead</b></div>
-<ul class="pts">
-<li><b>Recovery vs structural pressure.</b> PAMA passenger-car and LCV sales grew 99% in two years (103,829 → 148,023 → 206,445 units, FY24–FY26). But September 2026 car sales fell to 10,939 (from 13,717 in August) while production reached 17,040 — a sign of inventory build-up and uneven demand.</li>
-<li><b>Technology and new entrants.</b> Chinese and newer brands raise expectations with blind-spot detection, collision warnings, braking assist and AI camera suites — pushing up prices, repair bills and specialist maintenance needs.</li>
-<li><b>EVs vs hybrids.</b> Battery costs have fallen globally, but EV ownership in Pakistan faces charging access, electricity tariffs, spare parts and resale uncertainty. Conventional hybrids avoid charging dependence.</li>
-<li><b>Regulation.</b> In 2026 the five-year age limit on commercial used-vehicle imports was removed, though a 30% additional regulatory duty and other taxes still apply.</li></ul>
-<h4>Industry challenges</h4>
-<ol class="num">
-<li>Demand and production mismatch (rising dealer stock)</li><li>Affordability, purchasing power and high borrowing costs</li><li>Fuel prices and total cost of ownership</li><li>Cost vs value of smart safety sensors</li><li>Lagging EV charging and maintenance infrastructure</li><li>Relaxed used-car imports increasing competition</li><li>Exchange-rate volatility and imported part costs</li><li>Shortage of trained technicians and local electronics suppliers</li></ol>`},
+{t:"Industry Outlook",k:"External context",ic:"news",h:`
+<article class="paper"><div class="mast">Business Recorder · Thursday 12 November 2026 · Industry analysis</div>
+<h3>Pakistan's automotive industry: a tough road ahead</h3>
+<p class="dek">New technologies promise better vehicles. Economic pressure and changing policies make the road ahead far less certain.</p></article>
+${sec("Recovery, with strain underneath",colChart(["FY2023-24","FY2024-25","FY2025-26"],[{n:"Units",v:[103829,148023,206445],c:G1,hi:[2]}],{f:v=>v.toLocaleString("en-US"),label:"PAMA passenger car and LCV sales"})+colChart(["August","September"],[{n:"Car sales",v:[13717,10939],c:W},{n:"Production (Sep)",v:[0,17040],c:A}],{f:v=>v?v.toLocaleString("en-US"):"",h:150,label:"August and September 2026"}),"PAMA passenger-car and LCV sales grew 99% in two years. In September 2026, car sales fell to 10,939 (from 13,717 in August) while production reached 17,040.")}
+${sec("What is changing",`<div class="tiles2 wide">
+<div><b>Technology and new entrants</b>Chinese and newer brands raise expectations with blind-spot detection, collision warnings, braking assist and AI camera suites — pushing up prices, repair bills and specialist maintenance needs.</div>
+<div><b>EVs vs hybrids</b>Battery costs have fallen globally, but EV ownership in Pakistan faces charging access, electricity tariffs, spare parts and resale uncertainty. Conventional hybrids avoid charging dependence.</div>
+<div><b>Regulation</b>In 2026 the five-year age limit on commercial used-vehicle imports was removed, though a 30% additional regulatory duty and other taxes still apply.</div></div>`)}
+${sec("Key industry challenges",`<ol class="grid8">${["Demand and production mismatch — rising dealer stock","Affordability, purchasing power and high borrowing costs","Fuel prices and total cost of ownership","Cost vs value of smart safety sensors","Lagging EV charging and maintenance infrastructure","Relaxed used-car imports increasing competition","Exchange-rate volatility and imported part costs","Shortage of trained technicians and local electronics suppliers"].map(t=>`<li>${t}</li>`).join("")}</ol>`)}`},
 
-{t:"Your Investigation",k:"Card 07B · The task",g:"g-gold",ic:"target",h:`
-<p>Apply the 5-step critical thinking methodology to deliver an independent, evidence-based assessment of Abacus Motors' position before the 2027 business plan is finalised.</p>
+{t:"Your Investigation",k:"Card 07B · The task",ic:"target",h:`
+<p class="lead">Apply the 5-step critical thinking methodology to deliver an independent, evidence-based assessment of Abacus Motors' position before the 2027 business plan is finalised.</p>
 <ol class="steps5">
 <li><b>Step back</b>Assess the overall business position and what has changed over the past three years.</li>
 <li><b>Recognise patterns</b>Identify at least five significant relationships, trends or contradictions across financial, commercial, operational and customer data.</li>
@@ -438,7 +523,7 @@ ${bars([["Purchase price",30,"30%",1],["Financing",20,"20%"],["Availability / de
 ];
 
 const STAGES=["Profile","Briefing","Case","Play","Reveal"];
-const OG=["g-coral","g-lilac","g-peri","g-lime","g-orange"],OC=["#ff6474","#d99cf4","#8f97f3","#a9c96a","#ff6a33"];
+const OG=Array(5).fill("g-paper"),OC=Array(5).fill("#f2f1ed");
 const pad=n=>String(n).padStart(2,"0");
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ico=(id,s=18)=>`<svg width="${s}" height="${s}"><use href="#${id}"/></svg>`;
@@ -456,9 +541,31 @@ const buzz=(n=12)=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 const correctKey=i=>S.deals[i].includes(Q[i].a)?Q[i].a:"N";
 const isRight=i=>S.picks[i]!==null&&S.picks[i]===correctKey(i);
 const optText=(i,k)=>k==="N"?"None of these":Q[i].o[k];
-const optCol=k=>k==="N"?"#ffc94d":OC[k];
+const optCol=k=>k==="N"?"#f2c55c":OC[k];
 const optG=k=>k==="N"?"g-dark":OG[k];
 const unlockedStage=i=>i<=S.unlocked&&!(i===4&&!S.submitted);
+
+/* ---------- SWIPE ---------- */
+let swiped=false;
+document.addEventListener("click",e=>{if(swiped){e.stopPropagation();e.preventDefault();swiped=false}},true);
+function toast(t){$$(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
+function flyOut(el,dir,cb){if(RM||!el){cb();return}buzz(10);const cur=getComputedStyle(el).transform;
+  el.animate([{transform:cur==="none"?"none":cur},{transform:`translateX(${dir*(innerWidth+80)}px) rotate(${dir*16}deg)`}],{duration:300,easing:"cubic-bezier(.4,0,.9,.6)",fill:"forwards"}).onfinish=cb}
+function riseIn(el){if(RM||!el)return;el.animate([{transform:"translateY(18px) scale(.94)",opacity:.3},{transform:"none",opacity:1}],{duration:400,easing:"cubic-bezier(.2,.9,.3,1.15)"})}
+function swipeable(el,o){
+  el.classList.add("swipe");let st=null;
+  el.addEventListener("pointerdown",e=>{if(e.button>0||busy||e.target.closest("video,.ocard,.tw"))return;st={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false,dx:0}});
+  el.addEventListener("pointermove",e=>{if(!st||e.pointerId!==st.id)return;let dx=e.clientX-st.x;const dy=e.clientY-st.y;
+    if(!st.drag){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(Math.abs(dx)<10)return;st.drag=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}
+    if(!(dx<0?o.canNext():o.canPrev()))dx*=.25;st.dx=dx;el.style.transform=`translateX(${dx}px) rotate(${dx*.035}deg)`});
+  const end=()=>{if(!st)return;const s=st;st=null;if(!s.drag)return;swiped=true;setTimeout(()=>swiped=false,80);
+    const dx=s.dx,v=dx/Math.max(1,performance.now()-s.t),dir=(dx<-80||v<-.6)?-1:(dx>80||v>.6)?1:0,ok=dir<0?o.canNext():dir>0?o.canPrev():false;
+    if(dir&&ok)flyOut(el,dir,()=>dir<0?o.next():o.prev());
+    else{const cur=el.style.transform;el.style.transform="";if(!RM)el.animate([{transform:cur},{transform:"none"}],{duration:460,easing:"cubic-bezier(.2,1.6,.4,1)"});if(dir&&!ok)toast(dir<0?o.blocked:"This is the first card")}};
+  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+  el.addEventListener("kswipe",e=>{const d=e.detail;if(d<0?o.canNext():o.canPrev())flyOut(el,d,()=>d<0?o.next():o.prev());else toast(d<0?o.blocked:"This is the first card")});
+}
+const hint=t=>`<div class="hintbar"><span class="ar">${ico("i-l",16)}</span>${t}</div>`;
 
 /* ---------- SHELL ---------- */
 function go(st){stopDemo();S.stage=st;S.unlocked=Math.max(S.unlocked,st);sel=null;dealIn=true;save();render();scrollTo(0,0)}
@@ -467,7 +574,7 @@ function rail(){
   r.innerHTML=`<button class="home" data-act="home" aria-label="Home">${ico("i-home",20)}</button><div class="seg">${STAGES.map((n,i)=>{const o=unlockedStage(i);
    return `<button data-act="stage" data-i="${i}" class="${i===S.stage?"cur":""} ${o?"open":""} ${(i<S.unlocked&&i<4)||(i===4&&S.submitted)?"done":""}" ${o?"":"disabled"}>${n}</button>`}).join("")}</div>`}
 function dock(h){$("#dockin").innerHTML=h;$("#dock").style.display=h?"":"none"}
-function render(){rail();[lobby,profile,lectures,caseFile,play,reveal][S.stage+1]($("#main"))}
+function render(){rail();[lobby,profile,lectures,caseFile,play,reveal][S.stage+1]($("#main"));$$(".lec.grad").forEach(x=>{x.className=x.className.replace(/g-\w+/,"g-dark")})}
 
 /* ---------- LOBBY ---------- */
 function lobby(m){
@@ -496,12 +603,14 @@ function profile(m){
   const opts=p.scale?`<div class="scale">${p.o.map((o,k)=>`<button class="chip ${on(k)?"on":""}" data-act="pick" data-k="${k}" aria-pressed="${on(k)}">${o}<small>${p.lab[k]||"&nbsp;"}</small></button>`).join("")}</div>`
    :`<div class="chips">${p.o.map((o,k)=>`<button class="chip ${p.multi?"m":""} ${on(k)?"on":""}" data-act="pick" data-k="${k}" aria-pressed="${on(k)}"><i></i>${o}</button>`).join("")}</div>`;
   m.innerHTML=`<div class="hd"><div class="kick">Stage 1 · Player profile</div><h2>Card ${i+1} of 5</h2></div>
-  <div class="tile grad ${PG[i]} pcard" id="pc"><div style="display:flex;justify-content:space-between;align-items:center"><span class="qnum">Profile ${pad(i+1)}</span><span class="kick">${p.multi?"Pick any":"Pick one"}</span></div>
-  <h2>${p.q}</h2><p>${p.h}</p>${opts}</div>
+  <div class="stackw"><div class="tile grad g-dark pcard" id="pc"><div style="display:flex;justify-content:space-between;align-items:center"><span class="qnum">Profile ${pad(i+1)}</span><span class="kick">${p.multi?"Pick any":"Pick one"}</span></div>
+  <h2>${p.q}</h2><p>${p.h}</p>${opts}</div></div>
   <div class="dots">${PROFILE.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>`;
   const ok=p.multi?(v||[]).length>0:v!==undefined;
-  dock(`<button class="pill p-dark sq" data-act="pback" ${i===0?"disabled":""} aria-label="Previous card">${ico("i-l")}</button><button class="pill p-gold grow" data-act="pnext" ${ok?"":"disabled"}>${i===4?"Finish profile":"Next card"}</button>`);
-  if(dealIn&&!RM)$("#pc").animate([{transform:"translateX(60px) rotate(6deg)",opacity:0},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.2,.9,.3,1.1)"});dealIn=false;
+  dock(hint(ok?(i===4?"Swipe the card left to finish":"Swipe the card left for the next one"):"Answer, then swipe the card left"));
+  if(dealIn)riseIn($("#pc"));dealIn=false;
+  swipeable($("#pc"),{canNext:()=>{const w=S.profile[S.pIdx];return p.multi?(w||[]).length>0:w!==undefined},canPrev:()=>S.pIdx>0,blocked:"Pick an answer first",
+    next:()=>{if(S.pIdx<4){S.pIdx++;dealIn=true;save();render()}else go(1)},prev:()=>{S.pIdx--;dealIn=true;save();render()}});
 }
 
 /* ---------- LECTURES ---------- */
@@ -510,12 +619,15 @@ const fmt=s=>`${Math.floor(s/60)}:${pad(Math.floor(s%60))}`;
 function lectures(m){
   const i=S.lIdx,L=LECTURES[i],w=S.watched[i],can=k=>k===0||S.watched[k-1];
   m.innerHTML=`<div class="hd"><div class="kick">Stage 2 · Briefing</div><h2>Lecture ${i+1}: ${L.t}</h2></div>
-  <div class="tile flat vtile"><div class="screen" id="screen">${L.src?`<video id="vid" src="${L.src}" playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video>`
+  <div class="stackw"><div class="tile flat vtile" id="lt"><div class="screen" id="screen">${L.src?`<video id="vid" src="${L.src}" playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video>`
    :`<div class="tile grad ${LG[i]} art" style="border-radius:0">${obj("play","obj")}<div style="position:absolute;left:18px;top:16px"><div class="kick">Lecture ${i+1} of 5</div><div style="font:800 24px var(--jk);margin-top:4px;max-width:60%">${L.t}</div></div></div>`}</div>
-  <div class="player">${L.src?"":`<button class="pbtn" data-act="demo" aria-label="Play lecture">${ico("i-play",20)}</button>`}<div class="pmeta"><b>${L.t}</b><div class="track"><i id="pbar" style="width:${w?100:S.lProg[i]}%"></i></div><div class="times"><span id="tcur">${w?"Watched":fmt(S.lProg[i]/100*DEMO_SECONDS)}</span><span>${L.src?"":fmt(DEMO_SECONDS)}</span></div></div></div></div>
+  <div class="player">${L.src?"":`<button class="pbtn" data-act="demo" aria-label="Play lecture">${ico("i-play",20)}</button>`}<div class="pmeta"><b>${L.t}</b><div class="track"><i id="pbar" style="width:${w?100:S.lProg[i]}%"></i></div><div class="times"><span id="tcur">${w?"Watched":fmt(S.lProg[i]/100*DEMO_SECONDS)}</span><span>${L.src?"":fmt(DEMO_SECONDS)}</span></div></div></div></div></div>
   <p class="note" style="margin-top:12px">${L.d} ${w?"<b style='color:var(--ok)'>Completed.</b>":"Watch to the end to unlock the next lecture."}${L.src?"":" Video coming soon — a short demo timer stands in for it."}</p>
   <div class="lecs">${LECTURES.map((l,k)=>`<button class="lec ${can(k)?`grad ${LG[k]}`:"lock"} ${k===i?"cur":""}" data-act="lec" data-k="${k}" ${can(k)?"":"disabled"} aria-label="Lecture ${k+1}">${S.watched[k]?`<span class="tick" style="color:var(--ok)">${ico("i-check",11)}</span>`:""}<b>${k+1}</b>${can(k)?l.t:ico("i-lock",14)}</button>`).join("")}</div>`;
-  dock(`<button class="pill p-dark sq" data-act="lprev" ${i===0?"disabled":""} aria-label="Previous lecture">${ico("i-l")}</button><button class="pill p-gold grow" data-act="lnext" ${w?"":"disabled"}>${i===4?"Open the Case File":"Next lecture"}</button>`);
+  dock(hint(w?(i===4?"Swipe the card left to open the Case File":"Swipe the card left for the next lecture"):"Finish the lecture, then swipe left"));
+  if(dealIn)riseIn($("#lt"));dealIn=false;
+  swipeable($("#lt"),{canNext:()=>!!S.watched[S.lIdx],canPrev:()=>S.lIdx>0,blocked:"Finish this lecture first",
+    next:()=>{stopDemo();if(S.lIdx<4){S.lIdx++;dealIn=true;save();render()}else go(2)},prev:()=>{stopDemo();S.lIdx--;dealIn=true;save();render()}});
   const v=$("#vid");
   if(v){let max=w?1e9:0;
     v.addEventListener("timeupdate",()=>{if(!v.seeking&&v.currentTime>max)max=v.currentTime;if(v.duration){$("#pbar").style.width=(S.watched[i]?100:max/v.duration*100)+"%";$("#tcur").textContent=fmt(v.currentTime)}});
@@ -531,7 +643,7 @@ function stopDemo(){if(timer){clearInterval(timer);timer=null}}
 
 /* ---------- CASE FILE ---------- */
 const caseIcons={msg:"msg",factory:"factory",car:"car",chart:"chart",coins:"coins",bank:"bank",gear:"gear",people:"people",news:"news",target:"target"};
-function caseGrid(){return `<div class="grid">${CASE.map((c,k)=>`<button class="tile grad ${c.g} ctile" data-act="read" data-k="${k}" aria-label="Open case card ${k+1}: ${c.t}">
+function caseGrid(){return `<div class="grid">${CASE.map((c,k)=>`<button class="tile grad ${c.g||"g-dark"} ctile" data-act="read" data-k="${k}" aria-label="Open case card ${k+1}: ${c.t}">
   <div class="kick">${c.k}</div><h3>${c.t}</h3>${obj(caseIcons[c.ic])}<span class="seen ring ${S.cSeen.includes(k)?"ok":""}" style="color:var(--ok)">${S.cSeen.includes(k)?ico("i-check",15):""}</span></button>`).join("")}</div>`}
 function caseFile(m){
   const n=S.cSeen.length;
@@ -544,7 +656,7 @@ function reader(k){
   layer(`<div class="reader" role="dialog" aria-label="Case File"><div class="rtop"><div class="t"><b id="rt">${CASE[k].t}</b><span id="rk">Card ${k+1} of 10</span></div>
   <button class="pill p-dark sq" style="width:44px;padding:0" data-act="rprev" aria-label="Previous card">${ico("i-l")}</button><button class="pill p-dark sq" style="width:44px;padding:0" data-act="rnext" aria-label="Next card">${ico("i-r")}</button><button class="pill p-glass" style="width:44px;padding:0" data-act="close" aria-label="Close">${ico("i-x")}</button></div>
   <div class="rdots" id="rdots">${CASE.map(()=>"<i></i>").join("")}</div>
-  <div class="pages" id="pages">${CASE.map((c,j)=>`<section class="page"><div class="in"><div class="tile grad ${c.g} phead"><div class="kick">${c.k}</div><h2>${c.t}</h2>${obj(caseIcons[c.ic])}</div><div class="doc">${c.h}</div></div></section>`).join("")}</div></div>`);
+  <div class="pages" id="pages">${CASE.map((c,j)=>`<section class="page"><div class="in"><div class="tile grad ${c.g||"g-dark"} phead"><div class="kick">${c.k}</div><h2>${c.t}</h2>${obj(caseIcons[c.ic])}</div><div class="doc">${c.h}</div></div></section>`).join("")}</div></div>`);
   const P=$("#pages");let t;
   const mark=()=>{const j=Math.round(P.scrollLeft/P.clientWidth);rIdx=j;if(!S.cSeen.includes(j)){S.cSeen.push(j);save()}
     $("#rt").textContent=CASE[j].t;$("#rk").textContent=`Card ${j+1} of 10`;$$("#rdots i").forEach((d,x)=>d.className=x===j?"on":"")};
@@ -554,27 +666,27 @@ function reader(k){
 let rIdx=0;const rGo=j=>{const P=$("#pages");if(P&&j>=0&&j<10)P.scrollTo({left:j*P.clientWidth,behavior:"smooth"})};
 
 /* ---------- PLAY ---------- */
-function ocardHTML(i,k,ghost){
-  if(k==="N")return `<div class="tile grad g-dark ocard wild ${ghost?"ghost":""}" data-k="N" role="button" tabindex="0" aria-label="Wild card: None of these"><div class="top"><span class="lab" style="color:var(--gold);opacity:1">Wild Card</span><span class="cn" style="color:var(--gold)">${i+1}</span></div><div class="tx">None of these<small>Play if no card in your hand is the best answer</small></div><span class="bk"></span></div>`;
-  return `<div class="tile grad ${OG[k]} ocard ${ghost?"ghost":""}" data-k="${k}" role="button" tabindex="0" aria-label="Option card: ${Q[i].o[k]}"><div class="top"><span class="lab">Option Card</span><span class="cn">${i+1}</span></div><div class="tx">${Q[i].o[k]}</div><span class="bk"></span></div>`}
+function ocardHTML(i,k,ghost,L){
+  if(k==="N")return `<div class="tile grad g-dark ocard wild ${ghost?"ghost":""}" data-k="N" role="button" tabindex="0" aria-label="Wild card: None of these"><div class="top"><span class="lab" style="color:var(--gold);opacity:1">Wild Card</span><span class="cn" style="color:var(--gold)">${L}</span></div><div class="tx">None of these<small>Play if no card in your hand is the best answer</small></div><span class="bk"></span></div>`;
+  return `<div class="tile grad ${OG[k]} ocard ${ghost?"ghost":""}" data-k="${k}" role="button" tabindex="0" aria-label="Option card: ${Q[i].o[k]}"><div class="top"><span class="lab">Option Card</span><span class="cn">${L}</span></div><div class="tx">${Q[i].o[k]}</div><span class="bk"></span></div>`}
 function play(m){
   const i=S.qIdx,q=Q[i],pick=S.picks[i],done=S.picks.filter(p=>p!==null).length;
   m.innerHTML=`<div class="hd" style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><div class="kick">Stage 4 · Pre-Simulation Scenario</div><h2>${done} of 15 played</h2></div>
   <button class="pill p-dark" data-act="drawer" style="min-height:42px;font-size:13.5px;padding:0 14px">${ico("i-file",16)}Case File</button></div>
   <div class="pips">${Q.map((_,k)=>`<button class="${k===i?"on":""} ${S.picks[k]!==null?"ans":""}" data-act="qgo" data-k="${k}" aria-label="Question card ${k+1}${S.picks[k]!==null?", played":""}">${k+1}</button>`).join("")}</div>
-  <article class="tile grad g-teal qcard" id="qcard"><div class="qtop"><span class="qnum">Question Card ${pad(i+1)}</span><span class="kick">Pre-Simulation</span></div>
-  <h2>${q.t}</h2><div class="sc">${q.s}</div><div class="ask">${q.q}</div></article>
+  <div class="stackw"><article class="tile grad g-dark qcard" id="qcard"><div class="qtop"><span class="qnum">Question Card ${pad(i+1)}</span><span class="kick">Pre-Simulation</span></div>
+  <h2>${q.t}</h2><div class="sc">${q.s}</div><div class="ask">${q.q}</div></article></div>
   <div class="table ${pick!==null?"full":""}" id="slot">${pick!==null?`<button class="tile grad ${optG(pick)} played thud" data-act="unplay" ${S.submitted?"disabled":""} aria-label="Played card. Tap to take it back"><div><div class="sm">On the table</div><b>${optText(i,pick)}</b></div>${S.submitted?"":`<span class="back pill p-glass" style="width:40px;min-height:40px;padding:0">${ico("i-undo",16)}</span>`}</button>`
    :`Drag a card here to play it`}</div>
   <div class="handhd"><h3>Your hand</h3><div class="deck" id="deck" aria-hidden="true"><i></i><i></i><i>${15-i}</i></div></div>
-  <div class="hand" id="hand">${S.deals[i].map(k=>ocardHTML(i,k,k===pick)).join("")}</div>
-  <p class="hint">${S.submitted?"Your hand is locked. Answers are on the Reveal screen.":"Drag a card onto the table, or tap it and press Play · swipe the Question Card to change question"}</p>`;
+  <div class="hand" id="hand">${S.deals[i].map((k,n)=>ocardHTML(i,k,k===pick,"ABCD"[n])).join("")}</div>
+  <p class="hint">${S.submitted?"Your hand is locked. Answers are on the Reveal screen.":"Drag a card onto the table, or tap it and press Play"}</p>`;
   playDock();bindPlay();
   if(dealIn)dealCards();dealIn=false;
 }
 function playDock(){
   const i=S.qIdx,done=S.picks.filter(p=>p!==null).length,all=done===15;
-  const nav=`<button class="pill p-dark sq" data-act="qprev" ${i===0?"disabled":""} aria-label="Previous question">${ico("i-l")}</button><button class="pill p-dark sq" data-act="qnext" ${i===14?"disabled":""} aria-label="Next question">${ico("i-r")}</button>`;
+  const nav=`<div class="hintbar" style="flex:1;justify-content:flex-start;padding-left:14px"><span class="ar">${ico("i-l",16)}</span>Swipe question</div>`;
   if(S.submitted)dock(nav+`<button class="pill p-gold grow" data-act="toreveal">Back to Reveal</button>`);
   else if(sel!==null)dock(`<button class="pill p-dark" data-act="unsel">Cancel</button><button class="pill p-gold grow" data-act="playcard">Play card</button>`);
   else dock(nav+`<button class="pill p-gold grow" data-act="submit" ${all?"":"disabled"}>${all?"Submit hand":`Submit · ${done}/15`}</button>`);
@@ -591,8 +703,8 @@ function dealCards(){
 }
 function bindPlay(){
   const qc=$("#qcard");let sx=null,sy=0;
-  qc.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY});
-  qc.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)moveQ(dx<0?1:-1)});
+  swipeable(qc,{canNext:()=>S.qIdx<14,canPrev:()=>S.qIdx>0,blocked:S.submitted?"That's the last card":"Last card — play it, then submit your hand",
+    next:()=>{S.qIdx++;sel=null;dealIn=true;save();render();scrollTo({top:0})},prev:()=>{S.qIdx--;sel=null;dealIn=true;save();render();scrollTo({top:0})}});
   $$("#hand .ocard").forEach(bindDrag);
 }
 function bindDrag(c){
@@ -619,8 +731,8 @@ function paintHand(){const pick=S.picks[S.qIdx];$$("#hand .ocard").forEach(c=>{c
 function playSelected(){if(sel===null)return;const c=$(`#hand .ocard[data-k="${sel}"]`);c.classList.remove("sel");c.classList.add("drag");flyToTable(c,sel,"translateY(-12px) scale(1.03)")}
 function flyToTable(c,k,from){
   busy=true;const s=$("#slot").getBoundingClientRect();c.style.transform="";const r=c.getBoundingClientRect();
-  const tx=s.left+s.width/2-(r.left+r.width/2),ty=s.top+s.height/2-(r.top+r.height/2);
-  const a=c.animate([{transform:from},{transform:`translate(${tx}px,${ty-24}px) rotate(-3deg) scale(1.12)`,offset:.7},{transform:`translate(${tx}px,${ty}px) rotate(0) scale(${s.width/r.width}, ${Math.min(1,s.height/r.height)})`,opacity:.4}],{duration:RM?1:380,easing:"cubic-bezier(.3,.8,.3,1)",fill:"forwards"});
+  const tx=s.left+s.width/2-(r.left+r.width/2),ty=s.top+s.height/2-(r.top+r.height/2),sc=Math.min(1,s.height/r.height);
+  const a=c.animate([{transform:from,opacity:1},{transform:`translate(${tx}px,${ty-18}px) rotate(-2deg) scale(${sc*1.06})`,opacity:1,offset:.75},{transform:`translate(${tx}px,${ty}px) rotate(0) scale(${sc})`,opacity:0}],{duration:RM?1:360,easing:"cubic-bezier(.3,.8,.3,1)",fill:"forwards"});
   a.onfinish=()=>commit(k)}
 function commit(k){
   const i=S.qIdx,was=S.picks[i];S.picks[i]=k;sel=null;busy=false;buzz(22);save();dealIn=false;render();
@@ -639,10 +751,10 @@ function reveal(m){
   const sc=Q.filter((_,i)=>isRight(i)).length,pct=Math.round(sc/15*100);
   const msg=pct>=80?"Sharp thinking. You read past the surface evidence.":pct>=55?"Solid round. Flip the cards you missed to find the hidden pattern.":"Good start. Flip each card to see where the evidence pointed.";
   m.innerHTML=`<div class="hd"><div class="kick">Stage 5 · Reveal</div><h2>Answer Cards</h2></div>
-  <div class="grid"><div class="tile grad ${pct>=55?"g-lime":"g-pink"} score">${obj("trophy","obj")}<div class="kick">Your score</div><div class="big">${sc}/15</div><div class="pc">${pct}% correct</div><p>${msg}</p></div></div>
+  <div class="grid"><div class="tile grad g-dark score">${obj("trophy","obj")}<div class="kick">Your score</div><div class="big">${sc}/15</div><div class="pc">${pct}% correct</div><p>${msg}</p></div></div>
   <div class="flips">${Q.map((q,i)=>{const ck=correctKey(i),ok=isRight(i),on=S.flipped.includes(i);
    return `<button class="flip ${on?"on open":""}" data-act="flip" data-k="${i}" aria-expanded="${on}"><div class="in">
-   <div class="face front tile grad ${ok?"g-teal":"g-coral"}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="qnum">${pad(i+1)}</span><span class="dot" style="background:${ok?"#0c3b2b":"#fff"}"></span></div><div><h3>${q.t}</h3><div class="kick" style="margin-top:4px">Answer Card · tap to flip</div></div></div>
+   <div class="face front tile grad g-dark"><div style="display:flex;justify-content:space-between;align-items:center"><span class="qnum">${pad(i+1)}</span><span class="dot" style="background:${ok?"var(--ok)":"var(--bad)"}"></span></div><div><h3>${q.t}</h3><div class="kick" style="margin-top:4px">Answer Card · tap to flip</div></div></div>
    <div class="face back tile flat"><h3><span>${pad(i+1)} · ${q.t}</span><span class="vd ${ok?"y":"n"}">${ok?"Correct":"Missed"}</span></h3>
    <div class="ans" style="background:var(--tile2)"><span class="sw" style="background:${optCol(S.picks[i])}"></span><div><small>You played</small><b>${optText(i,S.picks[i])}</b></div></div>
    ${ok?"":`<div class="ans" style="background:var(--tile2)"><span class="sw" style="background:${optCol(ck)}"></span><div><small>Winning card</small><b>${optText(i,ck)}</b></div></div>`}
@@ -654,7 +766,7 @@ function reveal(m){
 /* ---------- OVERLAYS ---------- */
 function layer(h){$("#layer").innerHTML=h;document.body.style.overflow=h?"hidden":""}
 function drawer(){layer(`<div class="drawer" role="dialog" aria-label="Case File"><div class="in"><div class="rtop" style="padding-left:0;padding-right:0"><div class="t"><b>Case File</b><span>Abacus Motors, Yaramaika</span></div><button class="pill p-glass" style="width:44px;padding:0" data-act="close" aria-label="Close">${ico("i-x")}</button></div>${caseGrid()}</div></div>`)}
-function dialog(t,p,yes,act){layer(`<div class="ov" role="dialog" aria-label="${t}"><div class="tile grad g-lilac dlg"><h3>${t}</h3><p>${p}</p><div class="row"><button class="pill p-glass" data-act="close">Not yet</button><button class="pill p-dark" data-act="${act}">${yes}</button></div></div></div>`)}
+function dialog(t,p,yes,act){layer(`<div class="ov" role="dialog" aria-label="${t}"><div class="tile grad g-dark dlg"><h3>${t}</h3><p>${p}</p><div class="row"><button class="pill p-glass" data-act="close">Not yet</button><button class="pill p-dark" data-act="${act}">${yes}</button></div></div></div>`)}
 
 /* ---------- EVENTS ---------- */
 document.addEventListener("click",e=>{
@@ -672,7 +784,7 @@ document.addEventListener("click",e=>{
      else{S.profile[S.pIdx]=n;save();render();if(S.pIdx<4)setTimeout(()=>{if(S.stage===0&&S.profile[S.pIdx]===n)nextProfile()},360)}},
    pback:()=>{S.pIdx--;dealIn=true;save();render()},
    pnext:()=>{if(S.pIdx<4)nextProfile();else go(1)},
-   lec:()=>{stopDemo();S.lIdx=+k;save();render()},demo:()=>timer?stopDemo()||render():startDemo(),
+   lec:()=>{stopDemo();S.lIdx=+k;dealIn=true;save();render()},demo:()=>timer?stopDemo()||render():startDemo(),
    lprev:()=>{stopDemo();S.lIdx--;save();render()},
    lnext:()=>{stopDemo();if(S.lIdx<4){S.lIdx++;save();render()}else go(2)},
    read:()=>reader(+k),rprev:()=>rGo(rIdx-1),rnext:()=>rGo(rIdx+1),
@@ -693,11 +805,12 @@ document.addEventListener("click",e=>{
    doagain:()=>{Object.assign(S,{deals:deal(),picks:Array(15).fill(null),submitted:false,flipped:[],qIdx:0,unlocked:3});layer("");go(3)}};
   A[a]&&A[a]();
 });
-function nextProfile(){const c=$("#pc");const f=()=>{S.pIdx++;dealIn=true;save();render()};
-  if(RM||!c)return f();c.animate([{transform:"none",opacity:1},{transform:"translateX(-70px) rotate(-6deg)",opacity:0}],{duration:220,easing:"ease-in",fill:"forwards"}).onfinish=f}
+function nextProfile(){flyOut($("#pc"),-1,()=>{S.pIdx++;dealIn=true;save();render()})}
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&$("#layer").innerHTML){layer("");if(S.stage===2)render();return}
   if($("#pages")){if(e.key==="ArrowRight")rGo(rIdx+1);if(e.key==="ArrowLeft")rGo(rIdx-1);return}
+  const sw={0:"#pc",1:"#lt"}[S.stage];
+  if(sw&&!$("#layer").innerHTML&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const el=$(sw);el&&el.dispatchEvent(new CustomEvent("kswipe",{detail:e.key==="ArrowRight"?-1:1}))}
   if(S.stage===3&&!$("#layer").innerHTML&&!e.target.closest(".ocard")){if(e.key==="ArrowRight")moveQ(1);if(e.key==="ArrowLeft")moveQ(-1)}
 });
 render();
