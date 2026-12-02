@@ -2,12 +2,16 @@
 
 Mobile-first card game built from the Fintellect Pre-Simulation cards and the Abacus Motors (Yaramaika) case.
 
-**Flow:** Player Profile (5 cards) → Briefing (5 lectures, unlocked in order) → Case File (10 Abacus Motors text cards) → Scenario (15 Question Cards, 3 random Option Cards + "None of these" Wild Card each) → Reveal (Answer Cards).
+**Design:** uses the Studymate design language from [Study-Companion-App](https://github.com/ahmadok12/Study-Companion-App): light cool-grey ground, white bordered cards, purple-gradient actions, gradient tiles, Plus Jakarta Sans, white bottom bar. Dark mode is in the menu.
+
+**Flow:** Player Profile (5 critical-thinking questions: facts vs opinions, assumptions, alternatives, evaluate and decide, review and adapt) → Briefing (5 lectures, unlocked in order) → Case File (10 Abacus Motors text cards) → Scenario (15 Question Cards, 3 random Option Cards + "None of these" Wild Card each) → Reveal (Answer Cards).
 
 Open `index.html` in a browser, or enable GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
 
 ## Adding the lecture videos
 Put the files in `videos/` and set each `src` in the `LECTURES` list at the top of the script in `index.html`, e.g. `src:"videos/lecture1.mp4"`. Lectures with an empty `src` use an 8-second demo timer.
+
+Lectures can be skipped for now (Skip button, or swipe on). To make players watch each one to the end again, set `ALLOW_SKIP=false` at the top of the script.
 
 ## Content files
 - Case File: the `CASE` list in `index.html`, built from the Abacus Motors company profile & strategic briefing (.md)
