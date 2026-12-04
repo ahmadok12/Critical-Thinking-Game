@@ -11,7 +11,7 @@
     "intro": "Watch the five short videos before you open the case file.",
     "requireWatching": false,
     "items": [
-      { "id": "v1", "title": "What is critical thinking?", "description": "Examining evidence, testing assumptions and using sound reasoning to reach a judgment.", "src": "", "poster": "", "duration": "" },
+      { "id": "v1", "title": "What is critical thinking?", "description": "Examining evidence, testing assumptions and using sound reasoning to reach a judgment.", "src": "videos/01-what-is-critical-thinking.mp4", "poster": "videos/01-what-is-critical-thinking.jpg", "duration": "4:20" },
       { "id": "v2", "title": "Step back & widen perspective", "description": "Step back, recognize patterns and challenge assumptions before settling on an explanation.", "src": "", "poster": "", "duration": "" },
       { "id": "v3", "title": "Evaluate the problem", "description": "Define the real problem, assess its magnitude, map consequences, identify stakeholders and set criteria.", "src": "", "poster": "", "duration": "" },
       { "id": "v4", "title": "Decide, act & learn", "description": "Generate alternatives, evaluate and decide, act, review results, adapt and improve.", "src": "", "poster": "", "duration": "" },

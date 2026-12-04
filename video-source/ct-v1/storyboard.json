@@ -1,0 +1,304 @@
+[
+ {
+  "id": "hook",
+  "chip": "Hook",
+  "visual": "hook",
+  "lines": [
+   {
+    "p": 1,
+    "cap": "Sales have dropped for three months in a row."
+   },
+   {
+    "p": 2,
+    "cap": "In the review meeting, someone says what everyone is thinking: our competitors must be cheaper."
+   },
+   {
+    "p": 3,
+    "cap": "Within ten minutes, the team agrees to cut prices by ten percent."
+   },
+   {
+    "p": 4,
+    "cap": "Six weeks later, sales are still falling."
+   },
+   {
+    "p": 5,
+    "cap": "The real cause was never price. A key distributor had quietly stopped stocking the product."
+   },
+   {
+    "p": 6,
+    "cap": "The price cut cost the company money and fixed nothing."
+   },
+   {
+    "p": 7,
+    "cap": "The team did not lack intelligence or effort. They skipped one thing: thinking critically before they acted."
+   },
+   {
+    "p": 8,
+    "cap": "That is what this series is about."
+   }
+  ],
+  "board": [
+   {
+    "t": "focus",
+    "label": "THE REAL MISTAKE",
+    "s": "They skipped one thing: thinking critically before they acted.",
+    "hl": [
+     "thinking",
+     "critically"
+    ],
+    "at": 6,
+    "d": 1.2,
+    "to": 6
+   }
+  ]
+ },
+ {
+  "id": "define",
+  "chip": "What is critical thinking?",
+  "visual": "define",
+  "lines": [
+   {
+    "p": 9,
+    "cap": "Critical thinking means examining evidence, testing assumptions, and using sound reasoning to reach a judgment."
+   },
+   {
+    "p": 10,
+    "cap": "It is not about being negative or doubting everything. It is about being honest with yourself about what you actually know."
+   },
+   {
+    "p": 11,
+    "cap": "In practice, it comes down to three questions."
+   },
+   {
+    "p": 12,
+    "cap": "First, what do we know? These are the facts we can point to."
+   },
+   {
+    "p": 13,
+    "cap": "Second, what are we assuming? These are the beliefs we are treating as true without proof."
+   },
+   {
+    "p": 14,
+    "cap": "Third, what would change our mind? This is the evidence that would tell us we are wrong."
+   },
+   {
+    "p": 15,
+    "cap": "In the sales example, the fact was that sales had fallen for three months. The assumption was that competitors were cheaper."
+   },
+   {
+    "p": 16,
+    "cap": "And nobody asked the third question, so nobody went looking for the distributor problem."
+   }
+  ],
+  "board": [
+   {
+    "t": "focus",
+    "label": "DEFINITION",
+    "s": "Critical thinking means examining evidence, testing assumptions, and using sound reasoning to reach a judgment.",
+    "hl": [
+     "evidence,",
+     "assumptions,",
+     "judgment."
+    ],
+    "at": 0,
+    "d": 0,
+    "to": 0
+   }
+  ]
+ },
+ {
+  "id": "why",
+  "chip": "Why does it matter?",
+  "visual": "why",
+  "lines": [
+   {
+    "p": 17,
+    "cap": "Why does this matter? Because the explanation you accept shapes the action you take."
+   },
+   {
+    "p": 18,
+    "cap": "Accept the wrong explanation, and even a well-executed plan solves the wrong problem."
+   },
+   {
+    "p": 19,
+    "cap": "Critical thinking protects you in three ways."
+   },
+   {
+    "p": 20,
+    "cap": "It helps you find the cause before you spend time or money."
+   },
+   {
+    "p": 21,
+    "cap": "It exposes the trade-offs before you commit."
+   },
+   {
+    "p": 22,
+    "cap": "And it lets you explain your reasoning, so that others can check it and challenge it."
+   },
+   {
+    "p": 23,
+    "cap": "That last point is often overlooked. A decision that only makes sense inside your head cannot be improved by your team. A decision with visible reasoning can."
+   }
+  ],
+  "board": [
+   {
+    "t": "focus",
+    "label": "KEY POINT",
+    "s": "The explanation you accept shapes the action you take.",
+    "hl": [
+     "explanation",
+     "action"
+    ],
+    "at": 0,
+    "d": 1.1,
+    "to": 0
+   }
+  ]
+ },
+ {
+  "id": "when",
+  "chip": "When do we need it?",
+  "visual": "when",
+  "lines": [
+   {
+    "p": 24,
+    "cap": "You do not need a formal process to choose where to have lunch. So when should you slow down?"
+   },
+   {
+    "p": 25,
+    "cap": "Pause when a quick answer could send you in the wrong direction. There are three warning signs."
+   },
+   {
+    "p": 26,
+    "cap": "The first is recurrence. The same problem keeps coming back."
+   },
+   {
+    "p": 27,
+    "cap": "If the IT team has fixed the same printer fault every week for two months, they are treating a symptom, not the cause."
+   },
+   {
+    "p": 28,
+    "cap": "The second is uncertainty. The evidence is incomplete, or people disagree about what is going on."
+   },
+   {
+    "p": 29,
+    "cap": "The third is pressure. A client wants an answer by five o'clock, or a senior leader is pushing for a quick commitment."
+   },
+   {
+    "p": 30,
+    "cap": "Pressure is exactly when people skip the thinking, and exactly when they cannot afford to."
+   }
+  ],
+  "board": [
+   {
+    "t": "focus",
+    "label": "KEY POINT",
+    "s": "Pause when a quick answer could send you in the wrong direction.",
+    "hl": [
+     "Pause",
+     "wrong",
+     "direction."
+    ],
+    "at": 1,
+    "d": 0,
+    "to": 1
+   },
+   {
+    "t": "focus",
+    "label": "KEY POINT",
+    "s": "Pressure is exactly when people skip the thinking, and exactly when they cannot afford to.",
+    "hl": [
+     "skip",
+     "cannot",
+     "afford"
+    ],
+    "at": 6,
+    "d": 0,
+    "to": 6
+   }
+  ]
+ },
+ {
+  "id": "stakes",
+  "chip": "Which decisions deserve more scrutiny?",
+  "visual": "stakes",
+  "lines": [
+   {
+    "p": 31,
+    "cap": "Match the depth of your thinking to the stakes."
+   },
+   {
+    "p": 32,
+    "cap": "Give a decision more scrutiny when it is costly or hard to reverse, like signing a three-year lease."
+   },
+   {
+    "p": 33,
+    "cap": "When it affects several people or teams."
+   },
+   {
+    "p": 34,
+    "cap": "Or when it depends on a cause or a forecast that you have not yet verified."
+   }
+  ],
+  "board": [
+   {
+    "t": "focus",
+    "label": "KEY POINT",
+    "s": "Match the depth of your thinking to the stakes.",
+    "hl": [
+     "depth",
+     "stakes."
+    ],
+    "at": 0,
+    "d": 0,
+    "to": 0
+   }
+  ]
+ },
+ {
+  "id": "pause",
+  "chip": "Pause and think",
+  "visual": "pause",
+  "lines": [
+   {
+    "p": 35,
+    "cap": "Pause here for a moment. Think of one decision at work this month that deserved more scrutiny than it got. Which warning sign did you miss?",
+    "hold": 10,
+    "cue": "ring"
+   }
+  ],
+  "board": []
+ },
+ {
+  "id": "circle",
+  "chip": "The Critical Thinking Circle",
+  "visual": "circle",
+  "lines": [
+   {
+    "p": 36,
+    "cap": "So how do you think critically in a structured way? This programme uses the Critical Thinking Circle: three stages and thirteen steps."
+   },
+   {
+    "p": 37,
+    "cap": "Stage one, Step Back and Widen Perspective, is about understanding the situation."
+   },
+   {
+    "p": 38,
+    "cap": "Stage two, Evaluate the Problem, is about judging the problem and agreeing what a good decision must achieve."
+   },
+   {
+    "p": 39,
+    "cap": "Stage three, Decide, Act and Learn, is about choosing, following through, and learning from the results."
+   },
+   {
+    "p": 40,
+    "cap": "It is a circle, not a line, because what you learn at the end feeds the next decision."
+   },
+   {
+    "p": 41,
+    "cap": "In the next video, we start with stage one: how to step back before you settle on an explanation."
+   }
+  ],
+  "board": []
+ }
+]
