@@ -1,0 +1,254 @@
+{
+  "round": "post",
+  "title": "Post-simulation",
+  "subtitle": "Critical thinking · post-simulation scenario",
+  "_trainerNote": "The post-simulation option cards are not in the repo yet. Until they are added, each question is played as a reflection card: write your answer, then compare it with the answer card. To turn a question into a card hand, add 5 options to its \"options\" list and set \"answer\" to the id of the right option.",
+  "note": "Write the answer you would defend. When you lock in, you will see the answer card for each question.",
+  "source": {
+    "questions": "Nivara Pre-Simulation Questions.pdf (post-simulation pages)",
+    "answers": "Nivara Pre-Simulation Answer.pdf (post-simulation pages)",
+    "options": null
+  },
+  "questions": [
+    {
+      "id": "post-01",
+      "number": 1,
+      "title": "The Airline Expansion",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A regional airline has introduced six new international routes over the past two years. Passenger numbers increased by 28%, aircraft utilization improved, and international revenue increased significantly. However, operating profitability declined. Fuel prices remained relatively stable, while promotional fares and airport charges increased. Management believes the expansion has strengthened the airline's commercial position."
+        }
+      ],
+      "question": "Which information would be most useful in determining whether the expansion has created financial value?",
+      "options": [],
+      "answer": null,
+      "answerText": "Additional revenue and avoidable costs attributable to the new routes",
+      "exhibits": []
+    },
+    {
+      "id": "post-02",
+      "number": 2,
+      "title": "The Management Bias",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A company has experienced a decline in the performance of newly recruited graduates. Senior managers believe the quality of university education is deteriorating. However, graduates working under experienced supervisors generally meet performance expectations. Performance problems are concentrated in departments where supervisors manage large teams and provide limited feedback. Recruitment standards have remained unchanged."
+        }
+      ],
+      "question": "Which action would most directly address the likely underlying cause?",
+      "options": [],
+      "answer": null,
+      "answerText": "Improve supervisory capacity and on-the-job coaching",
+      "exhibits": []
+    },
+    {
+      "id": "post-03",
+      "number": 3,
+      "title": "The Price Reduction Strategy",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A home appliance manufacturer reduced prices by 12% to regain market share. Sales volumes subsequently increased by 25%. During the same period, consumer financing became cheaper, a competitor withdrew several products, and retailers expanded their distribution networks. The commercial director believes the price reduction was responsible for the improvement."
+        }
+      ],
+      "question": "Which evidence would best establish the actual contribution of the pricing strategy?",
+      "options": [],
+      "answer": null,
+      "answerText": "Performance of comparable products or markets without the price reduction, accounting for other changes",
+      "exhibits": []
+    },
+    {
+      "id": "post-04",
+      "number": 4,
+      "title": "The Warehouse Investment",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "An e-commerce company is considering constructing an additional warehouse because its current facility struggles during peak shopping periods. However, warehouse utilization averages only 55% throughout the year. Storage demand is highly seasonal, inventory turnover has slowed, and several product categories occupy substantial space despite generating limited sales."
+        }
+      ],
+      "question": "Which consideration should primarily determine whether the company invests in permanent additional warehouse capacity?",
+      "options": [],
+      "answer": null,
+      "answerText": "Expected sustained storage demand after inventory management improvements",
+      "exhibits": []
+    },
+    {
+      "id": "post-05",
+      "number": 5,
+      "title": "The Customer Service Problem",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A telecommunications company has experienced a significant increase in customer complaints following the introduction of new service packages. Management believes the call center is understaffed. However, complaint volumes vary considerably between packages, most complaints are received shortly after activation, and experienced customer service representatives are also struggling to resolve them."
+        }
+      ],
+      "question": "Which additional information would be most valuable in identifying the source of the problem?",
+      "options": [],
+      "answer": null,
+      "answerText": "Complaint patterns by service package, activation process and underlying issue",
+      "exhibits": []
+    },
+    {
+      "id": "post-06",
+      "number": 6,
+      "title": "The Employee Transport Service",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A large industrial company provides transport facilities for employees living in distant areas. The finance department proposes discontinuing the service because of rising operating costs. However, employees using company transport have lower absenteeism, fewer late arrivals and lower resignation rates. Public transport options are limited during early morning and late-night shifts."
+        }
+      ],
+      "question": "Which consideration should receive the greatest weight before discontinuing the service?",
+      "options": [],
+      "answer": null,
+      "answerText": "The combined impact on operating costs, attendance, employee retention and production continuity",
+      "exhibits": []
+    },
+    {
+      "id": "post-07",
+      "number": 7,
+      "title": "The Artificial Intelligence Opportunity",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A recruitment company is considering replacing its initial candidate-screening process with an AI-based system. The technology provider claims that screening time can be reduced by 70%. However, the system has not been tested on the company's specialist recruitment assignments, and incorrectly rejecting qualified candidates could damage client relationships. Competitors have already started adopting similar technologies."
+        }
+      ],
+      "question": "Which approach would best support an informed decision?",
+      "options": [],
+      "answer": null,
+      "answerText": "Test the system on selected assignments and compare accuracy, cost and outcomes with human screening",
+      "exhibits": []
+    },
+    {
+      "id": "post-08",
+      "number": 8,
+      "title": "The Energy Investment",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A manufacturing company faces rising electricity costs and frequent power interruptions. Management is evaluating different energy solutions. A solar energy system offers lower long-term operating costs but requires substantial initial investment. A generator-based solution is less expensive to install but has higher running costs. Production interruptions result in rejected materials and missed delivery commitments."
+        }
+      ],
+      "question": "Which criterion should carry the greatest weight when comparing the alternatives?",
+      "options": [],
+      "answer": null,
+      "answerText": "The total economic cost over the investment life, including reliability and production disruption",
+      "exhibits": []
+    },
+    {
+      "id": "post-09",
+      "number": 9,
+      "title": "The Product Launch Failure",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A pharmaceutical company regularly experiences delays when launching new products. The research department completes product development on time. Marketing prepares promotional material, and production has sufficient capacity. However, packaging approvals, regulatory submissions and distribution arrangements frequently fall behind schedule. Each department reports satisfactory performance against its individual targets."
+        }
+      ],
+      "question": "Which management action is most likely to improve overall product launch performance?",
+      "options": [],
+      "answer": null,
+      "answerText": "Establish end-to-end launch accountability with shared milestones across departments",
+      "exhibits": []
+    },
+    {
+      "id": "post-10",
+      "number": 10,
+      "title": "The Agricultural Transformation",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "An agricultural equipment company introduced a subscription-based machinery rental service for small farmers. After one year, subscription numbers remain below expectations. However, farmers who use the service during planting and harvesting seasons report significant benefits. Many potential customers are reluctant to commit to monthly payments throughout the year because their income is seasonal. Management is considering discontinuing the service."
+        }
+      ],
+      "question": "Which decision is best supported by the available evidence?",
+      "options": [],
+      "answer": null,
+      "answerText": "Test a seasonal or usage-based payment model aligned with farmers' income patterns",
+      "exhibits": []
+    },
+    {
+      "id": "post-11",
+      "number": 11,
+      "title": "The Agentic AI Race",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "Six months after Nivara's strategic review, a major competitor launches an Agentic AI platform at substantially lower prices. Several existing customers express interest in similar services, but none has committed to a commercial contract. Nivara's technology team recommends accelerating investment, while the CFO advises caution because of the company's financial position. An international technology partner has also offered Nivara access to its platform."
+        }
+      ],
+      "question": "Which factor should primarily determine whether Nivara accelerates its own Agentic AI investment?",
+      "options": [],
+      "answer": null,
+      "answerText": "Evidence of commercially viable customer demand and the relative economics of building versus partnering",
+      "exhibits": []
+    },
+    {
+      "id": "post-12",
+      "number": 12,
+      "title": "The Misleading Revenue Stability",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "Nivara's recurring business continues to generate substantial revenue despite declining new business. Management considers this evidence of strong customer loyalty. However, recent customer interviews reveal that several clients are maintaining existing contracts because switching technology providers is expensive and operationally disruptive. Some are already evaluating alternative suppliers for their next contract period. Customer satisfaction scores have remained relatively stable."
+        }
+      ],
+      "question": "Which information would provide the strongest indication of Nivara's future recurring revenue stability?",
+      "options": [],
+      "answer": null,
+      "answerText": "Upcoming renewal commitments, customer switching plans and competitive alternatives",
+      "exhibits": []
+    },
+    {
+      "id": "post-13",
+      "number": 13,
+      "title": "The Workforce Restructuring Conflict",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "As part of its restructuring review, Nivara identifies 200 positions that could potentially be eliminated or redeployed. An internal assessment indicates that 80 employees have the potential to develop skills for new business areas. Some employees in the affected departments possess specialist knowledge essential to maintaining existing customer contracts. The CFO wants immediate cost reductions, while the HR director recommends retaining employees for future business requirements."
+        }
+      ],
+      "question": "Which approach best balances Nivara's financial and operational interests?",
+      "options": [],
+      "answer": null,
+      "answerText": "Assess roles against future capability needs and contractual dependencies before deciding on phased reductions, retention and redeployment",
+      "exhibits": []
+    },
+    {
+      "id": "post-14",
+      "number": 14,
+      "title": "The Investment Under Pressure",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "Nivara has completed the initial phase of a new technology investment. The project remains strategically relevant, but expected customer adoption is slower than anticipated. Revised projections indicate that returns during the next two years may not cover the project's financing costs. Longer-term growth remains possible but uncertain. The technology director argues that abandoning the project would waste the investment already made."
+        }
+      ],
+      "question": "Which consideration should primarily determine whether Nivara releases additional funding?",
+      "options": [],
+      "answer": null,
+      "answerText": "Expected future incremental cash flows, investment risk, financing costs and alternative uses of capital",
+      "exhibits": []
+    },
+    {
+      "id": "post-15",
+      "number": 15,
+      "title": "The Unexpected Strategic Signal",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "Twelve months after its strategic review, Nivara introduces a redesigned version of its traditional managed IT services. The redesigned offering combines existing infrastructure capabilities with selected AI-enabled features. Customer response is stronger than anticipated, and several new contracts have been secured without requiring major additional investment. Meanwhile, demand for some advanced standalone AI solutions remains below initial forecasts. The Board had previously considered reducing its exposure to traditional IT services."
+        }
+      ],
+      "question": "Which response demonstrates the strongest strategic judgment?",
+      "options": [],
+      "answer": null,
+      "answerText": "Reassess the original portfolio assumptions and redirect investment where emerging evidence supports greater long-term value",
+      "exhibits": []
+    }
+  ]
+}

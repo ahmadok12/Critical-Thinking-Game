@@ -1,0 +1,61 @@
+{
+  "title": "Your thinking profile",
+  "intro": "Five quick situations. There are no right or wrong answers here: pick the response closest to what you would really do first.",
+  "questions": [
+    {
+      "id": "ob-1",
+      "skill": "Separate facts from opinions",
+      "prompt": "A teammate says, “Customers don’t like our new service.” What would you ask first?",
+      "options": [
+        { "id": "a", "text": "“What did the customers say?”" },
+        { "id": "b", "text": "“Which part didn’t they like?”" },
+        { "id": "c", "text": "“How many people said that?”" },
+        { "id": "d", "text": "“Has anyone told the team leader?”" }
+      ]
+    },
+    {
+      "id": "ob-2",
+      "skill": "Check your assumptions",
+      "prompt": "Someone usually replies to your messages quickly. Today, you’ve heard nothing. What’s your first thought?",
+      "options": [
+        { "id": "a", "text": "“They must be busy.”" },
+        { "id": "b", "text": "“Maybe they missed my message.”" },
+        { "id": "c", "text": "“Maybe they need time to answer.”" },
+        { "id": "d", "text": "“I wonder what happened. I’ll check.”" }
+      ]
+    },
+    {
+      "id": "ob-3",
+      "skill": "Generate alternatives",
+      "prompt": "Your team needs to meet today, but the meeting room is already booked. What would you suggest first?",
+      "options": [
+        { "id": "a", "text": "“Can we meet somewhere else?”" },
+        { "id": "b", "text": "“Can we make it a quick phone call?”" },
+        { "id": "c", "text": "“Can we sort this out by message?”" },
+        { "id": "d", "text": "“Can we use the room later today?”" }
+      ]
+    },
+    {
+      "id": "ob-4",
+      "skill": "Evaluate and decide",
+      "prompt": "You need a delivery tomorrow. One supplier costs less. Another has always delivered on time. What matters most to you?",
+      "options": [
+        { "id": "a", "text": "How much money we could save." },
+        { "id": "b", "text": "How much trouble a late delivery would cause." },
+        { "id": "c", "text": "How well each supplier has done before." },
+        { "id": "d", "text": "Whether we have a backup if the delivery is late." }
+      ]
+    },
+    {
+      "id": "ob-5",
+      "skill": "Review and adapt",
+      "prompt": "Your team tried a new way to handle customer calls. A week later, some calls are faster, but others take longer. What would you do first?",
+      "options": [
+        { "id": "a", "text": "Look at one fast call and one slow call." },
+        { "id": "b", "text": "Ask the team which part slows them down." },
+        { "id": "c", "text": "Change one step and try again." },
+        { "id": "d", "text": "Give it another week and check again." }
+      ]
+    }
+  ]
+}

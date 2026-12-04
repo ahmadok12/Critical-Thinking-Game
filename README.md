@@ -1,5 +1,7 @@
 # Critical Thinking Simulation — card game prototype
 
+> **Desktop web version:** see [`web/`](web/README.md). It has a split-screen case file and card table, and keeps all content in JSON files.
+
 Mobile-first card game built from the Fintellect Pre-Simulation cards and the Abacus Motors (Yaramaika) case.
 
 **Design:** uses the Studymate design language from [Study-Companion-App](https://github.com/ahmadok12/Study-Companion-App): light cool-grey ground, white bordered cards, purple-gradient actions, gradient tiles, Plus Jakarta Sans, white bottom bar. Dark mode is in the menu.
