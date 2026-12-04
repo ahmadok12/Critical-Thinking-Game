@@ -240,6 +240,7 @@
       <aside class="cf-callout"><b>Problem statement</b><p>${esc(d.problemStatement)}</p></aside>
       <h3 class="cf-h">Information to request next</h3><ul class="cf-list">${d.furtherInformation.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></article>`;
   }
+  function hashStr(t) { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return String(h); }
   function favLabel(id, secs) {
     if (id.startsWith("exhibit-")) {
       const n = +id.slice(8);
@@ -252,7 +253,9 @@
   function mountCasePane(host, opts = {}) {
     const secs = paneSections(!!opts.solution);
     st.favs = st.favs || [];
-    const docHtml = secs.map((s) => `<section class="cp-sec" id="sec-${esc(s.id)}" data-sec="${esc(s.id)}">${s.html}</section>`).join("");
+    st.annot = st.annot || {};
+    const secHtml = (s) => { const a = st.annot[s.id]; return a && a.h === hashStr(s.html) ? a.html : s.html; };
+    const docHtml = secs.map((s) => `<section class="cp-sec" id="sec-${esc(s.id)}" data-sec="${esc(s.id)}">${secHtml(s)}</section>`).join("");
     host.classList.toggle("is-reading", !!opts.reading);
     host.innerHTML = `
       <div class="cp-rail" title="Open the case file (C)"><span>Case file</span></div>
@@ -263,6 +266,7 @@
         <div class="cp-scroll">
           <p class="cp-label">Favourites</p>
           <ul class="cp-favs"></ul>
+          <div class="cp-annot" hidden><span><b class="n">0</b> annotations</span><button class="link" data-clear-ann>Clear all</button></div>
           <p class="cp-label">Sections</p>
           <ul class="cp-nav">${secs.map((s) => `<li><button class="cp-link ${s.special ? "special" : ""}" data-target="sec-${esc(s.id)}"><span>${esc(s.tab)}</span></button><ul class="cp-exh" data-for="${esc(s.id)}">${caseRender.exhibits.filter((e) => e.section === s.id).map((e) => `<li><button class="cp-sublink" data-target="exhibit-${e.n}"><b>${e.n}</b>${esc(e.title)}</button></li>`).join("")}</ul></li>`).join("")}</ul>
         </div>
@@ -407,7 +411,145 @@
       else if (e.key === "Escape") { input.value = ""; search(""); input.blur(); }
     });
 
+    /* ---------- annotations: select text, then highlight / bold / italic / underline / strike / erase ---------- */
+    const annBar = document.createElement("div");
+    annBar.className = "ann-bar";
+    annBar.hidden = true;
+    annBar.innerHTML = `
+      <button data-ann="hl-y" class="sw y" title="Highlight yellow"></button>
+      <button data-ann="hl-g" class="sw g" title="Highlight green"></button>
+      <button data-ann="hl-b" class="sw b" title="Highlight blue"></button>
+      <button data-ann="hl-p" class="sw p" title="Highlight pink"></button>
+      <span class="sep"></span>
+      <button data-ann="b" title="Bold (Ctrl/Cmd+B)"><b>B</b></button>
+      <button data-ann="i" title="Italic (Ctrl/Cmd+I)"><i>I</i></button>
+      <button data-ann="u" title="Underline (Ctrl/Cmd+U)"><u>U</u></button>
+      <button data-ann="s" title="Strikethrough"><s>S</s></button>
+      <span class="sep"></span>
+      <button data-ann="erase" class="erase" title="Erase annotations in the selection"><span class="i-erase"></span>Erase</button>`;
+    document.body.appendChild(annBar);
+    const ANN_CLASSES = ["hl-y", "hl-g", "hl-b", "hl-p", "b", "i", "u", "s"];
+    function selRange() {
+      const sel = window.getSelection();
+      if (!sel.rangeCount || sel.isCollapsed) return null;
+      const r = sel.getRangeAt(0);
+      if (!body.contains(r.commonAncestorContainer)) return null;
+      return r;
+    }
+    function textNodesIn(r) {
+      const root = r.commonAncestorContainer.nodeType === 3 ? r.commonAncestorContainer.parentNode : r.commonAncestorContainer;
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => (!n.nodeValue.trim() || n.parentElement.closest("svg, button, .fav, figcaption .ex-no") || !r.intersectsNode(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      });
+      const out = [];
+      while (w.nextNode()) out.push(w.currentNode);
+      return out;
+    }
+    function applyAnn(kind) {
+      const r = selRange();
+      if (!r) return;
+      clearMarks();
+      const nodes = textNodesIn(r);
+      if (kind === "erase") {
+        // Remove annotations only from the selected text: split each annotated span around it.
+        nodes.forEach((n) => {
+          const start = n === r.startContainer ? r.startOffset : 0;
+          const end = n === r.endContainer ? r.endOffset : n.nodeValue.length;
+          if (end <= start) return;
+          let t = n;
+          if (end < t.nodeValue.length) t.splitText(end);
+          if (start > 0) t = t.splitText(start);
+          let sp = t.parentElement.closest(".an");
+          while (sp && body.contains(sp)) {
+            const before = document.createRange(); before.setStart(sp, 0); before.setEndBefore(t);
+            const after = document.createRange(); after.setStartAfter(t); after.setEnd(sp, sp.childNodes.length);
+            const bFrag = before.extractContents(), aFrag = after.extractContents();
+            if (bFrag.textContent) { const c = sp.cloneNode(false); c.appendChild(bFrag); sp.before(c); }
+            if (aFrag.textContent) { const c = sp.cloneNode(false); c.appendChild(aFrag); sp.after(c); }
+            // t may sit inside non-annotation markup within sp (e.g. <strong>): keep that wrapper
+            let keep = t; while (keep.parentNode !== sp) keep = keep.parentNode;
+            sp.replaceWith(keep);
+            sp = t.parentElement.closest(".an");
+          }
+        });
+        body.normalize();
+      } else {
+        nodes.forEach((n) => {
+          let start = n === r.startContainer ? r.startOffset : 0;
+          let end = n === r.endContainer ? r.endOffset : n.nodeValue.length;
+          if (end <= start) return;
+          // If this text already sits in an annotation of the same highlight family, swap colour instead of nesting.
+          if (kind.startsWith("hl-")) {
+            const own = n.parentElement.closest(".an");
+            if (own && own.dataset.k && own.dataset.k.startsWith("hl-") && start === 0 && end === n.nodeValue.length && own.childNodes.length === 1) { own.dataset.k = kind; own.className = "an an-" + kind; return; }
+          }
+          let target = n;
+          if (end < target.nodeValue.length) target.splitText(end);
+          if (start > 0) target = target.splitText(start);
+          const sp = document.createElement("span");
+          sp.className = "an an-" + kind;
+          sp.dataset.k = kind;
+          target.replaceWith(sp);
+          sp.appendChild(target);
+        });
+      }
+      window.getSelection().removeAllRanges();
+      annBar.hidden = true;
+      persistAnn();
+      if (input.value.trim().length >= 2) search(input.value);
+    }
+    function persistAnn() {
+      st.annot = st.annot || {};
+      $$(".cp-sec", body).forEach((sec) => {
+        const id = sec.dataset.sec;
+        const orig = secs.find((x) => x.id === id);
+        if (!orig) return;
+        const has = !!$(".an", sec);
+        if (!has) { delete st.annot[id]; return; }
+        const clone = sec.cloneNode(true);
+        $$("mark.hit", clone).forEach((m) => m.replaceWith(document.createTextNode(m.textContent)));
+        $$(".fav", clone).forEach((f) => f.remove());
+        st.annot[id] = { h: hashStr(orig.html), html: clone.innerHTML };
+      });
+      save();
+      renderAnnCount();
+    }
+    function renderAnnCount() {
+      const n = $$(".an", body).length;
+      const el = $(".cp-annot", host);
+      if (el) { el.hidden = !n; $(".n", el).textContent = n; }
+    }
+    function placeBar() {
+      const r = selRange();
+      if (!r) { annBar.hidden = true; return; }
+      const rect = r.getBoundingClientRect();
+      annBar.hidden = false;
+      const w = annBar.offsetWidth, h = annBar.offsetHeight;
+      let x = rect.left + rect.width / 2 - w / 2, y = rect.top - h - 10;
+      if (y < 64) y = rect.bottom + 10;
+      x = Math.max(8, Math.min(window.innerWidth - w - 8, x));
+      annBar.style.left = x + "px"; annBar.style.top = y + "px";
+      if (anim() && annBar._shownFor !== r.toString()) G.fromTo(annBar, { y: 6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.25, ease: "power2.out" });
+      annBar._shownFor = r.toString();
+    }
+    annBar.addEventListener("mousedown", (e) => e.preventDefault()); // keep the selection while clicking the toolbar
+    $$("[data-ann]", annBar).forEach((b) => b.addEventListener("click", () => applyAnn(b.dataset.ann)));
+    body.addEventListener("mouseup", () => setTimeout(placeBar, 0));
+    body.addEventListener("keyup", (e) => { if (e.shiftKey || e.key.startsWith("Arrow")) placeBar(); });
+    body.addEventListener("scroll", () => { if (!annBar.hidden) placeBar(); });
+    body.addEventListener("keydown", (e) => {
+      if (!(e.metaKey || e.ctrlKey) || !selRange()) return;
+      const k = { b: "b", i: "i", u: "u" }[e.key.toLowerCase()];
+      if (k) { e.preventDefault(); applyAnn(k); }
+    });
+    const onDocDown = (e) => { if (!annBar.contains(e.target) && !body.contains(e.target)) annBar.hidden = true; };
+    document.addEventListener("mousedown", onDocDown);
+    // remove the toolbar when this pane is replaced
+    const mo = new MutationObserver(() => { if (!document.body.contains(host) || !host.contains(body)) { annBar.remove(); document.removeEventListener("mousedown", onDocDown); mo.disconnect(); } });
+    mo.observe(document.body, { childList: true, subtree: true });
+
     body.innerHTML = docHtml;
+    renderAnnCount();
     decorate();
     renderFavs();
     $$(".cp-link, .cp-sublink", host).forEach((b) => b.addEventListener("click", () => goto(b.dataset.target)));
@@ -418,6 +560,10 @@
     spy();
     host._show = (id) => goto(id);
     host._search = () => { input.focus(); input.select(); };
+    $("[data-clear-ann]", host).addEventListener("click", () => {
+      openModal(`<h2>Clear all annotations?</h2><p>This removes every highlight and text style you added to the case file.</p><div class="modal-actions"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="doClearAnn">Clear all</button></div>`,
+        (m) => $("#doClearAnn", m).addEventListener("click", () => { $$(".an", body).forEach((sp) => sp.replaceWith(...sp.childNodes)); body.normalize(); persistAnn(); closeModal(); toast("Annotations cleared"); }));
+    });
   }
   function setPane(mode) {
     st.pane = mode;
