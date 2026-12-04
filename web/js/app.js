@@ -657,19 +657,35 @@
   /* Cards can be clicked or dragged. Drag a hand card onto the table to play it;
      drag the played card back down to the hand to take it back. */
   function bindHand(root, onPick) {
+    document.querySelectorAll("body > .drag-ghost").forEach((g) => { G && G.killTweensOf(g); g.remove(); });
     const mid = $(".tbl-mid", root), hand = $(".hand", root), slot = $(".slot", root);
     const inside = (r, x, y, pad = 0) => x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
     function draggable(card, kind) {
-      let sx = 0, sy = 0, ghost = null, dragging = false, startRect = null, ox = 0, oy = 0;
+      let sx = 0, sy = 0, ghost = null, dragging = false, startRect = null, ox = 0, oy = 0, pid = null;
+      // The gesture is tracked on window, not the card, so a release anywhere
+      // (outside the card, outside the window, after a re-render) always ends it.
+      const listen = (on) => {
+        const f = on ? "addEventListener" : "removeEventListener";
+        window[f]("pointermove", move, true);
+        window[f]("pointerup", end, true);
+        window[f]("pointercancel", end, true);
+        window[f]("blur", end);
+        window[f]("keydown", esc, true);
+        document[f]("visibilitychange", end);
+      };
+      const esc = (e) => { if (e.key === "Escape") end({ type: "cancel" }); };
       card.addEventListener("pointerdown", (e) => {
         if (e.button !== 0) return;
-        sx = e.clientX; sy = e.clientY; dragging = false;
+        if (startRect) end({ type: "cancel" });
+        sx = e.clientX; sy = e.clientY; dragging = false; pid = e.pointerId;
         startRect = card.getBoundingClientRect();
         ox = sx - startRect.left; oy = sy - startRect.top;
-        card.setPointerCapture(e.pointerId);
+        listen(true);
       });
-      card.addEventListener("pointermove", (e) => {
-        if (!startRect) return;
+      function move(e) {
+        if (!startRect || (pid != null && e.pointerId !== pid)) return;
+        // Button already up but no pointerup arrived (e.g. released outside the window)
+        if (e.buttons === 0) { end({ type: "pointerup", clientX: e.clientX, clientY: e.clientY }); return; }
         if (!dragging) {
           if (Math.hypot(e.clientX - sx, e.clientY - sy) < 6) return;
           dragging = true;
@@ -688,37 +704,39 @@
           root.classList.add(kind === "hand" ? "dragging-in" : "dragging-out");
           sfx();
         }
+        e.preventDefault();
         const x = e.clientX - ox, y = e.clientY - oy;
         const tilt = Math.max(-10, Math.min(10, (e.clientX - sx) / 18));
         if (ghost._qx) { ghost._qx(x - startRect.left); ghost._qy(y - startRect.top); ghost._qr(tilt); }
         else ghost.style.transform = `translate(${x - startRect.left}px, ${y - startRect.top}px) rotate(${tilt}deg) scale(1.06)`;
         const over = kind === "hand" ? inside(mid.getBoundingClientRect(), e.clientX, e.clientY) : inside(hand.getBoundingClientRect(), e.clientX, e.clientY, 20);
         root.classList.toggle("drop-ok", over);
-      });
-      const end = (e) => {
+      }
+      function end(e) {
         if (!startRect) return;
+        if (e && e.pointerId != null && pid != null && e.pointerId !== pid) return;
+        listen(false);
         const wasDragging = dragging;
-        startRect && card.hasPointerCapture && card.hasPointerCapture(e.pointerId) && card.releasePointerCapture(e.pointerId);
-        if (!wasDragging) { startRect = null; return; }
-        const ok = root.classList.contains("drop-ok") && e.type === "pointerup";
+        startRect = null; dragging = false; pid = null;
+        if (!wasDragging) return;
+        const ok = root.classList.contains("drop-ok") && e && e.type === "pointerup" && root.isConnected;
         root.classList.remove("dragging-in", "dragging-out", "drop-ok");
         card._suppressClick = true;
         setTimeout(() => (card._suppressClick = false), 0);
         const g = ghost; ghost = null;
+        if (!g) return;
         const from = g.getBoundingClientRect();
         if (ok) {
+          G && G.killTweensOf(g);
           g.remove();
           onPick(kind === "hand" ? card.dataset.id : null, from);
         } else {
           // spring back to where it came from
           const done = () => { g.remove(); card.classList.remove("drag-src"); };
-          if (anim()) { G.killTweensOf(g); G.to(g, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.6, ease: "back.out(1.3)", onComplete: done }); }
-          else done();
+          if (anim() && card.isConnected) { G.killTweensOf(g); G.to(g, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.6, ease: "back.out(1.3)", onComplete: done }); }
+          else { G && G.killTweensOf(g); done(); }
         }
-        startRect = null; dragging = false;
-      };
-      card.addEventListener("pointerup", end);
-      card.addEventListener("pointercancel", end);
+      }
       card.addEventListener("click", (e) => {
         if (card._suppressClick) { e.preventDefault(); return; }
         if (kind === "hand") onPick(card.dataset.id, card.getBoundingClientRect());
