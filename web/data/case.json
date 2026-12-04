@@ -1,0 +1,2063 @@
+{
+  "company": "Abacus Motors",
+  "title": "Abacus Motors — Strategic Business Review 2027",
+  "subtitle": "Yaramaika · Stage 1: Understand · November 2026",
+  "source": "Abacus Motors Yaramaika 1-12.pdf",
+  "sections": [
+    {
+      "id": "brief",
+      "tab": "Brief",
+      "title": "Message from the Chief Executive Officer",
+      "card": "Card 01 · Card 07B",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/img/ceo.jpg",
+          "alt": "James Piker, Chief Executive Officer",
+          "caption": "James Piker, Chief Executive Officer",
+          "float": "right"
+        },
+        {
+          "type": "lead",
+          "text": "As we approach the end of 2026, Abacus Motors stands at an important strategic moment."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Although sales have shown signs of recovery, our overall **financial performance, cost efficiency and operational effectiveness remain below expectations**. Over the past few years, we have invested significantly in **manufacturing automation and business transformation**, yet the expected gains in productivity and efficiency have not been fully realized.",
+            "Our **dealer network** remains one of our strongest assets, but its performance has been uneven. There is clear room to improve **customer reach, sales conversion and after-sales effectiveness**.",
+            "The performance of our **recently introduced vehicle** has been below expectations. However, this should not discourage innovation. Instead, it should push us to **learn faster, think more critically and make better strategic choices**.",
+            "Looking ahead, I believe **hybrid and electric vehicles** will play an increasingly important role in our future. At the same time, we must strengthen the **safety, technology and comfort features** of our existing portfolio while preserving the **affordability** that has been central to our market success.",
+            "These ambitions will require **investment, capability building and stronger coordination across the business**. However, our financial resources are limited, and we must make **careful decisions about priorities**.",
+            "For this reason, I have asked a **cross-functional management committee** to review Abacus Motors' current business position and recommend a **practical strategic way forward for 2027**.",
+            "I encourage you to **challenge assumptions, question current practices** and approach this task with **confidence, ownership and critical thinking**.",
+            "I look forward to your recommendations at the forthcoming Board meeting."
+          ]
+        },
+        {
+          "type": "signature",
+          "name": "James Piker",
+          "role": "Chief Executive Officer · November 2026"
+        },
+        {
+          "type": "heading",
+          "text": "Management investigation — your task"
+        },
+        {
+          "type": "callout",
+          "title": "From the CEO to the Management Committee",
+          "text": "The Board has reviewed the latest business information, including market and customer performance. We need an independent, evidence-based assessment of Abacus Motors' current business position before finalizing the 2027 business plan."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Step back",
+              "text": "Assess the overall business position. Identify what has changed over the past three years."
+            },
+            {
+              "title": "Recognize patterns",
+              "text": "Identify at least five significant relationships, trends or contradictions across financial, commercial, operational and customer information."
+            },
+            {
+              "title": "Identify root causes",
+              "text": "Develop three possible explanations for the company's current performance. Support each with evidence from the cards."
+            },
+            {
+              "title": "Challenge assumptions",
+              "text": "Identify three existing management beliefs or plans that may no longer be valid. What evidence supports or challenges them?"
+            },
+            {
+              "title": "Define the real problem",
+              "text": "Based on your analysis, define the most significant business problem that requires management intervention. Also identify what additional information is needed to validate your diagnosis."
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Expected deliverables · 25–30 minutes",
+          "items": [
+            "Five significant business observations / insights",
+            "Three possible root causes (with evidence)",
+            "Three management assumptions to challenge",
+            "One clearly defined problem statement",
+            "Additional information required (if any)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "tab": "Company",
+      "title": "Company profile",
+      "card": "Card 02",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/img/plant.jpg",
+          "alt": "Abacus Motors manufacturing plant, Karachi",
+          "caption": "Manufacturing plant, Karachi",
+          "float": "right"
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Abacus Motors is a leading Pakistani automotive manufacturer, assembling and manufacturing passenger cars for the domestic market. With a focus on quality, safety and value, the company offers a diverse range of cars through a nationwide sales and service network."
+          ]
+        },
+        {
+          "type": "kpis",
+          "title": "At a glance",
+          "items": [
+            {
+              "label": "Established",
+              "value": "1993"
+            },
+            {
+              "label": "Employees",
+              "value": "~4,800"
+            },
+            {
+              "label": "Manufacturing plant",
+              "value": "Karachi"
+            },
+            {
+              "label": "Dealer network",
+              "value": "110+ cities"
+            },
+            {
+              "label": "Installed capacity",
+              "value": "120,000",
+              "note": "vehicles per year"
+            },
+            {
+              "label": "Segment",
+              "value": "Passenger cars"
+            }
+          ]
+        },
+        {
+          "type": "kpis",
+          "title": "Key figures (2026)",
+          "items": [
+            {
+              "label": "Production",
+              "value": "93,000",
+              "note": "vehicles"
+            },
+            {
+              "label": "Sales",
+              "value": "85,000",
+              "note": "vehicles"
+            },
+            {
+              "label": "Capacity utilization",
+              "value": "77.5%"
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "title": "Our journey",
+          "items": [
+            {
+              "year": "1993",
+              "text": "Company established"
+            },
+            {
+              "year": "1996",
+              "text": "Local car assembly commenced"
+            },
+            {
+              "year": "2005",
+              "text": "Nationwide dealership expansion"
+            },
+            {
+              "year": "2015",
+              "text": "Manufacturing capacity and model range expanded"
+            },
+            {
+              "year": "2022",
+              "text": "Automation and quality upgrades initiated"
+            },
+            {
+              "year": "2026",
+              "text": "Terra mild hybrid & Eon limited launch"
+            },
+            {
+              "year": "2027",
+              "text": "EV expansion under review"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Core strengths",
+          "items": [
+            "Local manufacturing and assembly",
+            "Nationwide sales and service support",
+            "Trusted brand with a large customer base",
+            "Capability in advanced and greener technologies (hybrid and EV)"
+          ]
+        },
+        {
+          "type": "products",
+          "title": "Product portfolio (passenger cars)",
+          "items": [
+            {
+              "name": "Astra",
+              "type": "Compact hatchback",
+              "img": "assets/img/astra.jpg"
+            },
+            {
+              "name": "Viva",
+              "type": "Sedan",
+              "img": "assets/img/viva.jpg"
+            },
+            {
+              "name": "Evero",
+              "type": "Multipurpose van",
+              "img": "assets/img/evero.jpg"
+            },
+            {
+              "name": "Terra",
+              "type": "Crossover (mild hybrid)",
+              "img": "assets/img/terra.jpg"
+            },
+            {
+              "name": "Eon",
+              "type": "Battery electric vehicle (BEV)",
+              "img": "assets/img/eon.jpg"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Our purpose",
+          "text": "To deliver reliable, safe and increasingly sustainable mobility solutions for Pakistan and the region."
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "tab": "Products",
+      "title": "Product portfolio & unit economics",
+      "card": "Card 03",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "2026 product portfolio",
+          "unit": "Full-year management estimates",
+          "columns": [
+            "Model",
+            "Type",
+            "Engine",
+            "Net selling price (PKR M)"
+          ],
+          "align": [
+            "l",
+            "l",
+            "l",
+            "r"
+          ],
+          "rows": [
+            [
+              "Astra",
+              "Compact hatchback",
+              "1.0 L petrol",
+              "2.90"
+            ],
+            [
+              "Viva",
+              "Sedan",
+              "1.3 L petrol",
+              "4.50"
+            ],
+            [
+              "Evero",
+              "Multipurpose van",
+              "1.2 L petrol",
+              "3.40"
+            ],
+            [
+              "Terra",
+              "Crossover (mild hybrid)",
+              "1.5 L petrol + 48V",
+              "6.60"
+            ],
+            [
+              "Eon",
+              "Battery electric vehicle · limited launch 2026",
+              "Electric",
+              "7.00"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Unit economics",
+          "unit": "PKR million per vehicle · 2026 estimates",
+          "columns": [
+            "Cost / profitability measure",
+            "Astra",
+            "Viva",
+            "Evero",
+            "Terra",
+            "Eon *"
+          ],
+          "rows": [
+            [
+              "Variable manufacturing cost",
+              "2.17",
+              "3.21",
+              "2.44",
+              "5.83",
+              "6.20"
+            ],
+            [
+              "Total manufacturing cost",
+              "2.36",
+              "3.51",
+              "2.67",
+              "6.53",
+              "6.85"
+            ],
+            {
+              "cells": [
+                "Gross profit per unit",
+                "0.54",
+                "0.99",
+                "0.73",
+                "0.07",
+                "0.15"
+              ],
+              "style": "subtotal"
+            },
+            [
+              "Variable selling & distribution cost",
+              "0.07",
+              "0.11",
+              "0.09",
+              "0.17",
+              "0.18"
+            ],
+            {
+              "cells": [
+                "Contribution per unit",
+                "0.66",
+                "1.18",
+                "0.87",
+                "0.60",
+                "0.62"
+              ],
+              "style": "subtotal"
+            },
+            {
+              "cells": [
+                "Contribution margin",
+                "22.8%",
+                "26.2%",
+                "25.6%",
+                "9.1%",
+                "8.9%"
+              ],
+              "style": "total"
+            }
+          ],
+          "note": "Basis of costing: net selling prices exclude sales taxes and dealer margins. Total manufacturing cost includes allocated fixed factory overhead. Contribution = net selling price less variable manufacturing and selling costs. Corporate overhead, financing and taxes excluded. * Eon: indicative launch-year unit costs, adopted from the earlier planning estimates."
+        },
+        {
+          "type": "chart",
+          "title": "Contribution margin by model, 2026",
+          "chart": {
+            "kind": "bar",
+            "categories": [
+              "Astra",
+              "Viva",
+              "Evero",
+              "Terra",
+              "Eon"
+            ],
+            "series": [
+              {
+                "name": "Contribution margin",
+                "values": [
+                  22.8,
+                  26.2,
+                  25.6,
+                  9.1,
+                  8.9
+                ]
+              }
+            ],
+            "suffix": "%",
+            "decimals": 1
+          }
+        },
+        {
+          "type": "heading",
+          "text": "Product lineup summary sheet"
+        },
+        {
+          "type": "paragraph",
+          "text": "A second Card 03 summary sheet in the case pack lists the following specifications and unit economics. Its figures are reproduced exactly as printed."
+        },
+        {
+          "type": "table",
+          "title": "Product lineup (summary sheet)",
+          "columns": [
+            "Model",
+            "Type",
+            "Engine",
+            "Net selling price"
+          ],
+          "align": [
+            "l",
+            "l",
+            "l",
+            "r"
+          ],
+          "rows": [
+            [
+              "Astra",
+              "Compact hatchback",
+              "660cc petrol",
+              "PKR 2.9 M"
+            ],
+            [
+              "Viva",
+              "Sedan",
+              "1,000cc petrol",
+              "PKR 4.5 M"
+            ],
+            [
+              "Evero",
+              "Multipurpose van",
+              "1,200cc petrol",
+              "PKR 3.4 M"
+            ],
+            [
+              "Terra",
+              "Crossover SUV",
+              "1,500cc mild hybrid",
+              "PKR 6.6 M"
+            ],
+            [
+              "Eon",
+              "Battery electric vehicle",
+              "Fully electric",
+              "PKR 7.0 M"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Unit economics — existing core models (summary sheet)",
+          "unit": "PKR million",
+          "columns": [
+            "Model",
+            "Net selling price",
+            "Total manufacturing cost",
+            "Contribution per unit",
+            "Contribution margin"
+          ],
+          "rows": [
+            [
+              "Astra",
+              "2.90",
+              "2.28",
+              "0.62",
+              "21%"
+            ],
+            [
+              "Viva",
+              "4.50",
+              "3.46",
+              "1.04",
+              "23%"
+            ],
+            [
+              "Evero",
+              "3.40",
+              "2.96",
+              "0.44",
+              "13%"
+            ],
+            [
+              "Terra",
+              "6.60",
+              "5.98",
+              "0.62",
+              "9%"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Eon EV — launch overview",
+          "columns": [
+            "Item",
+            "Status"
+          ],
+          "align": [
+            "l",
+            "l"
+          ],
+          "rows": [
+            [
+              "Launch phase",
+              "2026"
+            ],
+            [
+              "Expected volume",
+              "Low"
+            ],
+            [
+              "Upfront investment",
+              "High"
+            ],
+            [
+              "Margin outlook",
+              "Not yet proven"
+            ],
+            [
+              "Strategic role",
+              "Future technology / brand positioning"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "tab": "Sales",
+      "title": "Historical sales performance (last 5 years)",
+      "card": "Card 04",
+      "blocks": [
+        {
+          "type": "kpis",
+          "items": [
+            {
+              "label": "Five-year sales",
+              "value": "407,000",
+              "note": "units"
+            },
+            {
+              "label": "2026 sales",
+              "value": "85,000",
+              "note": "units"
+            },
+            {
+              "label": "5-year CAGR",
+              "value": "~3.5%"
+            },
+            {
+              "label": "2026 revenue",
+              "value": "PKR 292 Bn"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Annual sales by model (units), 2022–2026",
+          "chart": {
+            "kind": "stacked",
+            "categories": [
+              "2022",
+              "2023",
+              "2024",
+              "2025",
+              "2026"
+            ],
+            "series": [
+              {
+                "name": "Astra",
+                "values": [
+                  37400,
+                  39000,
+                  41200,
+                  43900,
+                  42500
+                ]
+              },
+              {
+                "name": "Viva",
+                "values": [
+                  18300,
+                  19500,
+                  21100,
+                  22000,
+                  21300
+                ]
+              },
+              {
+                "name": "Evero",
+                "values": [
+                  6200,
+                  6800,
+                  7000,
+                  7200,
+                  6800
+                ]
+              },
+              {
+                "name": "Terra",
+                "values": [
+                  12100,
+                  12700,
+                  13700,
+                  13900,
+                  12800
+                ]
+              },
+              {
+                "name": "Eon EV",
+                "values": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1600
+                ]
+              }
+            ],
+            "totals": true
+          }
+        },
+        {
+          "type": "table",
+          "title": "Sales and revenue details",
+          "columns": [
+            "Model",
+            "2022",
+            "2023",
+            "2024",
+            "2025",
+            "2026",
+            "Total (5 yrs)",
+            "Revenue 5 yrs (PKR Bn)",
+            "Revenue share"
+          ],
+          "rows": [
+            [
+              "Astra",
+              "37,400",
+              "39,000",
+              "41,200",
+              "43,900",
+              "42,500",
+              "204,000",
+              "574.8",
+              "~50%"
+            ],
+            [
+              "Viva",
+              "18,300",
+              "19,500",
+              "21,100",
+              "22,000",
+              "21,300",
+              "102,200",
+              "287.4",
+              "~25%"
+            ],
+            [
+              "Evero",
+              "6,200",
+              "6,800",
+              "7,000",
+              "7,200",
+              "6,800",
+              "34,000",
+              "91.9",
+              "~8%"
+            ],
+            [
+              "Terra",
+              "12,100",
+              "12,700",
+              "13,700",
+              "13,900",
+              "12,800",
+              "65,200",
+              "172.5",
+              "~15%"
+            ],
+            [
+              "Eon EV",
+              "–",
+              "–",
+              "–",
+              "–",
+              "1,600",
+              "1,600",
+              "23.0",
+              "~2%"
+            ],
+            {
+              "cells": [
+                "Total",
+                "74,000",
+                "78,000",
+                "83,000",
+                "87,000",
+                "85,000",
+                "407,000",
+                "1,149.6",
+                "100%"
+              ],
+              "style": "total"
+            }
+          ],
+          "note": "Units sold (vehicles)."
+        },
+        {
+          "type": "grid",
+          "blocks": [
+            {
+              "type": "chart",
+              "title": "Revenue trend (PKR Bn)",
+              "chart": {
+                "kind": "line",
+                "categories": [
+                  "2022",
+                  "2023",
+                  "2024",
+                  "2025",
+                  "2026"
+                ],
+                "series": [
+                  {
+                    "name": "Revenue",
+                    "values": [
+                      205,
+                      228,
+                      252,
+                      279,
+                      292
+                    ]
+                  }
+                ],
+                "min": 180
+              }
+            },
+            {
+              "type": "chart",
+              "title": "2026 revenue mix (PKR 292 Bn)",
+              "chart": {
+                "kind": "donut",
+                "categories": [
+                  "Astra",
+                  "Viva",
+                  "Terra",
+                  "Evero",
+                  "Eon EV"
+                ],
+                "series": [
+                  {
+                    "name": "Share",
+                    "values": [
+                      50,
+                      25,
+                      15,
+                      8,
+                      2
+                    ]
+                  }
+                ],
+                "suffix": "%"
+              }
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Profitability by model — contribution per unit (PKR million)",
+          "chart": {
+            "kind": "bar",
+            "categories": [
+              "Astra",
+              "Viva",
+              "Evero",
+              "Terra",
+              "Eon"
+            ],
+            "series": [
+              {
+                "name": "Contribution per unit",
+                "values": [
+                  0.56,
+                  0.868,
+                  0.62,
+                  0.476,
+                  0.14
+                ]
+              }
+            ],
+            "decimals": 3
+          }
+        },
+        {
+          "type": "table",
+          "title": "Inventory — vehicles ready for sale (end of 2026)",
+          "columns": [
+            "Model",
+            "Units in inventory",
+            "Inventory value at manufacturing cost (PKR Bn)",
+            "Inventory (weeks of sales)"
+          ],
+          "rows": [
+            [
+              "Astra",
+              "3,800",
+              "6.6",
+              "4.1"
+            ],
+            [
+              "Viva",
+              "2,100",
+              "7.3",
+              "5.1"
+            ],
+            [
+              "Evero",
+              "1,300",
+              "3.5",
+              "8.9"
+            ],
+            [
+              "Terra",
+              "3,000",
+              "16.8",
+              "11.4"
+            ],
+            [
+              "Eon EV",
+              "800",
+              "5.5",
+              "19.5"
+            ],
+            {
+              "cells": [
+                "Total",
+                "11,000",
+                "39.7",
+                "6.7"
+              ],
+              "style": "total"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "financials",
+      "tab": "Financials",
+      "title": "Financial statements",
+      "card": "Card 05A · Banking facilities",
+      "blocks": [
+        {
+          "type": "kpis",
+          "items": [
+            {
+              "label": "Revenue 2026",
+              "value": "PKR 292.0 Bn",
+              "note": "2024: 252.0"
+            },
+            {
+              "label": "Profit for the year 2026",
+              "value": "PKR 8.44 Bn",
+              "note": "2024: 13.99"
+            },
+            {
+              "label": "Net profit margin",
+              "value": "2.9%",
+              "note": "2024: 5.6%"
+            },
+            {
+              "label": "Finance cost 2026",
+              "value": "PKR 9.85 Bn",
+              "note": "2024: 7.20"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Statement of comprehensive income",
+          "unit": "For the year ended 31 December · PKR billion",
+          "columns": [
+            "Particulars",
+            "2024 Audited",
+            "2025 Audited",
+            "2026 Provisional"
+          ],
+          "rows": [
+            [
+              "Revenue from vehicle sales",
+              "252.00",
+              "279.12",
+              "292.00"
+            ],
+            [
+              "Cost of goods sold",
+              "(202.95)",
+              "(229.86)",
+              "(244.12)"
+            ],
+            {
+              "cells": [
+                "Gross profit",
+                "49.05",
+                "49.26",
+                "47.88"
+              ],
+              "style": "subtotal"
+            },
+            [
+              "Operating expenses",
+              "(23.18)",
+              "(24.95)",
+              "(27.14)"
+            ],
+            {
+              "cells": [
+                "Operating profit",
+                "25.87",
+                "24.31",
+                "20.74"
+              ],
+              "style": "subtotal"
+            },
+            [
+              "Finance cost",
+              "(7.20)",
+              "(8.46)",
+              "(9.85)"
+            ],
+            [
+              "Other income",
+              "1.32",
+              "1.28",
+              "1.35"
+            ],
+            {
+              "cells": [
+                "Profit before tax",
+                "19.99",
+                "17.13",
+                "12.24"
+              ],
+              "style": "subtotal"
+            },
+            [
+              "Taxation",
+              "(6.00)",
+              "(5.31)",
+              "(3.80)"
+            ],
+            {
+              "cells": [
+                "Profit for the year",
+                "13.99",
+                "11.82",
+                "8.44"
+              ],
+              "style": "total"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "blocks": [
+            {
+              "type": "table",
+              "title": "Key financial ratios",
+              "columns": [
+                "Ratio",
+                "2024",
+                "2025",
+                "2026"
+              ],
+              "rows": [
+                [
+                  "Gross profit margin",
+                  "19.5%",
+                  "17.6%",
+                  "16.4%"
+                ],
+                [
+                  "Operating margin",
+                  "10.3%",
+                  "8.7%",
+                  "7.1%"
+                ],
+                [
+                  "Net profit margin",
+                  "5.6%",
+                  "4.2%",
+                  "2.9%"
+                ]
+              ]
+            },
+            {
+              "type": "chart",
+              "title": "Margins, 2024–2026 (%)",
+              "chart": {
+                "kind": "line",
+                "categories": [
+                  "2024",
+                  "2025",
+                  "2026"
+                ],
+                "series": [
+                  {
+                    "name": "Gross",
+                    "values": [
+                      19.5,
+                      17.6,
+                      16.4
+                    ]
+                  },
+                  {
+                    "name": "Operating",
+                    "values": [
+                      10.3,
+                      8.7,
+                      7.1
+                    ]
+                  },
+                  {
+                    "name": "Net",
+                    "values": [
+                      5.6,
+                      4.2,
+                      2.9
+                    ]
+                  }
+                ],
+                "suffix": "%",
+                "decimals": 1,
+                "min": 0
+              }
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Statement of financial position",
+          "unit": "As at 31 December · PKR billion",
+          "columns": [
+            "Particulars",
+            "2024 Audited",
+            "2025 Audited",
+            "2026 Provisional"
+          ],
+          "rows": [
+            {
+              "group": "Assets — non-current"
+            },
+            [
+              "Property, plant & equipment",
+              "92.40",
+              "107.12",
+              "123.80"
+            ],
+            [
+              "Other non-current assets",
+              "5.20",
+              "5.48",
+              "5.77"
+            ],
+            {
+              "cells": [
+                "Total non-current assets",
+                "97.60",
+                "112.60",
+                "129.57"
+              ],
+              "style": "subtotal"
+            },
+            {
+              "group": "Assets — current"
+            },
+            [
+              "Inventories (finished vehicles & parts)",
+              "19.60",
+              "24.90",
+              "45.00"
+            ],
+            [
+              "Trade receivables",
+              "12.80",
+              "14.95",
+              "16.40"
+            ],
+            [
+              "Cash and bank balances",
+              "8.20",
+              "6.73",
+              "5.76"
+            ],
+            [
+              "Other current assets",
+              "4.10",
+              "4.56",
+              "5.12"
+            ],
+            {
+              "cells": [
+                "Total current assets",
+                "44.70",
+                "51.14",
+                "72.28"
+              ],
+              "style": "subtotal"
+            },
+            {
+              "cells": [
+                "Total assets",
+                "142.30",
+                "163.74",
+                "201.85"
+              ],
+              "style": "total"
+            },
+            {
+              "group": "Shareholders' equity"
+            },
+            [
+              "Share capital",
+              "30.00",
+              "30.00",
+              "30.00"
+            ],
+            [
+              "Retained earnings",
+              "34.22",
+              "41.79",
+              "47.23"
+            ],
+            {
+              "cells": [
+                "Total equity",
+                "64.22",
+                "71.79",
+                "77.23"
+              ],
+              "style": "subtotal"
+            },
+            {
+              "group": "Non-current liabilities"
+            },
+            [
+              "Long-term borrowings",
+              "28.50",
+              "35.00",
+              "41.00"
+            ],
+            [
+              "Deferred tax liability",
+              "3.40",
+              "3.71",
+              "4.05"
+            ],
+            {
+              "cells": [
+                "Total non-current liabilities",
+                "31.90",
+                "38.71",
+                "45.05"
+              ],
+              "style": "subtotal"
+            },
+            {
+              "group": "Current liabilities"
+            },
+            [
+              "Short-term borrowings (working capital)",
+              "32.00",
+              "36.50",
+              "59.18"
+            ],
+            [
+              "Trade and other payables",
+              "14.18",
+              "16.74",
+              "20.39"
+            ],
+            {
+              "cells": [
+                "Total current liabilities",
+                "46.18",
+                "53.24",
+                "79.57"
+              ],
+              "style": "subtotal"
+            },
+            {
+              "cells": [
+                "Total equity and liabilities",
+                "142.30",
+                "163.74",
+                "201.85"
+              ],
+              "style": "total"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Existing banking facilities & borrowing structure"
+        },
+        {
+          "type": "table",
+          "title": "Banking facilities",
+          "unit": "December 2026",
+          "columns": [
+            "Facility",
+            "Running finance",
+            "Demand finance"
+          ],
+          "align": [
+            "l",
+            "l",
+            "l"
+          ],
+          "rows": [
+            [
+              "Purpose",
+              "Working capital",
+              "Plant & machinery"
+            ],
+            [
+              "Approved limit",
+              "PKR 75 Bn",
+              "PKR 50 Bn"
+            ],
+            [
+              "Outstanding (Dec 2026)",
+              "PKR 59.18 Bn",
+              "PKR 41 Bn"
+            ],
+            [
+              "Interest rate",
+              "13%",
+              "11%"
+            ],
+            [
+              "Interest structure",
+              "Floating",
+              "Fixed"
+            ],
+            [
+              "Repayment",
+              "Flexible",
+              "Scheduled"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Historical finance cost in 2026: PKR 9.85 billion",
+          "text": "Participants must understand the existing borrowing before making the Q3 financing decision."
+        }
+      ]
+    },
+    {
+      "id": "customers",
+      "tab": "Customers",
+      "title": "Customer & competitor intelligence",
+      "card": "Card 06",
+      "blocks": [
+        {
+          "type": "chart",
+          "title": "Our customers, 2026 (% of sales)",
+          "chart": {
+            "kind": "hbar",
+            "categories": [
+              "Individual buyers",
+              "Corporate & fleet",
+              "Government & public sector",
+              "Commercial operators",
+              "Others (export / special)"
+            ],
+            "series": [
+              {
+                "name": "Share",
+                "values": [
+                  58,
+                  18,
+                  12,
+                  8,
+                  4
+                ]
+              }
+            ],
+            "suffix": "%"
+          }
+        },
+        {
+          "type": "list",
+          "title": "Customer insights",
+          "items": [
+            "**Value for money** — price, running cost and resale value",
+            "**Reliability & durability** — proven performance and low maintenance",
+            "**Fuel efficiency** — higher importance due to rising fuel prices",
+            "**After-sales service** — spare parts availability and service network",
+            "**Safety & features** — growing interest in comfort and safety"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Customer segment definitions",
+          "columns": [
+            "Segment",
+            "Who they are",
+            "2026 share"
+          ],
+          "align": [
+            "l",
+            "l",
+            "r"
+          ],
+          "rows": [
+            [
+              "Individual buyers",
+              "First-time and family car buyers",
+              "58%"
+            ],
+            [
+              "Corporate & fleet",
+              "Companies, ride-hailing and fleet operators",
+              "18%"
+            ],
+            [
+              "Government & public sector",
+              "Transport, institutional and development projects",
+              "12%"
+            ],
+            [
+              "Commercial operators",
+              "Inter-city, logistics and business use",
+              "8%"
+            ],
+            [
+              "Others (export / special)",
+              "Exports and special orders",
+              "4%"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Customer segment trend (% of total sales)",
+          "columns": [
+            "Segment",
+            "2022",
+            "2023",
+            "2024",
+            "2025",
+            "2026"
+          ],
+          "rows": [
+            [
+              "Individual buyers",
+              "60%",
+              "60%",
+              "58%",
+              "58%",
+              "58%"
+            ],
+            [
+              "Corporate & fleet",
+              "18%",
+              "18%",
+              "18%",
+              "18%",
+              "18%"
+            ],
+            [
+              "Government & public sector",
+              "11%",
+              "11%",
+              "12%",
+              "12%",
+              "12%"
+            ],
+            [
+              "Commercial operators",
+              "7%",
+              "7%",
+              "8%",
+              "8%",
+              "8%"
+            ],
+            [
+              "Others",
+              "4%",
+              "4%",
+              "4%",
+              "4%",
+              "4%"
+            ]
+          ]
+        },
+        {
+          "type": "grid",
+          "blocks": [
+            {
+              "type": "chart",
+              "title": "Market share — passenger vehicles (2026)",
+              "chart": {
+                "kind": "donut",
+                "categories": [
+                  "Abacus Motors",
+                  "Suzuki",
+                  "Toyota",
+                  "Honda",
+                  "Others"
+                ],
+                "series": [
+                  {
+                    "name": "Share",
+                    "values": [
+                      34,
+                      28,
+                      18,
+                      12,
+                      8
+                    ]
+                  }
+                ],
+                "suffix": "%",
+                "center": "~170,000",
+                "centerNote": "total market"
+              }
+            },
+            {
+              "type": "table",
+              "title": "Market share and estimated units (2026)",
+              "columns": [
+                "Brand",
+                "Market share",
+                "Est. units"
+              ],
+              "rows": [
+                [
+                  "Abacus Motors",
+                  "34%",
+                  "~57,800"
+                ],
+                [
+                  "Suzuki",
+                  "28%",
+                  "~47,600"
+                ],
+                [
+                  "Toyota",
+                  "18%",
+                  "~30,600"
+                ],
+                [
+                  "Honda",
+                  "12%",
+                  "~20,400"
+                ],
+                [
+                  "Others",
+                  "8%",
+                  "~13,600"
+                ],
+                {
+                  "cells": [
+                    "Total market",
+                    "100%",
+                    "~170,000"
+                  ],
+                  "style": "total"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Competitor comparison — key models (2026)",
+          "columns": [
+            "Model segment",
+            "Abacus",
+            "Suzuki",
+            "Toyota",
+            "Honda",
+            "Competitor strengths / focus"
+          ],
+          "align": [
+            "l",
+            "l",
+            "l",
+            "l",
+            "l",
+            "l"
+          ],
+          "rows": [
+            [
+              "Hatchback (660–1,000 cc)",
+              "Astra",
+              "Alto",
+              "Passo",
+              "N-One",
+              "Suzuki: lowest price & wide reach · Toyota: higher resale value · Honda: features and brand appeal"
+            ],
+            [
+              "Compact sedan (1,000–1,400 cc)",
+              "Viva",
+              "Cultus",
+              "Yaris",
+              "City",
+              "Toyota: strong brand & reliability · Honda: premium features and comfort · Suzuki: competitive pricing"
+            ],
+            [
+              "Multipurpose van (1,200 cc)",
+              "Evero",
+              "Bolan",
+              "TownAce",
+              "N-Van",
+              "Suzuki: low cost and availability · Toyota: durability and higher load capacity"
+            ],
+            [
+              "Crossover SUV (1,500 cc)",
+              "Terra",
+              "Vitara",
+              "Corolla Cross",
+              "HR-V",
+              "Toyota: strong SUV reputation · Honda: advanced features and safety · Suzuki: competitive pricing"
+            ],
+            [
+              "Electric SUV (BEV)",
+              "Eon",
+              "eVX (upcoming)",
+              "bZ4X (limited)",
+              "e:Ny1 (limited)",
+              "Early mover advantage (limited options) · Growing customer interest in EVs"
+            ]
+          ]
+        },
+        {
+          "type": "grid",
+          "blocks": [
+            {
+              "type": "list",
+              "title": "Dealer feedback",
+              "items": [
+                "Strong demand for Astra and Viva",
+                "Need improved parts availability and lead times",
+                "Growing interest in Terra (SUV) across major cities"
+              ]
+            },
+            {
+              "type": "quotes",
+              "title": "Voice of the customer",
+              "items": [
+                "Astra gives me the best value for my daily commute.",
+                "I like the Terra's design and space, but after-sales service needs to be stronger in my city."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "tab": "Market",
+      "title": "Market position & customer performance",
+      "card": "Card 07A",
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "Abacus remains the market leader, but underlying customer and market signals suggest rising competitive pressure and weakening conversion."
+        },
+        {
+          "type": "table",
+          "title": "Industry & market performance",
+          "columns": [
+            "Metric",
+            "2024",
+            "2025",
+            "2026E"
+          ],
+          "rows": [
+            [
+              "Total industry sales (units)",
+              "218,000",
+              "256,000",
+              "293,000"
+            ],
+            [
+              "Abacus vehicle sales (units)",
+              "83,000",
+              "87,000",
+              "85,000"
+            ],
+            {
+              "cells": [
+                "Abacus market share",
+                "38%",
+                "34%",
+                "29%"
+              ],
+              "style": "subtotal"
+            },
+            [
+              "Market ranking",
+              "1st",
+              "1st",
+              "1st"
+            ],
+            [
+              "Nearest competitor market share",
+              "25%",
+              "26%",
+              "27%"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Market share trend, 2024–2026E (%)",
+          "chart": {
+            "kind": "line",
+            "categories": [
+              "2024",
+              "2025",
+              "2026E"
+            ],
+            "series": [
+              {
+                "name": "Abacus Motors",
+                "values": [
+                  38,
+                  34,
+                  29
+                ]
+              },
+              {
+                "name": "Nearest competitor",
+                "values": [
+                  25,
+                  26,
+                  27
+                ]
+              }
+            ],
+            "suffix": "%",
+            "min": 20,
+            "max": 40
+          }
+        },
+        {
+          "type": "chart",
+          "title": "Customer behaviour — key indicators (%)",
+          "chart": {
+            "kind": "bar",
+            "categories": [
+              "Repeat purchase rate",
+              "First-time buyers choosing Abacus",
+              "Enquiry-to-booking conversion",
+              "Previous Abacus owners switching brand"
+            ],
+            "series": [
+              {
+                "name": "2024",
+                "values": [
+                  82,
+                  42,
+                  52,
+                  12
+                ]
+              },
+              {
+                "name": "2025",
+                "values": [
+                  76,
+                  35,
+                  46,
+                  18
+                ]
+              },
+              {
+                "name": "2026E",
+                "values": [
+                  68,
+                  27,
+                  40,
+                  26
+                ]
+              }
+            ],
+            "suffix": "%"
+          }
+        },
+        {
+          "type": "chart",
+          "title": "Reasons for unsuccessful bookings (2026)",
+          "subtitle": "Survey of 200 prospective customers who inquired but did not complete a booking in 2026",
+          "chart": {
+            "kind": "hbar",
+            "categories": [
+              "Vehicle purchase price",
+              "Financing affordability",
+              "Vehicle availability / delivery time",
+              "Competitor product features",
+              "After-sales concerns (service, parts, support)",
+              "Undecided / other reasons"
+            ],
+            "series": [
+              {
+                "name": "Share",
+                "values": [
+                  30,
+                  20,
+                  18,
+                  14,
+                  8,
+                  10
+                ]
+              }
+            ],
+            "suffix": "%"
+          }
+        },
+        {
+          "type": "list",
+          "title": "Signals to examine",
+          "items": [
+            "Sales remain high, but market share is steadily falling.",
+            "Competitors are growing faster in a rising market.",
+            "Fewer first-time buyers are choosing Abacus.",
+            "Enquiries are converting into bookings at a lower rate.",
+            "More existing Abacus owners are switching to other brands."
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Critical thinking task",
+          "text": "Review the evidence, identify significant changes, connect the market and customer signals, and prepare an initial assessment of Abacus Motors' current business position. What do these patterns suggest about the company's future competitiveness?"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "tab": "Operations",
+      "title": "Manufacturing & operational performance",
+      "card": "Card 06 · Manufacturing",
+      "blocks": [
+        {
+          "type": "kpis",
+          "items": [
+            {
+              "label": "Installed capacity",
+              "value": "120,000",
+              "note": "vehicles per year"
+            },
+            {
+              "label": "Production 2026E",
+              "value": "93,000"
+            },
+            {
+              "label": "Utilization",
+              "value": "77.5%"
+            },
+            {
+              "label": "Unused capacity",
+              "value": "27,000",
+              "note": "vehicles"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Production and sales, 2022–2026E (thousand vehicles)",
+          "chart": {
+            "kind": "bar",
+            "categories": [
+              "2022",
+              "2023",
+              "2024",
+              "2025",
+              "2026E"
+            ],
+            "series": [
+              {
+                "name": "Production",
+                "values": [
+                  74.5,
+                  78.5,
+                  83.5,
+                  87.5,
+                  93
+                ]
+              },
+              {
+                "name": "Sales",
+                "values": [
+                  74,
+                  78,
+                  83,
+                  87,
+                  85
+                ]
+              }
+            ],
+            "suffix": "k",
+            "decimals": 1,
+            "min": 0
+          }
+        },
+        {
+          "type": "table",
+          "title": "Model-wise manufacturing & finished-vehicle inventory, 2026E",
+          "unit": "All volumes in vehicles · utilization based on model-wise annual capacity",
+          "columns": [
+            "Model",
+            "Capacity",
+            "Opening stock",
+            "Production",
+            "Sales",
+            "Ready stock",
+            "Utilization",
+            "Local parts ¹",
+            "Defects ²"
+          ],
+          "rows": [
+            [
+              "Astra",
+              "60,000",
+              "1,500",
+              "44,800",
+              "42,500",
+              "3,800",
+              "74.7%",
+              "55%",
+              "1.8%"
+            ],
+            [
+              "Viva",
+              "24,000",
+              "900",
+              "22,500",
+              "21,300",
+              "2,100",
+              "93.8%",
+              "52%",
+              "2.5%"
+            ],
+            [
+              "Evero",
+              "12,000",
+              "600",
+              "7,500",
+              "6,800",
+              "1,300",
+              "62.5%",
+              "48%",
+              "3.1%"
+            ],
+            [
+              "Terra",
+              "18,000",
+              "0",
+              "15,800",
+              "12,800",
+              "3,000",
+              "87.8%",
+              "29%",
+              "5.8%"
+            ],
+            [
+              "Eon EV",
+              "6,000",
+              "0",
+              "2,400",
+              "1,600",
+              "800",
+              "40.0%",
+              "20%",
+              "8.5%"
+            ],
+            {
+              "cells": [
+                "Total",
+                "120,000",
+                "3,000",
+                "93,000",
+                "85,000",
+                "11,000",
+                "77.5%",
+                "–",
+                "2.9%"
+              ],
+              "style": "total"
+            }
+          ],
+          "note": "¹ Local parts as % of total component cost; remainder imported. ² Initial inspection failures; overall rate weighted by model output."
+        },
+        {
+          "type": "grid",
+          "blocks": [
+            {
+              "type": "table",
+              "title": "Operational efficiency & quality",
+              "columns": [
+                "Indicator",
+                "2024",
+                "2025",
+                "2026E"
+              ],
+              "rows": [
+                [
+                  "Direct labour hours / vehicle",
+                  "20",
+                  "21",
+                  "23"
+                ],
+                [
+                  "Unplanned downtime",
+                  "6.0%",
+                  "6.8%",
+                  "7.2%"
+                ],
+                [
+                  "Initial inspection defect rate",
+                  "2.6%",
+                  "2.8%",
+                  "2.9%"
+                ],
+                [
+                  "Warranty claims / 1,000 sales",
+                  "9.1",
+                  "9.8",
+                  "11.6"
+                ]
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Technology & automation",
+              "columns": [
+                "Indicator",
+                "2024",
+                "2025",
+                "2026E"
+              ],
+              "rows": [
+                [
+                  "Automation investment (PKR Bn)",
+                  "5.0",
+                  "7.5",
+                  "8.0"
+                ],
+                [
+                  "Automation coverage",
+                  "38%",
+                  "45%",
+                  "52%"
+                ],
+                [
+                  "Digital / smart systems",
+                  "5",
+                  "7",
+                  "8"
+                ],
+                [
+                  "Workforce training (employees)",
+                  "480",
+                  "620",
+                  "710"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "tab": "Industry news",
+      "title": "Pakistan's automotive industry: a tough road ahead",
+      "card": "Press clipping",
+      "blocks": [
+        {
+          "type": "dateline",
+          "text": "Business Recorder · Karachi · Thursday, 12 November 2026 · Industry analysis"
+        },
+        {
+          "type": "lead",
+          "text": "New technologies promise better vehicles. Economic pressure and changing policies make the road ahead far less certain."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pakistan's automotive industry has seen difficult years, but the problem is no longer simply selling more cars. Manufacturers face rising component and energy costs, changing buyer expectations and an uncomfortable question: how do you offer safer, smarter vehicles without pricing them beyond the market?",
+            "The sales numbers make the situation more intriguing. PAMA-reported passenger-car and light-commercial-vehicle sales increased from roughly 103,829 units in FY2023–24 to 148,023 in FY2024–25 and 206,445 in FY2025–26. That is a substantial recovery from a weak base — not evidence that every model is thriving. In September 2026, passenger-car sales fell to 10,939 units from 13,717 in August, while the July–September quarter was still 42.8% above the same quarter a year earlier. September production, meanwhile, reached 17,040 passenger cars. How much of the apparent recovery reflects sustained demand rather than temporary fluctuations?",
+            "Technology is changing the rules of competition. New vehicles can detect blind spots, warn of a collision, assist with braking and use cameras, sensors and software to make driving safer. Some features are described as AI-assisted, though capability varies sharply by model. Chinese and other newer brands are widening the choice. Yet extra equipment can mean higher prices, repair bills and more specialised maintenance.",
+            "Electric and hybrid vehicles offer another possibility. Battery technology has improved and international costs have generally fallen, but an electric vehicle is not automatically the cheapest option to own in Pakistan. Charging access, electricity tariffs, replacement parts and resale values matter. Conventional hybrids avoid the need for routine external charging; fully electric vehicles depend on it.",
+            "Government changes add another complication: the five-year age restriction on commercial used-vehicle imports was removed in 2026, while a 30% additional regulatory duty and other charges still apply. The same decision can look attractive on paper yet become expensive after taxes, freight and maintenance. The industry faces opportunity and pressure at the same time; neither the latest sales headline nor the latest technology alone tells the whole story."
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Passenger-car & LCV sales (PAMA), units",
+          "chart": {
+            "kind": "bar",
+            "categories": [
+              "FY2023–24",
+              "FY2024–25",
+              "FY2025–26"
+            ],
+            "series": [
+              {
+                "name": "Units",
+                "values": [
+                  103829,
+                  148023,
+                  206445
+                ]
+              }
+            ],
+            "min": 0
+          }
+        },
+        {
+          "type": "list",
+          "title": "Major challenges facing the industry",
+          "items": [
+            "**Demand and production:** growing annual sales can hide weak months, uneven model demand and rising dealer stock.",
+            "**Affordability and finance:** vehicle prices, household purchasing power and borrowing costs affect who can buy a new car.",
+            "**Fuel and running costs:** petrol expenses, fuel economy, repairs and resale value influence the true cost of ownership.",
+            "**Sensors and smart features:** safety systems raise expectations but can add to manufacturing and service costs.",
+            "**EVs and hybrids:** lower battery costs create possibilities, while charging and maintenance infrastructure lag.",
+            "**Used-car imports:** relaxed commercial import-age rules increase options; duties, condition and upkeep still affect value.",
+            "**Factory costs and inventory:** exchange rates, imported parts and uncertain orders make capacity and working-capital planning harder.",
+            "**Skills and local supply chain:** electronic systems need trained technicians, testing capability and reliable component suppliers."
+          ]
+        },
+        {
+          "type": "list",
+          "style": "numbered",
+          "title": "Questions worth asking",
+          "items": [
+            "If annual sales are recovering, what does the September decline actually tell us — and what further data would you check before changing a production forecast?",
+            "What does the gap between September car production (17,040) and sales (10,939) suggest? What can it not prove on its own?",
+            "When comparing a basic petrol car with a feature-rich hybrid, which costs and benefits should be measured before claiming that one offers better value?",
+            "Does relaxing used-car import rules automatically make imported cars cheaper? Which components of the final price could change that conclusion?",
+            "If customers want more sensors and safety features but prices must remain competitive, which technical and cost trade-offs should product, procurement and after-sales teams examine?"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Data note: PAMA member reporting; annual PC/LCV totals and monthly passenger-car figures are different categories. The figures do not cover every manufacturer or import. Sources: PAMA; Business Recorder (10 July 2025); Indus Motor Annual Report 2026; Mettis Global (13 October 2026)."
+        }
+      ]
+    }
+  ]
+}

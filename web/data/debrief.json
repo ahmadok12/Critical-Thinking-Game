@@ -1,0 +1,26 @@
+{
+  "title": "Case debrief: Abacus Motors",
+  "status": "draft",
+  "draftNotice": "Draft debrief written for the prototype from the case figures. Replace it with the trainer's case solution in data/debrief.json.",
+  "summary": "Abacus Motors is still the volume leader, but the evidence points to a business that is growing sales slower than its market, producing ahead of demand, and funding the gap with expensive short-term debt.",
+  "observations": [
+    { "title": "Sales are flat while the market grows fast", "text": "Abacus sold 85,000 vehicles in 2026E against 87,000 in 2025, while industry sales grew from 218,000 to 293,000 over two years. Market share fell from 38% to 29%, and the nearest competitor rose to 27%.", "see": "market" },
+    { "title": "Production is running ahead of sales", "text": "2026E production was 93,000 against sales of 85,000. Finished-vehicle stock rose to 11,000 units, and inventories on the balance sheet went from PKR 24.9 Bn to PKR 45.0 Bn in one year.", "see": "operations" },
+    { "title": "The inventory build is concentrated in the newest, thinnest-margin models", "text": "Terra holds 11.4 weeks of sales and Eon 19.5 weeks, compared with 4.1 for Astra. Both carry contribution margins under 10%, and both have the highest defect rates (5.8% and 8.5%).", "see": "sales" },
+    { "title": "Profit is falling faster than revenue is rising", "text": "Revenue grew from PKR 252 Bn to PKR 292 Bn, but profit for the year fell from PKR 13.99 Bn to PKR 8.44 Bn. Net margin went from 5.6% to 2.9%, and finance cost rose to PKR 9.85 Bn.", "see": "financials" },
+    { "title": "Customers are slipping away before and after purchase", "text": "Enquiry-to-booking conversion fell from 52% to 40%, repeat purchase from 82% to 68%, and switching by previous owners rose from 12% to 26%. Price, financing affordability and availability explain 68% of lost bookings.", "see": "market" },
+    { "title": "Automation has not yet paid off", "text": "Automation coverage rose from 38% to 52%, yet direct labour hours per vehicle rose from 20 to 23, unplanned downtime from 6.0% to 7.2% and warranty claims from 9.1 to 11.6 per 1,000 sales.", "see": "operations" }
+  ],
+  "assumptions": [
+    "“We are the market leader, so we are doing well”: rank is unchanged, but share and conversion are falling.",
+    "“Sales are recovering”: industry recovery is lifting competitors more than Abacus.",
+    "“Automation will lift productivity”: the operating indicators moved the other way."
+  ],
+  "problemStatement": "Abacus Motors is losing competitiveness in a growing market: it is producing more than it can sell, particularly in its newer low-margin models, and it is financing the resulting inventory with short-term borrowing, which is eroding profit.",
+  "furtherInformation": [
+    "Model-wise dealer stock and order book, not only factory stock",
+    "Price and financing offers of competitors by segment",
+    "Root causes of Terra and Eon defects and warranty claims",
+    "Cash-flow forecast for 2027 against the running finance limit"
+  ]
+}

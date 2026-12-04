@@ -1,0 +1,33 @@
+{
+  "title": "Critical Thinking Simulation",
+  "brand": "Yaramaika · Fintellect",
+  "preloader": {
+    "headline": "Critical Thinking Simulation",
+    "tagline": "Read the evidence. Play your hand. Defend your judgment.",
+    "minimumMs": 1800
+  },
+  "videos": {
+    "title": "Critical thinking briefing",
+    "intro": "Watch the five short videos before you open the case file.",
+    "requireWatching": false,
+    "items": [
+      { "id": "v1", "title": "What is critical thinking?", "description": "Examining evidence, testing assumptions and using sound reasoning to reach a judgment.", "src": "", "poster": "", "duration": "" },
+      { "id": "v2", "title": "Step back & widen perspective", "description": "Step back, recognize patterns and challenge assumptions before settling on an explanation.", "src": "", "poster": "", "duration": "" },
+      { "id": "v3", "title": "Evaluate the problem", "description": "Define the real problem, assess its magnitude, map consequences, identify stakeholders and set criteria.", "src": "", "poster": "", "duration": "" },
+      { "id": "v4", "title": "Decide, act & learn", "description": "Generate alternatives, evaluate and decide, act, review results, adapt and improve.", "src": "", "poster": "", "duration": "" },
+      { "id": "v5", "title": "Critical thinking in practice", "description": "Putting the Critical Thinking Circle to work on a business case.", "src": "", "poster": "", "duration": "" }
+    ]
+  },
+  "deal": {
+    "minCards": 3,
+    "maxCards": 4,
+    "answerIncludedChance": 0.75,
+    "wildCard": true,
+    "wildCardText": "None of these is the best answer"
+  },
+  "caseIntro": {
+    "title": "Your case file",
+    "text": "Read the Abacus Motors case file before the questions. It stays open on the left during the game, so you can return to any tab at any time."
+  },
+  "timerMinutes": 0
+}

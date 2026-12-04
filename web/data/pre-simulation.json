@@ -1,0 +1,608 @@
+{
+  "round": "pre",
+  "title": "Pre-simulation",
+  "subtitle": "Critical thinking · pre-simulation scenario",
+  "source": {
+    "questions": "Nivara Pre-Simulation Questions.pdf",
+    "answers": "Nivara Pre-Simulation Answer.pdf",
+    "options": "NIvara Pre Simulation Option Card.pdf"
+  },
+  "questions": [
+    {
+      "id": "pre-01",
+      "number": 1,
+      "title": "The Retail Expansion",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A national retail chain has opened 25 new stores over the past three years. Total sales increased by 30%, customer footfall increased by 18%, average transaction value declined, and sales at existing stores remained almost unchanged. Despite expansion, overall profitability has declined. Management considers the expansion a commercial success."
+        }
+      ],
+      "question": "Which factor should management examine first to determine whether its expansion strategy is creating business value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Growth in total customer footfall"
+        },
+        {
+          "id": "b",
+          "text": "Brand recognition in new markets"
+        },
+        {
+          "id": "c",
+          "text": "Incremental profitability of new stores"
+        },
+        {
+          "id": "d",
+          "text": "Declining average transaction value"
+        },
+        {
+          "id": "e",
+          "text": "Competitors' retail expansion strategies"
+        }
+      ],
+      "answer": "c",
+      "exhibits": []
+    },
+    {
+      "id": "pre-02",
+      "number": 2,
+      "title": "The Productivity Paradox",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A manufacturing company has invested heavily in automation. Production capacity increased by 40%, machine downtime declined, and employee productivity improved. However, finished goods inventory doubled while customer orders remained relatively unchanged. Management is considering further investment in production capacity."
+        }
+      ],
+      "question": "Which factor should primarily influence the decision to invest in additional capacity?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Existing machinery utilization"
+        },
+        {
+          "id": "b",
+          "text": "Employee productivity levels"
+        },
+        {
+          "id": "c",
+          "text": "Technological advancement of competitors"
+        },
+        {
+          "id": "d",
+          "text": "Expected market demand relative to available capacity"
+        },
+        {
+          "id": "e",
+          "text": "Maintenance costs of existing equipment"
+        }
+      ],
+      "answer": "d",
+      "exhibits": []
+    },
+    {
+      "id": "pre-03",
+      "number": 3,
+      "title": "The Talent Migration",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A professional services company is experiencing increasing employee resignations. Management believes competitors are attracting employees through higher salaries. However, salaries are broadly competitive, resignations are concentrated in departments with limited career progression, employees receiving promotions rarely resign, and recent salary increases have had little impact on retention."
+        }
+      ],
+      "question": "Which action is most likely to address the underlying problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Introduce higher performance bonuses"
+        },
+        {
+          "id": "b",
+          "text": "Redesign career development and progression opportunities"
+        },
+        {
+          "id": "c",
+          "text": "Reduce working hours across departments"
+        },
+        {
+          "id": "d",
+          "text": "Recruit experienced employees from competitors"
+        },
+        {
+          "id": "e",
+          "text": "Increase salaries across all departments"
+        }
+      ],
+      "answer": "b",
+      "exhibits": []
+    },
+    {
+      "id": "pre-04",
+      "number": 4,
+      "title": "The Digital Banking Challenge",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A commercial bank has invested substantially in mobile banking. Application downloads have increased, registered digital customers have doubled, and physical branch visits have declined. However, complaints regarding unsuccessful digital transactions have increased, and customers frequently visit branches to resolve these problems."
+        }
+      ],
+      "question": "Which measure would provide the strongest evidence that the digital transformation is achieving its intended purpose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Number of application downloads"
+        },
+        {
+          "id": "b",
+          "text": "Reduction in physical branch visits"
+        },
+        {
+          "id": "c",
+          "text": "Growth in registered digital customers"
+        },
+        {
+          "id": "d",
+          "text": "Average time spent using the application"
+        },
+        {
+          "id": "e",
+          "text": "Percentage of transactions completed digitally without further assistance"
+        }
+      ],
+      "answer": "e",
+      "exhibits": []
+    },
+    {
+      "id": "pre-05",
+      "number": 5,
+      "title": "The Supplier Dilemma",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A consumer goods company purchases a critical raw material from a reliable international supplier. A local supplier offers the same material at a 20% lower price, but its ability to maintain quality at the required production volume has not been tested. Imported material is exposed to currency fluctuations, while production interruptions could result in substantial losses."
+        }
+      ],
+      "question": "Which approach would best support a commercially sound decision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Qualify the local supplier through testing and gradually transfer purchasing volume based on performance"
+        },
+        {
+          "id": "b",
+          "text": "Retain the international supplier to avoid uncertainty"
+        },
+        {
+          "id": "c",
+          "text": "Immediately switch to the local supplier to reduce costs"
+        },
+        {
+          "id": "d",
+          "text": "Negotiate a long-term fixed-price contract with the international supplier"
+        },
+        {
+          "id": "e",
+          "text": "Increase inventory levels before switching entirely to the local supplier"
+        }
+      ],
+      "answer": "a",
+      "exhibits": []
+    },
+    {
+      "id": "pre-06",
+      "number": 6,
+      "title": "The Changing Consumer",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "In an emerging economy, GDP growth has slowed, inflation has increased, interest rates remain high, and household incomes have not kept pace with rising prices. Consumer preferences have gradually shifted from luxury-oriented purchases towards essential spending. Although new vehicles offer improved technology and fuel efficiency, overall demand has declined."
+        }
+      ],
+      "question": "Which factor best explains the broad decline in consumers' willingness and ability to purchase new vehicles?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Technological advancement"
+        },
+        {
+          "id": "b",
+          "text": "Expected resale value"
+        },
+        {
+          "id": "c",
+          "text": "Vehicle fuel consumption"
+        },
+        {
+          "id": "d",
+          "text": "Purchasing power"
+        },
+        {
+          "id": "e",
+          "text": "Price competitiveness between brands"
+        }
+      ],
+      "answer": "d",
+      "exhibits": []
+    },
+    {
+      "id": "pre-07",
+      "number": 7,
+      "title": "The Delivery Network",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A logistics company receives increasing complaints about late deliveries. The transport manager argues that additional vehicles are needed. The company has collected the following information:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Its fleet operates below maximum capacity.",
+            "Drivers frequently wait for consignments to be released.",
+            "Delivery routes vary in complexity.",
+            "Warehouse processing times have increased.",
+            "Some customers receive deliveries ahead of schedule."
+          ]
+        }
+      ],
+      "question": "Which additional information would be most valuable in determining where delays are having the greatest impact?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Time spent at each stage of the delivery process for late and on-time consignments"
+        },
+        {
+          "id": "b",
+          "text": "Average maintenance expenditure per vehicle"
+        },
+        {
+          "id": "c",
+          "text": "Total number of deliveries completed by each driver"
+        },
+        {
+          "id": "d",
+          "text": "Fleet capacity compared with major competitors"
+        },
+        {
+          "id": "e",
+          "text": "Customer complaints classified by geographic location"
+        }
+      ],
+      "answer": "a",
+      "exhibits": []
+    },
+    {
+      "id": "pre-08",
+      "number": 8,
+      "title": "The Hospital's Operating Challenge",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A private hospital operates a specialist outpatient clinic during evening hours. The clinic is financially less profitable than other departments. However, many working patients depend on evening appointments, specialist doctors are available during these hours, and the hospital receives referrals through the clinic. Management proposes closing it to improve overall profitability."
+        }
+      ],
+      "question": "Which factor should receive the greatest consideration before management decides to close the clinic?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The percentage of hospital revenue generated by evening appointments"
+        },
+        {
+          "id": "b",
+          "text": "The salaries paid to specialist doctors"
+        },
+        {
+          "id": "c",
+          "text": "The profitability of competing hospitals"
+        },
+        {
+          "id": "d",
+          "text": "The availability of additional space during daytime hours"
+        },
+        {
+          "id": "e",
+          "text": "The overall financial and patient-service consequences of withdrawing the clinic"
+        }
+      ],
+      "answer": "e",
+      "exhibits": []
+    },
+    {
+      "id": "pre-09",
+      "number": 9,
+      "title": "The Marketing Success Story",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A food company launched an expensive digital marketing campaign. During the campaign period, sales increased by 22%. However, the campaign coincided with a festive season, retailers offered promotional discounts, and a major competitor experienced supply shortages. The marketing department attributes the entire sales increase to its campaign."
+        }
+      ],
+      "question": "Which information would provide the strongest evidence of the campaign's actual contribution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of people who viewed the advertisements"
+        },
+        {
+          "id": "b",
+          "text": "The percentage increase in website traffic"
+        },
+        {
+          "id": "c",
+          "text": "Sales performance in comparable markets without the campaign, accounting for seasonal and competitive factors"
+        },
+        {
+          "id": "d",
+          "text": "Customer feedback regarding the advertisements"
+        },
+        {
+          "id": "e",
+          "text": "The marketing campaign's total expenditure"
+        }
+      ],
+      "answer": "c",
+      "exhibits": []
+    },
+    {
+      "id": "pre-10",
+      "number": 10,
+      "title": "The Construction Contract",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A construction company has been awarded a commercial project with a strict completion deadline. Management must choose between several contractors. The lowest-priced contractor has limited experience with projects of this complexity. A more expensive contractor has a strong delivery record. The client imposes substantial penalties for delays, and quality failures could damage the company's reputation and future business."
+        }
+      ],
+      "question": "Which criterion should carry the greatest weight when selecting the contractor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The initial contract price"
+        },
+        {
+          "id": "b",
+          "text": "The expected total project cost, including delivery and quality risks"
+        },
+        {
+          "id": "c",
+          "text": "The contractor's number of permanent employees"
+        },
+        {
+          "id": "d",
+          "text": "The contractor's previous relationship with management"
+        },
+        {
+          "id": "e",
+          "text": "The percentage of work subcontracted to other companies"
+        }
+      ],
+      "answer": "b",
+      "exhibits": []
+    },
+    {
+      "id": "pre-11",
+      "number": 11,
+      "title": "The Regional Performance Review",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A national service company evaluates its North and South regional offices using customer complaint resolution rates."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Complaint type",
+            "North",
+            "South"
+          ],
+          "rows": [
+            [
+              "Simple complaints resolved",
+              "90%",
+              "95%"
+            ],
+            [
+              "Complex complaints resolved",
+              "60%",
+              "70%"
+            ],
+            {
+              "cells": [
+                "Overall resolution rate",
+                "84%",
+                "75%"
+              ],
+              "style": "total"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Management concludes that the North region is performing better and proposes transferring its operating practices to the South region."
+        }
+      ],
+      "question": "Which explanation should management investigate before accepting this conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Differences in employee compensation between the two regions"
+        },
+        {
+          "id": "b",
+          "text": "Differences in the proportion of simple and complex complaints handled"
+        },
+        {
+          "id": "c",
+          "text": "Differences in regional marketing expenditure"
+        },
+        {
+          "id": "d",
+          "text": "Differences in the total number of employees"
+        },
+        {
+          "id": "e",
+          "text": "Differences in the number of years each region has operated"
+        }
+      ],
+      "answer": "b",
+      "exhibits": []
+    },
+    {
+      "id": "pre-12",
+      "number": 12,
+      "title": "The Technology Investment",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "An insurance company has sufficient funds for only one major technology project this year. A new AI-based claims platform could improve future competitiveness, but it requires extensive customer data migration. The company's existing systems have unresolved security vulnerabilities, and a new regulatory deadline requires these vulnerabilities to be addressed within six months. Both projects require the same technical specialists."
+        }
+      ],
+      "question": "Which approach represents the most defensible strategic decision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prioritize the AI platform because of its long-term growth potential"
+        },
+        {
+          "id": "b",
+          "text": "Divide the available funding equally between both projects"
+        },
+        {
+          "id": "c",
+          "text": "Outsource the AI platform and continue using existing systems"
+        },
+        {
+          "id": "d",
+          "text": "Seek an extension of the regulatory deadline before making a decision"
+        },
+        {
+          "id": "e",
+          "text": "Address mandatory security requirements first and prepare a phased roadmap for the AI platform"
+        }
+      ],
+      "answer": "e",
+      "exhibits": []
+    },
+    {
+      "id": "pre-13",
+      "number": 13,
+      "title": "The Hidden Cost of Quality",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A packaged food manufacturer has experienced a gradual increase in minor packaging defects. Most defective products are identified during final inspection and replaced before distribution. Customer complaints remain low, and management considers the situation under control. However, production waste is increasing, quality inspectors are working overtime, and several major retailers are demanding stricter delivery schedules."
+        }
+      ],
+      "question": "Which consequence of continuing the current approach deserves the greatest attention?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rising internal failure costs and eventual delivery or quality failures as production pressures increase"
+        },
+        {
+          "id": "b",
+          "text": "Higher spending on packaging design"
+        },
+        {
+          "id": "c",
+          "text": "Reduced employee satisfaction among quality inspectors"
+        },
+        {
+          "id": "d",
+          "text": "Increased demand for packaging inspection equipment"
+        },
+        {
+          "id": "e",
+          "text": "Greater difficulty negotiating prices with packaging suppliers"
+        }
+      ],
+      "answer": "a",
+      "exhibits": []
+    },
+    {
+      "id": "pre-14",
+      "number": 14,
+      "title": "The Execution Failure",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A distribution company has introduced a new inventory management system. The software has been installed successfully, employees have received training, and departmental managers support the initiative. Three months later, inventory accuracy has not improved. Sales, warehouse and finance departments each believe another department is responsible for updating inventory records. No one is accountable for overall inventory accuracy."
+        }
+      ],
+      "question": "Which action is most likely to improve implementation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conduct another company-wide training session"
+        },
+        {
+          "id": "b",
+          "text": "Purchase additional inventory management software"
+        },
+        {
+          "id": "c",
+          "text": "Increase the frequency of management meetings"
+        },
+        {
+          "id": "d",
+          "text": "Assign an accountable process owner, define departmental responsibilities and monitor measurable outcomes"
+        },
+        {
+          "id": "e",
+          "text": "Introduce individual performance bonuses for all system users"
+        }
+      ],
+      "answer": "d",
+      "exhibits": []
+    },
+    {
+      "id": "pre-15",
+      "number": 15,
+      "title": "The Market Entry Decision",
+      "scenario": [
+        {
+          "type": "paragraph",
+          "text": "A consumer electronics company launched a new product in three cities six months ago. The product received positive reviews, but sales remain below expectations. Further analysis reveals:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sales through demonstration outlets are performing well.",
+            "Sales through conventional retailers remain weak.",
+            "Customers who experience product demonstrations are more likely to purchase.",
+            "The product's price is comparable to competitors.",
+            "Awareness campaigns have generated considerable public interest."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Management is considering withdrawing the product from the market."
+        }
+      ],
+      "question": "Which decision is best supported by the available evidence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reduce the product's price across all markets"
+        },
+        {
+          "id": "b",
+          "text": "Increase general advertising expenditure"
+        },
+        {
+          "id": "c",
+          "text": "Test a demonstration-led distribution model before deciding whether to withdraw"
+        },
+        {
+          "id": "d",
+          "text": "Withdraw the product and redirect investment towards existing products"
+        },
+        {
+          "id": "e",
+          "text": "Expand conventional retail distribution to improve product availability"
+        }
+      ],
+      "answer": "c",
+      "exhibits": []
+    }
+  ]
+}
