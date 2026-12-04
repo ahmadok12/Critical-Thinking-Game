@@ -29,6 +29,8 @@ Progress is saved in the browser (localStorage). The restart button clears it.
 
 Cards can be dragged onto the table or clicked. The case file is one continuous document with a sidebar: section list (follows your scroll), search (`/`), and favourites (click ☆ on any section or exhibit).
 
+**Annotations.** Select any text in the case file to get a toolbar: four highlight colours, bold, italic, underline, strikethrough and erase (removes annotations from the selected text only). Ctrl/Cmd+B/I/U work too. Annotations are saved per section in the browser (localStorage, `annot`) and are dropped for a section if its text in `case.json` changes. "Clear all" sits in the sidebar.
+
 Animations use GSAP 3.13 (`vendor/gsap.min.js`, bundled so the game works offline) and are skipped when reduced motion is on.
 
 Keys: `1`–`4` play a card, `W` the wild card, `←` `→` move between cards, `Backspace` takes a card back, `C` shows or hides the case file.
