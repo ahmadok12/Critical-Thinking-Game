@@ -27,6 +27,10 @@ It also works as-is on GitHub Pages or any static host.
 
 Progress is saved in the browser (localStorage). The restart button clears it.
 
+Cards can be dragged onto the table or clicked. The case file is one continuous document with a sidebar: section list (follows your scroll), search (`/`), and favourites (click ☆ on any section or exhibit).
+
+Animations use GSAP 3.13 (`vendor/gsap.min.js`, bundled so the game works offline) and are skipped when reduced motion is on.
+
 Keys: `1`–`4` play a card, `W` the wild card, `←` `→` move between cards, `Backspace` takes a card back, `C` shows or hides the case file.
 
 ## Editing content (no code changes needed)

@@ -33,6 +33,8 @@
       ob: { idx: 0, picks: {} },
       videos: { watched: {} },
       caseTab: "brief",
+      caseScroll: 0,
+      favs: [],
       pane: "split",
       pre: { idx: 0, deals: {}, picks: {}, notes: {}, locked: false },
       post: { idx: 0, deals: {}, picks: {}, notes: {}, locked: false },
@@ -127,14 +129,50 @@
     } catch (e) {}
   }
 
-  /* fly an element from a previous screen rectangle to where it is now */
+  /* ---------- motion (GSAP) ----------
+     Only cards move. Durations are deliberately unhurried; everything is skipped under reduced motion. */
+  const G = window.gsap;
+  const anim = () => !!G && !reduce();
+  if (G) G.defaults({ ease: "power3.out", duration: 0.6 });
+
+  // A played card glides from where it was released (or clicked) into the slot.
   function flyFrom(el, from) {
-    if (!el || !from || reduce() || !el.animate) return;
+    if (!el || !from || !anim()) return;
+    const inner = $(".pc-inner", el) || el;
     const to = el.getBoundingClientRect();
-    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
-    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
-    const s = from.width / to.width || 1;
-    el.animate([{ transform: `translate(${dx}px,${dy}px) scale(${s}) rotate(-4deg)` }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
+    G.from(inner, {
+      x: from.left + from.width / 2 - (to.left + to.width / 2),
+      y: from.top + from.height / 2 - (to.top + to.height / 2),
+      scale: from.width / to.width || 1,
+      rotation: -8,
+      duration: 0.75,
+      ease: "power3.out",
+      clearProps: "transform",
+    });
+  }
+  // Deal the hand from the deck (top right), then turn each card face up.
+  function dealHand(root) {
+    const inners = $$(".hand .pc-inner", root);
+    if (!inners.length || !anim()) return;
+    // Fade the faces, not the 3D container: opacity on a preserve-3d element flattens it and shows mirrored text.
+    const faces = inners.map((el) => $$(".face", el));
+    const tl = G.timeline();
+    faces.forEach((f, i) => tl.from(f, { autoAlpha: 0, duration: 0.35, ease: "power1.out" }, i * 0.14));
+    tl.from(inners, { x: 320, y: -360, rotation: 24, duration: 0.8, ease: "power3.out", stagger: 0.14 }, 0)
+      .fromTo(inners, { rotationY: 180 }, { rotationY: 0, duration: 0.7, ease: "power2.inOut", stagger: 0.14, immediateRender: true }, 0.35)
+      .set(inners, { clearProps: "transform" })
+      .set(faces.flat(), { clearProps: "visibility,opacity" });
+    return tl;
+  }
+  function fanDeck() {
+    const cards = $$(".pl-card");
+    if (!cards.length || !anim()) return;
+    G.killTweensOf(cards);
+    G.to(cards, { rotation: (i) => (i - 2) * 12, y: -10, duration: 1.6, ease: "power2.inOut", stagger: 0.08, repeat: -1, yoyo: true, repeatDelay: 0.5 });
+  }
+  function dealQuestion(el) {
+    if (!el || !anim()) return;
+    G.from(el, { y: 28, autoAlpha: 0, scale: 0.98, duration: 0.7, ease: "power3.out", clearProps: "transform,visibility,opacity" });
   }
 
   /* ---------- modal ---------- */
@@ -144,6 +182,7 @@
     m.hidden = false;
     $$("[data-close]", m).forEach((b) => b.addEventListener("click", closeModal));
     if (bind) bind(m);
+    if (anim()) { G.from($(".modal-back", m), { autoAlpha: 0, duration: 0.35, ease: "power1.out" }); G.from($(".modal-card", m), { y: 24, autoAlpha: 0, scale: 0.98, duration: 0.5 }); }
     const f = $("button:not([data-close]), video, textarea", m) || $(".modal-card", m);
     if (f) f.focus();
   }
@@ -184,16 +223,16 @@
     return true;
   }
 
-  /* ---------- case pane ---------- */
-  function caseTabs(withSolution) {
-    const tabs = caseRender.sections.map((s) => ({ id: s.id, tab: s.tab }));
-    if (withSolution) tabs.unshift({ id: "solution", tab: "Solution", special: true });
-    return tabs;
+  /* ---------- case pane: sidebar (search, favourites, sections) + one continuous document ---------- */
+  function paneSections(withSolution) {
+    const list = caseRender.sections.map((s) => ({ id: s.id, tab: s.tab, title: s.title, html: s.html }));
+    if (withSolution) list.unshift({ id: "solution", tab: "Solution", title: D.debrief.title, html: solutionHtml(), special: true });
+    return list;
   }
   function solutionHtml() {
     const d = D.debrief;
-    const obs = d.observations.map((o, i) => `<li><span class="st-n">${String(i + 1).padStart(2, "0")}</span><div><b>${esc(o.title)}</b><p>${esc(o.text)}</p>${o.see ? `<button class="chip" data-goto="${esc(o.see)}">See ${esc((caseRender.sections.find((s) => s.id === o.see) || {}).tab || o.see)} tab</button>` : ""}</div></li>`).join("");
-    return `<article class="paper solution"><header class="paper-head"><span class="paper-card">Case solution</span><h2>${esc(d.title)}</h2></header>
+    const obs = d.observations.map((o, i) => `<li><span class="st-n">${String(i + 1).padStart(2, "0")}</span><div><b>${esc(o.title)}</b><p>${esc(o.text)}</p>${o.see ? `<button class="chip" data-goto="${esc(o.see)}">See ${esc((caseRender.sections.find((s) => s.id === o.see) || {}).tab || o.see)}</button>` : ""}</div></li>`).join("");
+    return `<article class="paper solution" data-section="solution"><header class="paper-head"><span class="paper-card">Case solution</span><h2>${esc(d.title)}</h2></header>
       ${d.status === "draft" ? `<p class="draft-flag">${esc(d.draftNotice)}</p>` : ""}
       <p class="cf-lead">${esc(d.summary)}</p>
       <h3 class="cf-h">What the evidence shows</h3><ol class="cf-steps">${obs}</ol>
@@ -201,42 +240,184 @@
       <aside class="cf-callout"><b>Problem statement</b><p>${esc(d.problemStatement)}</p></aside>
       <h3 class="cf-h">Information to request next</h3><ul class="cf-list">${d.furtherInformation.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></article>`;
   }
+  function favLabel(id, secs) {
+    if (id.startsWith("exhibit-")) {
+      const n = +id.slice(8);
+      const ex = caseRender.exhibits.find((e) => e.n === n);
+      return { title: `Exhibit ${n}`, sub: ex ? ex.title : "" };
+    }
+    const s = secs.find((x) => "sec-" + x.id === id);
+    return s ? { title: s.tab, sub: s.title } : null;
+  }
   function mountCasePane(host, opts = {}) {
-    const withSolution = !!opts.solution;
-    const tabs = caseTabs(withSolution);
-    if (!tabs.find((t) => t.id === st.caseTab)) st.caseTab = tabs[0].id;
+    const secs = paneSections(!!opts.solution);
+    st.favs = st.favs || [];
+    const docHtml = secs.map((s) => `<section class="cp-sec" id="sec-${esc(s.id)}" data-sec="${esc(s.id)}">${s.html}</section>`).join("");
+    host.classList.toggle("is-reading", !!opts.reading);
     host.innerHTML = `
       <div class="cp-rail" title="Open the case file (C)"><span>Case file</span></div>
-      <div class="cp-head">
-        <div class="cp-title"><span class="cp-eyebrow">Case file</span><b>${esc(D.case.company)}</b></div>
-        <div class="cp-actions">
-          ${opts.reading ? "" : `<button class="ghost sm" data-act="wide" title="Read full screen"><span class="i-expand"></span><span class="lbl">Full screen</span></button><button class="ghost sm" data-act="close" title="Hide the case file (C)"><span class="i-collapse"></span><span class="lbl">Hide</span></button>`}
+      <aside class="cp-side">
+        <div class="cp-brand"><span class="cp-eyebrow">Case file</span><b>${esc(D.case.company)}</b></div>
+        <label class="cp-search"><span class="i-search" aria-hidden="true"></span><input type="search" placeholder="Search  ( / )" aria-label="Search the case file" autocomplete="off"><span class="cp-count"></span></label>
+        <div class="cp-results" hidden></div>
+        <div class="cp-scroll">
+          <p class="cp-label">Favourites</p>
+          <ul class="cp-favs"></ul>
+          <p class="cp-label">Sections</p>
+          <ul class="cp-nav">${secs.map((s) => `<li><button class="cp-link ${s.special ? "special" : ""}" data-target="sec-${esc(s.id)}"><span>${esc(s.tab)}</span></button><ul class="cp-exh" data-for="${esc(s.id)}">${caseRender.exhibits.filter((e) => e.section === s.id).map((e) => `<li><button class="cp-sublink" data-target="exhibit-${e.n}"><b>${e.n}</b>${esc(e.title)}</button></li>`).join("")}</ul></li>`).join("")}</ul>
         </div>
-      </div>
-      <nav class="cp-tabs" role="tablist">${tabs.map((t) => `<button role="tab" class="cp-tab ${t.special ? "special" : ""}" data-tab="${t.id}">${esc(t.tab)}</button>`).join("")}</nav>
+        <div class="cp-foot">${opts.reading
+          ? `<p class="cp-hint">${esc(D.config.caseIntro.text)}</p><button class="btn primary block" id="toPre">${st.pre.locked ? "See the solution →" : "Deal the pre-simulation cards →"}</button>`
+          : `<button class="ghost sm" data-act="wide" title="Read full screen"><span class="i-expand"></span><span class="lbl">${st.pane === "wide" ? "Back to table" : "Expand"}</span></button><button class="ghost sm" data-act="close" title="Hide the case file (C)"><span class="i-collapse"></span><span class="lbl">Hide</span></button>`}</div>
+      </aside>
       <div class="cp-body" tabindex="0"></div>`;
     const body = $(".cp-body", host);
-    function show(id, keepScroll) {
-      const prev = st.caseTab;
-      if (prev) scrollMemo[prev] = body.scrollTop;
-      st.caseTab = id;
+    const input = $(".cp-search input", host);
+    const results = $(".cp-results", host);
+    const count = $(".cp-count", host);
+    let hits = [], cur = -1;
+
+    function offsetIn(el) { return el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop; }
+    function goto(target, flash = true) {
+      const id = target.startsWith("sec-") || target.startsWith("exhibit-") ? target : "sec-" + target;
+      const el = body.querySelector("#" + CSS.escape(id));
+      if (!el) return;
+      body.scrollTop = Math.max(0, offsetIn(el) - 14);
+      if (flash && id.startsWith("exhibit-")) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1400); }
+      spy();
+    }
+    function decorate() {
+      $$(".cp-sec", body).forEach((sec) => {
+        const head = $(".paper-head", sec);
+        if (head && !$(".fav", head)) head.insertAdjacentHTML("afterbegin", `<button class="fav" data-fav="${sec.id}" title="Add to favourites"></button>`);
+      });
+      $$(".exhibit[data-exhibit] > figcaption", body).forEach((fc) => {
+        const id = "exhibit-" + fc.parentElement.dataset.exhibit;
+        if (!$(".fav", fc)) fc.insertAdjacentHTML("beforeend", `<button class="fav sm" data-fav="${id}" title="Add to favourites"></button>`);
+      });
+      $$(".fav", body).forEach((b) => {
+        b.setAttribute("aria-pressed", st.favs.includes(b.dataset.fav));
+        b.onclick = () => toggleFav(b.dataset.fav);
+      });
+      $$("[data-goto]", body).forEach((b) => (b.onclick = () => goto(b.dataset.goto)));
+    }
+    function toggleFav(id) {
+      const i = st.favs.indexOf(id);
+      if (i >= 0) st.favs.splice(i, 1); else st.favs.push(id);
       save();
-      $$(".cp-tab", host).forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === id));
-      body.innerHTML = id === "solution" ? solutionHtml() : caseRender.sections.find((s) => s.id === id).html;
-      body.scrollTop = keepScroll ? scrollMemo[id] || 0 : 0;
-      $$("[data-goto]", body).forEach((b) => b.addEventListener("click", () => show(b.dataset.goto)));
-      const tabBtn = $(`.cp-tab[data-tab="${id}"]`, host);
-      if (tabBtn) {
-        const bar = tabBtn.parentElement;
-        if (tabBtn.offsetLeft < bar.scrollLeft) bar.scrollLeft = tabBtn.offsetLeft - 12;
-        else if (tabBtn.offsetLeft + tabBtn.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = tabBtn.offsetLeft + tabBtn.offsetWidth - bar.clientWidth + 12;
+      $$(`.fav[data-fav="${id}"]`, body).forEach((b) => b.setAttribute("aria-pressed", st.favs.includes(id)));
+      renderFavs();
+      toast(i >= 0 ? "Removed from favourites" : "Added to favourites");
+    }
+    function renderFavs() {
+      const ul = $(".cp-favs", host);
+      const items = st.favs.map((id) => [id, favLabel(id, secs)]).filter(([, l]) => l);
+      ul.innerHTML = items.length
+        ? items.map(([id, l]) => `<li><button class="cp-fav" data-target="${id}"><span class="star" aria-hidden="true">★</span><span><b>${esc(l.title)}</b>${l.sub ? `<em>${esc(l.sub)}</em>` : ""}</span></button><button class="cp-unfav" data-unfav="${id}" title="Remove">×</button></li>`).join("")
+        : `<li class="cp-empty">Click ☆ on a section or exhibit to pin it here.</li>`;
+      $$("[data-target]", ul).forEach((b) => (b.onclick = () => goto(b.dataset.target)));
+      $$("[data-unfav]", ul).forEach((b) => (b.onclick = () => toggleFav(b.dataset.unfav)));
+    }
+    let lastActive = null;
+    function spy() {
+      const y = body.scrollTop + 60;
+      let active = secs[0].id;
+      $$(".cp-sec", body).forEach((s) => { if (offsetIn(s) <= y) active = s.dataset.sec; });
+      st.caseScroll = body.scrollTop;
+      if (active === lastActive) return;
+      lastActive = active;
+      st.caseTab = active;
+      $$(".cp-link", host).forEach((b) => b.setAttribute("aria-current", b.dataset.target === "sec-" + active));
+      $$(".cp-exh", host).forEach((u) => u.classList.toggle("open", u.dataset.for === active));
+      const btn = $(`.cp-link[data-target="sec-${active}"]`, host);
+      const sc = $(".cp-scroll", host);
+      if (btn && sc) {
+        const r = btn.getBoundingClientRect(), p = sc.getBoundingClientRect();
+        if (r.top < p.top || r.bottom > p.bottom) sc.scrollTop += r.top - p.top - 40;
       }
     }
-    $$(".cp-tab", host).forEach((b) => b.addEventListener("click", () => show(b.dataset.tab, true)));
+    let raf = 0, saveT = 0;
+    body.addEventListener("scroll", () => {
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); });
+      clearTimeout(saveT); saveT = setTimeout(save, 400);
+    });
+
+    /* search: highlight every match in the document and list them in the sidebar */
+    function clearMarks() {
+      $$("mark.hit", body).forEach((m) => m.replaceWith(document.createTextNode(m.textContent)));
+      body.normalize();
+    }
+    function search(q) {
+      clearMarks();
+      hits = []; cur = -1;
+      q = q.trim();
+      if (q.length < 2) { results.hidden = true; results.innerHTML = ""; count.textContent = ""; host.classList.remove("searching"); return; }
+      const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+      const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => (n.parentElement.closest("svg, button, script") || !n.nodeValue.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((node) => {
+        const text = node.nodeValue;
+        re.lastIndex = 0;
+        if (!re.test(text)) return;
+        re.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let last = 0, m;
+        while ((m = re.exec(text))) {
+          frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          const mk = document.createElement("mark");
+          mk.className = "hit";
+          mk.textContent = m[0];
+          frag.appendChild(mk);
+          hits.push({ el: mk, ctx: text, at: m.index, len: m[0].length });
+          last = m.index + m[0].length;
+        }
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        node.replaceWith(frag);
+      });
+      host.classList.add("searching");
+      count.textContent = hits.length ? `${hits.length}` : "0";
+      results.hidden = false;
+      if (!hits.length) { results.innerHTML = `<p class="cp-empty">No matches for “${esc(q)}”.</p>`; return; }
+      results.innerHTML = hits.slice(0, 60).map((h, i) => {
+        const sec = h.el.closest(".cp-sec");
+        const s = secs.find((x) => x.id === sec.dataset.sec);
+        const a = Math.max(0, h.at - 38), b = Math.min(h.ctx.length, h.at + h.len + 50);
+        return `<button class="cp-hit" data-i="${i}"><b>${esc(s ? s.tab : "")}</b><span>${a > 0 ? "…" : ""}${esc(h.ctx.slice(a, h.at))}<mark>${esc(h.ctx.substr(h.at, h.len))}</mark>${esc(h.ctx.slice(h.at + h.len, b))}${b < h.ctx.length ? "…" : ""}</span></button>`;
+      }).join("") + (hits.length > 60 ? `<p class="cp-empty">Showing the first 60 of ${hits.length}. Press Enter to step through all of them.</p>` : "");
+      $$(".cp-hit", results).forEach((b) => (b.onclick = () => focusHit(+b.dataset.i)));
+    }
+    function focusHit(i) {
+      if (!hits.length) return;
+      cur = (i + hits.length) % hits.length;
+      hits.forEach((h, j) => h.el.classList.toggle("cur", j === cur));
+      const el = hits[cur].el;
+      body.scrollTop = Math.max(0, offsetIn(el) - body.clientHeight / 3);
+      $$(".cp-hit", results).forEach((b) => b.classList.toggle("cur", +b.dataset.i === cur));
+      count.textContent = `${cur + 1}/${hits.length}`;
+      spy();
+    }
+    let qT = 0;
+    input.addEventListener("input", () => { clearTimeout(qT); qT = setTimeout(() => search(input.value), 160); });
+    input.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+      if (e.key === "Enter") { e.preventDefault(); focusHit(cur + (e.shiftKey ? -1 : 1)); }
+      else if (e.key === "Escape") { input.value = ""; search(""); input.blur(); }
+    });
+
+    body.innerHTML = docHtml;
+    decorate();
+    renderFavs();
+    $$(".cp-link, .cp-sublink", host).forEach((b) => b.addEventListener("click", () => goto(b.dataset.target)));
     $$("[data-act]", host).forEach((b) => b.addEventListener("click", () => setPane(b.dataset.act === "wide" ? (st.pane === "wide" ? "split" : "wide") : "closed")));
     $(".cp-rail", host).addEventListener("click", () => setPane("split"));
-    show(st.caseTab, true);
-    host._show = show;
+    if (opts.startAt) goto(opts.startAt, false);
+    else body.scrollTop = st.caseScroll || 0;
+    spy();
+    host._show = (id) => goto(id);
+    host._search = () => { input.focus(); input.select(); };
   }
   function setPane(mode) {
     st.pane = mode;
@@ -244,8 +425,8 @@
     const layout = $(".play");
     if (layout) {
       layout.dataset.pane = mode;
-      const w = $('.cp-actions [data-act="wide"] .lbl');
-      if (w) w.textContent = mode === "wide" ? "Back to table" : "Full screen";
+      const w = $('.cp-foot [data-act="wide"] .lbl');
+      if (w) w.textContent = mode === "wide" ? "Back to table" : "Expand";
     }
     renderTopbar();
   }
@@ -253,6 +434,7 @@
   /* ---------- screens ---------- */
   function render() {
     keyHandler = null;
+    if (G && st.stage !== "intro") G.killTweensOf(".pl-card");
     closeModal();
     renderTopbar();
     const stage = $("#stage");
@@ -286,7 +468,7 @@
     </section>`;
   }
   function screenIntro(stage) {
-    if (!$(".intro", stage)) stage.innerHTML = preloaderMarkup();
+    if (!$(".intro", stage)) { stage.innerHTML = preloaderMarkup(); fanDeck(); }
     const c = D.config.preloader;
     $("#plBrand").textContent = D.config.brand;
     $("#plTitle").textContent = c.headline;
@@ -326,14 +508,87 @@
       <span class="pc-inner"><span class="face front"><span class="pc-corner">${esc(card.label)}</span>${card.wild ? `<span class="pc-kicker">Wild card</span>` : ""}<span class="pc-text">${esc(card.text)}</span><span class="pc-corner br">${esc(card.label)}</span></span></span>
     </button><span class="slot-hint">Click to take back</span></div>`;
   }
+  /* Cards can be clicked or dragged. Drag a hand card onto the table to play it;
+     drag the played card back down to the hand to take it back. */
   function bindHand(root, onPick) {
-    $$(".hand-card", root).forEach((b) => b.addEventListener("click", () => onPick(b.dataset.id, b.getBoundingClientRect())));
+    const mid = $(".tbl-mid", root), hand = $(".hand", root), slot = $(".slot", root);
+    const inside = (r, x, y, pad = 0) => x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+    function draggable(card, kind) {
+      let sx = 0, sy = 0, ghost = null, dragging = false, startRect = null, ox = 0, oy = 0;
+      card.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        sx = e.clientX; sy = e.clientY; dragging = false;
+        startRect = card.getBoundingClientRect();
+        ox = sx - startRect.left; oy = sy - startRect.top;
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener("pointermove", (e) => {
+        if (!startRect) return;
+        if (!dragging) {
+          if (Math.hypot(e.clientX - sx, e.clientY - sy) < 6) return;
+          dragging = true;
+          ghost = card.cloneNode(true);
+          ghost.classList.add("drag-ghost");
+          ghost.classList.remove("played");
+          Object.assign(ghost.style, { left: startRect.left + "px", top: startRect.top + "px", width: startRect.width + "px", height: startRect.height + "px" });
+          document.body.appendChild(ghost);
+          if (G) {
+            ghost._qx = G.quickTo(ghost, "x", { duration: 0.28, ease: "power3.out" });
+            ghost._qy = G.quickTo(ghost, "y", { duration: 0.28, ease: "power3.out" });
+            ghost._qr = G.quickTo(ghost, "rotation", { duration: 0.45, ease: "power2.out" });
+            G.to(ghost, { scale: 1.07, duration: 0.3 });
+          }
+          card.classList.add("drag-src");
+          root.classList.add(kind === "hand" ? "dragging-in" : "dragging-out");
+          sfx();
+        }
+        const x = e.clientX - ox, y = e.clientY - oy;
+        const tilt = Math.max(-10, Math.min(10, (e.clientX - sx) / 18));
+        if (ghost._qx) { ghost._qx(x - startRect.left); ghost._qy(y - startRect.top); ghost._qr(tilt); }
+        else ghost.style.transform = `translate(${x - startRect.left}px, ${y - startRect.top}px) rotate(${tilt}deg) scale(1.06)`;
+        const over = kind === "hand" ? inside(mid.getBoundingClientRect(), e.clientX, e.clientY) : inside(hand.getBoundingClientRect(), e.clientX, e.clientY, 20);
+        root.classList.toggle("drop-ok", over);
+      });
+      const end = (e) => {
+        if (!startRect) return;
+        const wasDragging = dragging;
+        startRect && card.hasPointerCapture && card.hasPointerCapture(e.pointerId) && card.releasePointerCapture(e.pointerId);
+        if (!wasDragging) { startRect = null; return; }
+        const ok = root.classList.contains("drop-ok") && e.type === "pointerup";
+        root.classList.remove("dragging-in", "dragging-out", "drop-ok");
+        card._suppressClick = true;
+        setTimeout(() => (card._suppressClick = false), 0);
+        const g = ghost; ghost = null;
+        const from = g.getBoundingClientRect();
+        if (ok) {
+          g.remove();
+          onPick(kind === "hand" ? card.dataset.id : null, from);
+        } else {
+          // spring back to where it came from
+          const done = () => { g.remove(); card.classList.remove("drag-src"); };
+          if (anim()) { G.killTweensOf(g); G.to(g, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.6, ease: "back.out(1.3)", onComplete: done }); }
+          else done();
+        }
+        startRect = null; dragging = false;
+      };
+      card.addEventListener("pointerup", end);
+      card.addEventListener("pointercancel", end);
+      card.addEventListener("click", (e) => {
+        if (card._suppressClick) { e.preventDefault(); return; }
+        if (kind === "hand") onPick(card.dataset.id, card.getBoundingClientRect());
+        else onPick(null);
+      });
+      card.addEventListener("dragstart", (e) => e.preventDefault());
+    }
+    $$(".hand-card", root).forEach((b) => draggable(b, "hand"));
     const sc = $(".slot-card", root);
-    if (sc) sc.addEventListener("click", () => onPick(null));
+    if (sc) draggable(sc, "slot");
+    void slot;
   }
 
+
   /* 1. Onboarding */
-  function screenOnboarding(stage) {
+  function screenOnboarding(stage, dealt = true) {
     const Q = D.onboarding.questions;
     const idx = Math.min(st.ob.idx, Q.length - 1);
     const q = Q[idx];
@@ -347,7 +602,7 @@
       </div>
       ${idx === 0 && !pick ? `<p class="tbl-intro">${esc(D.onboarding.intro)}</p>` : ""}
       <div class="tbl-mid">
-        <article class="qcard deal-in" aria-live="polite">
+        <article class="qcard" aria-live="polite">
           <span class="pc-corner">${idx + 1}</span>
           <p class="q-skill">${esc(q.skill)}</p>
           <h2 class="q-prompt">${esc(q.prompt)}</h2>
@@ -358,7 +613,7 @@
       <div class="hand" style="--n:${cards.length}">${handMarkup(cards, { picked: pick })}</div>
       <div class="tbl-foot">
         <button class="btn ghost-light" id="obBack" ${idx === 0 ? "disabled" : ""}>← Back</button>
-        <span class="foot-hint">Click a card to play it · keys 1–${cards.length}</span>
+        <span class="foot-hint">Drag a card onto the table, or click it · keys 1–${cards.length}</span>
         <button class="btn gold" id="obNext" ${pick ? "" : "disabled"}>${idx === Q.length - 1 ? "Finish profile" : "Next situation"} →</button>
       </div>
     </section>`;
@@ -367,12 +622,11 @@
       if (!id) delete st.ob.picks[q.id];
       save();
       sfx();
-      screenOnboarding(stage);
+      screenOnboarding(stage, false);
       if (id && from) flyFrom($(".slot-card", stage), from);
-      $(".qcard", stage).classList.remove("deal-in");
-      $$(".hand-card", stage).forEach((c) => c.classList.add("no-deal"));
     };
     bindHand(stage, pickCard);
+    if (dealt) { dealQuestion($(".qcard", stage)); dealHand(stage); }
     $$(".pip", stage).forEach((p) => p.addEventListener("click", () => { st.ob.idx = +p.dataset.i; save(); screenOnboarding(stage); }));
     $("#obBack").addEventListener("click", () => { st.ob.idx = idx - 1; save(); sfx("deal"); screenOnboarding(stage); });
     const next = () => {
@@ -419,6 +673,7 @@
       </div>
     </section>`;
     $$(".vcard", stage).forEach((b) => b.addEventListener("click", () => openVideo(+b.dataset.v)));
+    if (anim() && !stage._vdealt) G.from($$(".vcard", stage), { y: 60, rotation: (i) => (i - 2) * 3, autoAlpha: 0, duration: 0.8, stagger: 0.12, clearProps: "transform,visibility,opacity" });
     $("#vBack").addEventListener("click", () => go("onboarding"));
     $("#vNext").addEventListener("click", () => go("case"));
   }
@@ -442,12 +697,7 @@
 
   /* 3. Case reading */
   function screenCase(stage) {
-    const ci = D.config.caseIntro;
-    stage.innerHTML = `<section class="reading">
-      <div class="reading-intro"><div><p class="eyebrow">${esc(D.case.subtitle)}</p><h1>${esc(ci.title)}</h1><p>${esc(ci.text)}</p></div>
-        <button class="btn primary lg" id="toPre">${st.pre.locked ? "See the solution →" : "Deal the pre-simulation cards →"}</button></div>
-      <aside class="casepane reading-pane" id="casePane"></aside>
-    </section>`;
+    stage.innerHTML = `<section class="reading"><aside class="casepane reading-pane" id="casePane"></aside></section>`;
     mountCasePane($("#casePane", stage), { reading: true });
     $("#toPre").addEventListener("click", () => go(st.pre.locked ? "preResults" : "pre"));
   }
@@ -462,9 +712,7 @@
       <div class="felt table-area" id="tableArea"></div>
     </section>`;
     mountCasePane($("#casePane", stage));
-    const wl = $('.cp-actions [data-act="wide"] .lbl');
-    if (wl && st.pane === "wide") wl.textContent = "Back to table";
-    renderTableArea(round, true);
+        renderTableArea(round, true);
     keyHandler = (e) => {
       if (e.target.matches("textarea, input")) return;
       const R = st[round];
@@ -533,7 +781,7 @@
         <div class="pips small">${pips}</div>
       </div>
       <div class="tbl-mid">
-        <article class="qcard round ${dealt ? "deal-in" : ""} ${deck}">
+        <article class="qcard round ${deck}">
           <span class="pc-corner">Q${q.number}</span>
           <p class="q-skill">${esc(q.title)}</p>
           <div class="q-scroll"><div class="q-scenario">${window.CaseFile.renderBlocks(q.scenario)}</div>
@@ -549,8 +797,7 @@
         ${R.idx < Q.length - 1 ? `<button class="btn ${all ? "ghost-light" : "gold"}" id="rNext">Next card →</button>` : ""}
         <button class="btn gold ${canLock ? "" : "locked"}" id="rLock" ${canLock ? "" : "disabled"} title="${canLock ? "" : "Answer every card first"}">Lock in your hand</button>
       </div>`;
-    if (!dealt) $$(".hand-card", area).forEach((c) => c.classList.add("no-deal"));
-    else sfx("deal");
+    if (dealt) { sfx("deal"); dealQuestion($(".qcard", area)); dealHand(area); }
     bindHand(area, (id, from) => pick(round, q, id, from));
     $$(".pip", area).forEach((p) => p.addEventListener("click", () => { R.idx = +p.dataset.i; save(); renderTableArea(round, true); }));
     $$("[data-goto]", area).forEach((b) => b.addEventListener("click", () => { setPane("split"); $("#casePane")._show(b.dataset.goto); }));
@@ -580,7 +827,7 @@
       <div class="modal-actions"><button class="btn ghost" data-close>Keep reviewing</button><button class="btn primary" id="doLock">Lock in and reveal</button></div>`,
       (m) => $("#doLock", m).addEventListener("click", () => {
         st[round].locked = true;
-        if (round === "pre") st.caseTab = "solution";
+        if (round === "pre") { st.caseTab = "solution"; st.solutionSeen = false; }
         go(round === "pre" ? "preResults" : "postResults");
       }));
   }
@@ -622,11 +869,19 @@
         </div>
       </div>
     </section>`;
-    mountCasePane($("#casePane", stage), { solution: true });
+    mountCasePane($("#casePane", stage), { solution: true, startAt: st.caseTab === "solution" && !st.solutionSeen ? "solution" : null });
+    st.solutionSeen = true; save();
     // flip the cards over, one after another
     const rc = $$(".rcard", stage);
-    if (reduce()) rc.forEach((c) => c.classList.add("flipped"));
-    else rc.forEach((c, i) => setTimeout(() => { c.classList.add("flipped"); if (i % 3 === 0) sfx(); }, 250 + i * 90));
+    const rin = rc.map((c) => $(".pc-inner", c));
+    if (!anim()) rc.forEach((c) => c.classList.add("flipped"));
+    else {
+      G.set(rin, { rotationY: 180 });
+      rc.forEach((c) => c.classList.add("flipped"));
+      G.timeline({ delay: 0.4 })
+        .from(rc, { y: 30, duration: 0.6, stagger: 0.06, ease: "power2.out", clearProps: "transform" })
+        .to(rin, { rotationY: 0, duration: 0.8, ease: "power2.inOut", stagger: { each: 0.16, onStart() { if (this.targets()[0] && rin.indexOf(this.targets()[0]) % 3 === 0) sfx(); } } }, 0.3);
+    }
     rc.forEach((c) => c.addEventListener("click", () => resultDetail(round, Q[+c.dataset.i])));
     const tp = $("#toPost"); if (tp) tp.addEventListener("click", () => go("post"));
     const tr = $("#toPreRes"); if (tr) tr.addEventListener("click", () => go("preResults"));
@@ -686,6 +941,12 @@
         setPane(st.pane === "closed" ? "split" : "closed");
         return;
       }
+      if ((e.key === "/" || (e.key.toLowerCase() === "f" && e.shiftKey)) && !e.target.matches("textarea, input") && $("#casePane") && $("#casePane")._search) {
+        e.preventDefault();
+        if (st.pane === "closed") setPane("split");
+        $("#casePane")._search();
+        return;
+      }
       if (keyHandler) keyHandler(e);
     });
   }
@@ -695,6 +956,7 @@
     document.documentElement.classList.toggle("reduce-motion", !!st.prefs.reduce);
     const stage = $("#stage");
     stage.innerHTML = preloaderMarkup();
+    fanDeck();
     const files = { config: "data/config.json", onboarding: "data/onboarding.json", case: "data/case.json", pre: "data/pre-simulation.json", post: "data/post-simulation.json", debrief: "data/debrief.json" };
     const keys = Object.keys(files);
     let loaded = 0;
