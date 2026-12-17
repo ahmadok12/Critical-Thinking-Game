@@ -5,7 +5,7 @@
   const { esc, md } = window.CaseFile;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const KEY = "ctg-desktop-v1";
+  let KEY = "ctg-desktop-v1";
   const LETTERS = "ABCDEFGH";
 
   const STAGES = [
@@ -50,8 +50,12 @@
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    liveAfterSave();
   }
   function go(stage) {
+    // Participants in a live session only move when the presenter moves them.
+    if (isParticipant() && stage !== st.stage) { toast("Your presenter will move everyone on"); return; }
+    if (isPresenter() && /Results$/.test(stage)) st[stage.replace("Results", "")].locked = true;
     st.stage = stage;
     const i = STAGES.findIndex((s) => s.id === stage);
     if (i > st.reached) st.reached = i;
@@ -192,6 +196,7 @@
     if (v) v.pause();
     m.hidden = true;
     m.innerHTML = "";
+    if (liveVideo !== null) { liveVideo = null; liveSync(); }
   }
 
   /* ---------- top bar ---------- */
@@ -205,7 +210,7 @@
     const cur = STAGES.findIndex((s) => s.id === st.stage);
     $("#stepper").innerHTML = STAGES.map((s, i) => {
       const state = i === cur ? "current" : i <= st.reached ? "done" : "todo";
-      const can = i <= st.reached && i !== cur && canRevisit(s.id);
+      const can = !isParticipant() && i <= st.reached && i !== cur && (isPresenter() || canRevisit(s.id));
       return `<button class="step ${state}" data-stage="${s.id}" ${can ? "" : "disabled"} ${i === cur ? 'aria-current="step"' : ""}><span class="step-n">${i + 1}</span><span class="step-l">${s.label}</span></button>`;
     }).join("");
     $$("#stepper .step").forEach((b) => b.addEventListener("click", () => go(b.dataset.stage)));
@@ -597,6 +602,7 @@
       postResults: () => screenResults("post"),
     }[st.stage] || screenIntro)(stage);
     stage.scrollTop = 0;
+    if (isPresenter()) liveSync();
   }
 
   /* Preloader + title */
@@ -620,12 +626,15 @@
     $("#plTitle").textContent = c.headline;
     $("#plTag").textContent = c.tagline;
     $("#plBar").style.width = "100%";
+    const old = $("#liveIntro"); if (old) old.remove();
+    if (introLiveActions()) return;
     const saved = st.reached >= 0;
     $("#plActions").innerHTML = saved
       ? `<button class="btn gold lg" id="plGo">Continue where you left off</button><button class="btn ghost-light" id="plNew">Start again</button>`
       : `<button class="btn gold lg" id="plGo">Begin</button>`;
     $("#plGo").addEventListener("click", () => { sfx("deal"); go(saved ? STAGES[Math.max(0, Math.min(st.reached, STAGES.length - 1))].id : "onboarding"); });
     if (saved) $("#plNew").addEventListener("click", restart);
+    $("#plActions").insertAdjacentHTML("afterend", `<p class="live-links" id="liveIntro"><a href="?join=">Join a live training</a><span>·</span><a href="?present">Present a live training</a></p>`);
     $("#plGo").focus();
   }
 
@@ -778,7 +787,7 @@
       <div class="tbl-foot">
         <button class="btn ghost-light" id="obBack" ${idx === 0 ? "disabled" : ""}>← Back</button>
         <span class="foot-hint">Drag a card onto the table, or click it · keys 1–${cards.length}</span>
-        <button class="btn gold" id="obNext" ${pick ? "" : "disabled"}>${idx === Q.length - 1 ? "Finish profile" : "Next situation"} →</button>
+        <button class="btn gold" id="obNext" ${pick || isPresenter() ? "" : "disabled"}>${idx === Q.length - 1 ? "Finish profile" : "Next situation"} →</button>
       </div>
     </section>`;
     const pickCard = (id, from) => {
@@ -794,7 +803,8 @@
     $$(".pip", stage).forEach((p) => p.addEventListener("click", () => { st.ob.idx = +p.dataset.i; save(); screenOnboarding(stage); }));
     $("#obBack").addEventListener("click", () => { st.ob.idx = idx - 1; save(); sfx("deal"); screenOnboarding(stage); });
     const next = () => {
-      if (!st.ob.picks[q.id]) return;
+      if (!st.ob.picks[q.id] && !isPresenter()) return;
+      if (following()) return;
       sfx("deal");
       if (idx < Q.length - 1) { st.ob.idx = idx + 1; save(); screenOnboarding(stage); }
       else profileSummary();
@@ -845,6 +855,7 @@
     const V = D.config.videos.items;
     const v = V[i];
     const markWatched = () => { st.videos.watched[v.id] = true; save(); };
+    if (following() && LV.remote.video !== i) return; // in follow mode the presenter picks the video
     const player = v.src
       ? `<video controls autoplay playsinline ${v.poster ? `poster="${esc(v.poster)}"` : ""} src="${esc(v.src)}"></video>`
       : `<div class="video-ph"><span class="v-play big" aria-hidden="true"></span><b>Video ${i + 1} is coming soon</b><span>Add the file to <code>videos/</code> and set its <code>src</code> in <code>data/config.json</code>.</span></div>`;
@@ -857,6 +868,8 @@
         if (nx) nx.addEventListener("click", () => { markWatched(); render(); openVideo(i + 1); });
         if (dn) dn.addEventListener("click", () => { markWatched(); render(); });
       }, "wide");
+    liveVideo = i;
+    liveSync();
   }
 
   /* 3. Case reading */
@@ -891,6 +904,7 @@
     };
   }
   function move(round, d) {
+    if (following()) return;
     st[round].idx += d;
     save();
     sfx("deal");
@@ -938,7 +952,7 @@
       return `<button class="pip ${a ? "answered" : ""} ${i === R.idx ? "current" : ""} ${deck}" data-i="${i}" title="Card ${i + 1}: ${esc(x.title)}"></button>`;
     }).join("");
     const all = done === Q.length;
-    const canLock = round === "post" ? true : all;
+    const canLock = round === "post" || isPresenter() ? true : all;
     area.innerHTML = `
       <div class="tbl-head compact">
         <div><p class="eyebrow light">${esc(RD.title)} · ${round === "pre" ? "Round 1" : "Round 2"}</p><h1 class="tbl-title">Card ${R.idx + 1} of ${Q.length}</h1></div>
@@ -959,7 +973,7 @@
         <button class="btn ghost-light" id="rPrev" ${R.idx === 0 ? "disabled" : ""}>← Previous</button>
         <span class="foot-hint" title="Keys: 1–${cards.length} play a card, W plays the wild card, arrows move, C toggles the case file">${done} of ${Q.length} answered</span>
         ${R.idx < Q.length - 1 ? `<button class="btn ${all ? "ghost-light" : "gold"}" id="rNext">Next card →</button>` : ""}
-        <button class="btn gold ${canLock ? "" : "locked"}" id="rLock" ${canLock ? "" : "disabled"} title="${canLock ? "" : "Answer every card first"}">Lock in your hand</button>
+        ${R.locked ? `<button class="btn gold locked" id="rLock" disabled>Hand locked in ✓</button>` : `<button class="btn gold ${canLock ? "" : "locked"}" id="rLock" ${canLock ? "" : "disabled"} title="${canLock ? "" : "Answer every card first"}">${isPresenter() ? "Reveal answers" : "Lock in your hand"}</button>`}
       </div>`;
     if (dealt) { sfx("deal"); dealQuestion($(".qcard", area)); dealHand(area); }
     bindHand(area, (id, from) => pick(round, q, id, from));
@@ -968,7 +982,7 @@
     $("#rPrev").addEventListener("click", () => move(round, -1));
     const nx = $("#rNext", area);
     if (nx) nx.addEventListener("click", () => move(round, 1));
-    $("#rLock", area).addEventListener("click", () => confirmLock(round));
+    if (!R.locked) $("#rLock", area).addEventListener("click", () => confirmLock(round));
     const nb = $("#noteBox", area);
     if (nb) {
       nb.addEventListener("input", () => {
@@ -986,11 +1000,11 @@
   function confirmLock(round) {
     const Q = roundData(round).questions;
     const missing = Q.length - answeredCount(round);
-    openModal(`<h2>Lock in your hand?</h2>
-      <p>${missing ? `${missing} card${missing > 1 ? "s are" : " is"} still unanswered. ` : "All cards are played. "}Once you lock in, your answers can't be changed and the ${round === "pre" ? "solution" : "answer cards"} will be revealed.</p>
-      <div class="modal-actions"><button class="btn ghost" data-close>Keep reviewing</button><button class="btn primary" id="doLock">Lock in and reveal</button></div>`,
+    openModal(`${isPresenter() ? `<h2>Reveal the answers to everyone?</h2><p>All participants' hands are locked and everyone moves to the ${round === "pre" ? "solution" : "debrief"}.</p>` : `<h2>Lock in your hand?</h2><p>${missing ? `${missing} card${missing > 1 ? "s are" : " is"} still unanswered. ` : "All cards are played. "}Once you lock in, your answers can't be changed${isParticipant() ? "" : ` and the ${round === "pre" ? "solution" : "answer cards"} will be revealed`}.</p>`}
+      <div class="modal-actions"><button class="btn ghost" data-close>Keep reviewing</button><button class="btn primary" id="doLock">${isParticipant() ? "Lock in" : isPresenter() ? "Reveal to everyone" : "Lock in and reveal"}</button></div>`,
       (m) => $("#doLock", m).addEventListener("click", () => {
         st[round].locked = true;
+        if (isParticipant()) { save(); closeModal(); renderTableArea(round, false); toast("Hand locked in. Your presenter will reveal the answers."); return; }
         if (round === "pre") { st.caseTab = "solution"; st.solutionSeen = false; }
         go(round === "pre" ? "preResults" : "postResults");
       }));
@@ -1092,6 +1106,302 @@
       (m) => $("#doRestart", m).addEventListener("click", () => { closeModal(); doIt(); }));
   }
 
+  /* ---------- live training: presenter controls what participants see ----------
+     ?present  → presenter. Gets a room code; whatever the presenter opens (section, card, video)
+                 is pushed to every participant. A dock at the bottom drives the session.
+     ?join=CODE → participant. Follows the presenter; plays their own cards; can't move sections. */
+  let LV = null; // { role, room, id, name, joined, conn, peers, status, remote }
+  let liveVideo = null; // index of the video open on this screen
+  let lastSent = "";
+  const LIVE_STAGES = [{ id: "intro", label: "Title" }].concat(STAGES);
+  const DOCK_LABEL = { case: "Case", pre: "Pre-sim", post: "Post-sim" };
+  function isPresenter() { return !!LV && LV.role === "presenter"; }
+  function isParticipant() { return !!LV && LV.role === "participant"; }
+  function following() { return isParticipant() && !!LV.remote && !LV.remote.free; }
+  function joinUrl(code) { return location.origin + location.pathname + "?join=" + code; }
+
+  function liveSetup() {
+    const q = new URLSearchParams(location.search);
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("ctg-live") || "null"); } catch (e) {}
+    if (q.has("present")) {
+      const same = saved && saved.role === "presenter";
+      LV = { role: "presenter", room: same ? saved.room : window.Live.makeCode(), id: same ? saved.id : window.Live.makeId() };
+      KEY += "-presenter";
+    } else if (q.has("join")) {
+      const room = window.Live.cleanCode(q.get("join"));
+      const same = saved && saved.role === "participant" && saved.room === room;
+      LV = { role: "participant", room, id: same ? saved.id : window.Live.makeId(), name: same ? saved.name || "" : "", joined: !!(same && saved.name) };
+      if (room) KEY += "-live-" + room;
+    }
+    if (LV) { LV.peers = []; LV.status = "off"; document.body.classList.add("live-" + LV.role); }
+  }
+  function liveRemember() {
+    try { sessionStorage.setItem("ctg-live", JSON.stringify({ role: LV.role, room: LV.room, id: LV.id, name: LV.name || "" })); } catch (e) {}
+  }
+  function liveStart() {
+    if (!LV || LV.conn) return;
+    liveRemember();
+    LV.conn = window.Live.connect(D.config.live, LV.room, { id: LV.id }, {
+      onStatus(s, detail) {
+        LV.status = s; LV.statusDetail = detail || "";
+        if (s === "live") {
+          if (isPresenter()) liveSync(true);
+          else LV.conn.send({ t: "hello", id: LV.id });
+          liveTrack();
+        }
+        liveChrome();
+      },
+      onPeers(list) { LV.peers = list.filter((m) => m && m.id !== LV.id); liveChrome(); },
+      onMessage(m) {
+        if (!m || !LV) return;
+        if (isPresenter()) { if (m.t === "hello") liveSync(true); return; }
+        if (m.t === "state" && m.s) applyRemote(m.s);
+        else if (m.t === "end") liveEnded();
+      },
+    });
+    if (isPresenter()) setInterval(() => liveSync(true), 15000); // late joiners and dropped messages catch up
+  }
+  function liveState() {
+    return { stage: st.stage, ob: st.ob.idx, pre: st.pre.idx, post: st.post.idx, video: liveVideo, free: !!st.lf.free, hold: !!st.lf.hold };
+  }
+  function liveSync(force) {
+    if (!isPresenter() || !LV.conn) return;
+    const s = liveState();
+    const j = JSON.stringify(s);
+    if (j !== lastSent || force) { lastSent = j; LV.conn.send({ t: "state", s }); }
+    liveChrome();
+  }
+  function doneList(round) {
+    if (round === "ob") return D.onboarding.questions.map((q, i) => (st.ob.picks[q.id] ? i : -1)).filter((i) => i >= 0);
+    const R = st[round];
+    return roundData(round).questions.map((q, i) => ((isReflection(q) ? (R.notes[q.id] || "").trim() : R.picks[q.id]) ? i : -1)).filter((i) => i >= 0);
+  }
+  function liveTrack() {
+    if (!LV || !LV.conn) return;
+    if (isPresenter()) return LV.conn.track({ id: LV.id, role: "presenter" });
+    if (!LV.joined) return;
+    LV.conn.track({ id: LV.id, role: "participant", name: LV.name || "Guest", stage: st.stage,
+      obDone: doneList("ob"), preDone: doneList("pre"), postDone: doneList("post"), preLocked: !!st.pre.locked, postLocked: !!st.post.locked });
+  }
+  function liveAfterSave() {
+    if (!LV || !LV.conn) return;
+    if (isPresenter()) liveSync(); else liveTrack();
+  }
+
+  /* participant: apply what the presenter is showing */
+  function applyRemote(s) {
+    const first = !LV.remote;
+    const prev = LV.remote || {};
+    LV.remote = s;
+    document.body.classList.toggle("live-follow", !s.free);
+    if (!LV.joined) { liveChrome(); return; } // still on the name form
+    const stageChanged = st.stage !== s.stage;
+    let idxChanged = false;
+    if (!s.free || stageChanged) {
+      if (st.ob.idx !== s.ob) { st.ob.idx = s.ob; idxChanged = idxChanged || s.stage === "onboarding"; }
+      ["pre", "post"].forEach((k) => { if (st[k].idx !== s[k]) { st[k].idx = s[k]; idxChanged = idxChanged || s.stage === k; } });
+    }
+    if (stageChanged) {
+      // The presenter decides when answers are revealed: moving past a round locks it.
+      if (["preResults", "post", "postResults"].includes(s.stage) && !st.pre.locked) st.pre.locked = true;
+      if (s.stage === "postResults") st.post.locked = true;
+      if (s.stage === "preResults" && !st.solutionShown) { st.caseTab = "solution"; st.solutionSeen = false; st.solutionShown = true; }
+      st.stage = s.stage;
+      const i = STAGES.findIndex((x) => x.id === s.stage);
+      if (i > st.reached) st.reached = i;
+    }
+    save();
+    if (stageChanged || first) render();
+    else if (idxChanged) {
+      if (s.stage === "onboarding") screenOnboarding($("#stage"));
+      else if (s.stage === "pre" || s.stage === "post") renderTableArea(s.stage, true);
+    }
+    if (s.video === null || s.video === undefined) { if (liveVideo !== null && prev.video !== null && prev.video !== undefined) closeModal(); }
+    else if (liveVideo !== s.video && (s.video !== prev.video || stageChanged || first)) openVideo(s.video);
+    renderHold(s.hold);
+    liveChrome();
+  }
+  function renderHold(on) {
+    let el = $("#liveHold");
+    if (!on) { if (el) el.remove(); return; }
+    if (el) return;
+    el = document.createElement("div");
+    el.id = "liveHold";
+    el.className = "live-hold";
+    el.innerHTML = `<div class="lh-card"><span class="lh-dot" aria-hidden="true"></span><p class="eyebrow light">Live training</p><h2>Eyes on the presenter</h2><p>Your screen comes back when the presenter is ready.</p></div>`;
+    document.body.appendChild(el);
+  }
+  function liveEnded() {
+    LV.conn.close();
+    try { sessionStorage.removeItem("ctg-live"); } catch (e) {}
+    document.body.classList.remove("live-participant", "live-follow");
+    renderHold(false);
+    const pill = $("#livePill"); if (pill) pill.remove();
+    LV = null;
+    render();
+    openModal(`<h2>The live session has ended</h2><p>Thanks for taking part. Your answers stay on this computer, and you can keep exploring the case and your results on your own.</p><div class="modal-actions"><button class="btn primary" data-close>OK</button></div>`);
+  }
+
+  /* status pill (participant), dock (presenter), title-screen details (both) */
+  function liveChrome() {
+    if (!LV) return;
+    if (isParticipant()) {
+      let pill = $("#livePill");
+      if (!pill) { pill = document.createElement("span"); pill.id = "livePill"; pill.className = "live-pill"; $(".tools").prepend(pill); }
+      const txt = LV.status === "live" ? (LV.remote ? "Live · " + LV.room : "Waiting for presenter") : LV.status === "error" ? "Reconnecting…" : "Connecting…";
+      pill.className = "live-pill " + LV.status;
+      pill.textContent = txt;
+      pill.title = LV.remote && !LV.remote.free ? "Your presenter is leading this session" : "Your presenter has let you move between cards";
+    } else renderDock();
+    if (st.stage === "intro") introLive();
+  }
+  function introLive() {
+    const box = $("#liveIntro");
+    if (!box) return;
+    if (isPresenter()) {
+      const n = LV.peers.filter((p) => p.role === "participant").length;
+      box.innerHTML = `<div class="lj-row"><span>Join at</span><b class="lj-url">${esc(joinUrl(LV.room))}</b></div>
+        <div class="lj-row"><span>Room code</span><b class="lj-code">${esc(LV.room)}</b></div>
+        <p class="lj-count"><span class="ld-dot ${LV.status}"></span>${LV.status === "error" ? "Connection problem: " + esc(LV.statusDetail) : `${n} participant${n === 1 ? "" : "s"} joined`}</p>`;
+      return;
+    }
+    if (LV.joined) {
+      box.innerHTML = `<p class="lj-wait"><span class="ld-dot ${LV.status}"></span>${LV.status === "error" ? "Can't reach the session. Retrying…" : LV.remote ? `You're in, ${esc(LV.name)}. Waiting for the presenter to start.` : `You're in, ${esc(LV.name)}. Waiting for the presenter to open room ${esc(LV.room)}.`}</p>`;
+    }
+  }
+  function renderDock() {
+    let d = $("#liveDock");
+    if (!d) {
+      d = document.createElement("div");
+      d.id = "liveDock";
+      d.className = "live-dock";
+      $("#app").appendChild(d);
+      $("#app").classList.add("has-dock");
+      d.addEventListener("click", onDock);
+    }
+    const people = LV.peers.filter((p) => p.role === "participant");
+    const cur = st.stage;
+    const round = cur === "onboarding" ? "ob" : cur === "pre" || cur === "post" ? cur : null;
+    let mid = "";
+    if (round) {
+      const total = round === "ob" ? D.onboarding.questions.length : roundData(round).questions.length;
+      const idx = round === "ob" ? st.ob.idx : st[round].idx;
+      const n = people.filter((p) => (p[round + "Done"] || []).includes(idx)).length;
+      const locked = round === "ob" ? "" : `<span class="ld-stat" title="Participants who locked in their hand">🔒 ${people.filter((p) => p[round + "Locked"]).length}/${people.length}</span>`;
+      mid = `<div class="ld-q"><button class="ld-btn" data-q="-1" ${idx === 0 ? "disabled" : ""} title="Previous card for everyone">‹</button><span class="ld-pos"><b>${round === "ob" ? "Situation" : "Card"} ${idx + 1}</b> of ${total}</span><button class="ld-btn" data-q="1" ${idx >= total - 1 ? "disabled" : ""} title="Next card for everyone">›</button><span class="ld-stat" title="Participants who answered this card">✓ ${n}/${people.length}</span>${locked}</div>`;
+    } else if (cur === "videos") {
+      mid = `<div class="ld-q"><span class="ld-pos">Play for everyone</span>${D.config.videos.items.map((v, i) => `<button class="ld-btn ${liveVideo === i ? "on" : ""}" data-video="${i}" ${v.src ? "" : "disabled"} title="${esc(v.title)}${v.src ? "" : " (not added yet)"}">${i + 1}</button>`).join("")}</div>`;
+    }
+    d.innerHTML = `<div class="ld-room"><span class="ld-dot ${LV.status}" title="${LV.status === "live" ? "Connected" : esc(LV.statusDetail || LV.status)}"></span><span class="ld-live">Live</span>
+        <button class="ld-code" data-act="share" title="Show the join link">${esc(LV.room)}</button>
+        <button class="ld-people" data-act="people" title="See who joined">${people.length} joined</button></div>
+      <nav class="ld-stages" aria-label="Show participants">${LIVE_STAGES.map((x) => `<button class="ld-stage ${x.id === cur ? "on" : ""}" data-stage="${x.id}" title="Show everyone: ${x.label}">${DOCK_LABEL[x.id] || x.label}</button>`).join("")}</nav>
+      ${mid}
+      <div class="ld-tog">
+        <button class="ld-toggle" data-act="free" aria-pressed="${!!st.lf.free}" title="On: participants move between cards on their own. Off: they follow your card.">Free roam</button>
+        <button class="ld-toggle warn" data-act="hold" aria-pressed="${!!st.lf.hold}" title="Cover every participant's screen">Hold</button>
+        <button class="ld-btn end" data-act="end" title="End the live session">End</button>
+      </div>`;
+  }
+  function liveGo(id) {
+    if (id === st.stage) return;
+    if (id === "intro") { st.stage = "intro"; save(); render(); return; }
+    if (id === "preResults" && !st.pre.locked) { st.caseTab = "solution"; st.solutionSeen = false; }
+    go(id);
+  }
+  function onDock(e) {
+    const b = e.target.closest("button");
+    if (!b || b.disabled) return;
+    if (b.dataset.stage) return liveGo(b.dataset.stage);
+    if (b.dataset.q) {
+      const d = +b.dataset.q;
+      if (st.stage === "onboarding") { st.ob.idx += d; save(); sfx("deal"); screenOnboarding($("#stage")); }
+      else move(st.stage, d);
+      return;
+    }
+    if (b.dataset.video) { const i = +b.dataset.video; if (liveVideo === i) closeModal(); else openVideo(i); return; }
+    const act = b.dataset.act;
+    if (act === "free" || act === "hold") { st.lf[act] = !st.lf[act]; save(); return; }
+    if (act === "share") {
+      const url = joinUrl(LV.room);
+      openModal(`<span class="eyebrow">Live training</span><h2>Ask participants to open this link</h2>
+        <p class="share-url"><code>${esc(url)}</code></p><p class="muted">Or open the game, choose “Join a live training” and type the room code <b>${esc(LV.room)}</b>.</p>
+        ${window.Live.remoteReady(D.config.live) ? "" : `<p class="warn-note">No Supabase project is set in <code>data/config.json</code> yet, so this session only reaches other tabs of this browser on this computer. Fine for a rehearsal, not for a real training.</p>`}
+        <div class="modal-actions"><button class="btn ghost" id="newRoom">Start a new room</button><button class="btn ghost" data-close>Close</button><button class="btn primary" id="copyUrl">Copy link</button></div>`,
+        (m) => {
+          $("#copyUrl", m).addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText(url).then(() => toast("Join link copied"), () => toast("Copy failed. Select the link and copy it.")); });
+          $("#newRoom", m).addEventListener("click", () => { try { sessionStorage.removeItem("ctg-live"); } catch (er) {} location.reload(); });
+        });
+      return;
+    }
+    if (act === "people") {
+      const people = LV.peers.filter((p) => p.role === "participant").sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      const label = (id) => (LIVE_STAGES.find((x) => x.id === id) || {}).label || "–";
+      const rows = people.map((p) => `<tr><td>${esc(p.name || "Guest")}</td><td>${esc(label(p.stage))}</td><td>${(p.obDone || []).length}/${D.onboarding.questions.length}</td><td>${(p.preDone || []).length}/${D.pre.questions.length}${p.preLocked ? " ✓" : ""}</td><td>${(p.postDone || []).length}/${D.post.questions.length}${p.postLocked ? " ✓" : ""}</td></tr>`).join("");
+      openModal(`<span class="eyebrow">Room ${esc(LV.room)}</span><h2>${people.length} participant${people.length === 1 ? "" : "s"}</h2>
+        ${people.length ? `<table class="people"><thead><tr><th>Name</th><th>Seeing</th><th>Profile</th><th>Pre-sim</th><th>Post-sim</th></tr></thead><tbody>${rows}</tbody></table><p class="muted">✓ = hand locked in.</p>` : `<p class="muted">Nobody has joined yet.</p>`}
+        <div class="modal-actions"><button class="btn primary" data-close>Close</button></div>`, null, "wide");
+      return;
+    }
+    if (act === "end") {
+      openModal(`<h2>End the live session?</h2><p>Participants are released from your control and see a short thank-you. Their answers stay on their computers.</p>
+        <div class="modal-actions"><button class="btn ghost" data-close>Keep going</button><button class="btn primary" id="doEnd">End session</button></div>`,
+        (m) => $("#doEnd", m).addEventListener("click", () => {
+          LV.conn.send({ t: "end" });
+          try { sessionStorage.removeItem("ctg-live"); } catch (er) {}
+          setTimeout(() => { location.href = location.pathname; }, 600);
+        }));
+    }
+  }
+  /* title screen variants */
+  function introLiveActions() {
+    if (isPresenter()) {
+      $("#plTag").textContent = "Live training · you are presenting";
+      $("#plActions").innerHTML = `<button class="btn gold lg" id="plGo">${st.reached >= 0 ? "Resume the session" : "Start the session"}</button><button class="btn ghost-light" data-act="share" id="plShare">Join link</button>`;
+      $("#plGo").addEventListener("click", () => { sfx("deal"); liveGo(st.reached >= 0 ? STAGES[Math.max(0, Math.min(st.reached, STAGES.length - 1))].id : "onboarding"); });
+      $("#plShare").addEventListener("click", onDock);
+      $("#plActions").insertAdjacentHTML("afterend", `<div class="live-join" id="liveIntro"></div>`);
+      introLive();
+      return true;
+    }
+    if (isParticipant()) {
+      $("#plTag").textContent = "Live training";
+      if (!LV.joined) {
+        $("#plActions").innerHTML = `<form class="join-form" id="joinForm" autocomplete="off">
+          ${LV.room ? `<p class="jf-room">Room <b>${esc(LV.room)}</b></p>` : `<label><span>Room code</span><input id="jfCode" maxlength="8" required placeholder="e.g. K7Q2M"></label>`}
+          <label><span>Your name</span><input id="jfName" maxlength="40" required placeholder="So your presenter knows who's here"></label>
+          <button class="btn gold lg" type="submit">Join</button></form>`;
+        const f = $("#joinForm");
+        f.addEventListener("submit", (ev) => {
+          ev.preventDefault();
+          const name = $("#jfName").value.trim().slice(0, 40);
+          if (!name) return;
+          if (!LV.room) {
+            const code = window.Live.cleanCode($("#jfCode").value);
+            if (!code) return;
+            LV.room = code; LV.name = name;
+            liveRemember();
+            location.search = "?join=" + code;
+            return;
+          }
+          LV.name = name; LV.joined = true;
+          liveRemember();
+          if (LV.conn) { liveTrack(); if (LV.remote) applyRemote(LV.remote); }
+          else liveStart();
+          screenIntro($("#stage"));
+        });
+        $(LV.room ? "#jfName" : "#jfCode").focus();
+      } else {
+        $("#plActions").innerHTML = "";
+        $("#plActions").insertAdjacentHTML("afterend", `<div class="live-join" id="liveIntro"></div>`);
+        introLive();
+      }
+      return true;
+    }
+    return false;
+  }
+
   /* ---------- global wiring ---------- */
   function wire() {
     $("#btnCase").addEventListener("click", () => setPane(st.pane === "closed" ? "split" : "closed"));
@@ -1111,12 +1421,15 @@
         $("#casePane")._search();
         return;
       }
+      if (following() && ["ArrowLeft", "ArrowRight", "Enter"].includes(e.key)) return;
       if (keyHandler) keyHandler(e);
     });
   }
 
   async function boot() {
+    liveSetup();
     st = load() || fresh();
+    st.lf = st.lf || { free: false, hold: false };
     document.documentElement.classList.toggle("reduce-motion", !!st.prefs.reduce);
     const stage = $("#stage");
     stage.innerHTML = preloaderMarkup();
@@ -1146,8 +1459,10 @@
     const wait = Math.max(0, (D.config.preloader.minimumMs || 0) - (Date.now() - t0));
     setTimeout(() => {
       // Always show the title screen first, so returning players can continue or restart.
-      st.stage = "intro";
+      // A presenter who reloads mid-session stays where they were, so participants aren't pulled back.
+      if (!isPresenter() || st.reached < 0) st.stage = "intro";
       render();
+      if (isPresenter() || (isParticipant() && LV.joined)) liveStart();
     }, reduce() ? 0 : wait);
   }
   boot();

@@ -35,6 +35,31 @@ Animations use GSAP 3.13 (`vendor/gsap.min.js`, bundled so the game works offlin
 
 Keys: `1`–`4` play a card, `W` the wild card, `←` `→` move between cards, `Backspace` takes a card back, `C` shows or hides the case file.
 
+## Live training (presenter and participants)
+For a trainer-led session, the presenter controls what every participant sees and when.
+
+- **Presenter:** open `…/web/?present`. The title screen shows a room code and a join link. A dock at the bottom drives the session:
+  - **Section buttons** (Title, Profile, Briefing, Case, Pre-sim, Solution, Post-sim, Debrief) move everyone to that section.
+  - **‹ ›** move everyone to the previous or next card, with a live count of how many participants answered the current card (✓) and locked in their hand (🔒).
+  - On the Briefing, **1–5** play a video on every screen (click again to close it).
+  - **Free roam** lets participants move between cards of the current section on their own. Turn it off to pull everyone back to your card.
+  - **Hold** covers every participant's screen ("Eyes on the presenter").
+  - **Room code** shows the join link; **n joined** lists participants and their progress; **End** releases everyone.
+  - Opening **Solution** or **Debrief** locks every participant's hand and reveals the answers. Reloading the presenter page keeps the same room and section.
+- **Participants:** open the join link (`…/web/?join=CODE`), or choose *Join a live training* on the title screen and type the code, then enter a name.
+  They play their own cards, but can't change section, restart, or reveal answers themselves. Their answers stay in their own browser (one saved game per room).
+
+### Real-time connection
+Sync uses **Supabase Realtime** (broadcast messages for what the presenter shows, presence for who is connected and their progress). No database tables are used and nothing is stored on the server.
+Set the project URL and its public anon (publishable) key in `data/config.json`:
+```json
+"live": { "supabaseUrl": "https://xxxx.supabase.co", "supabaseKey": "your-anon-or-publishable-key" }
+```
+The key is the public client key and is meant to be in the page. The Supabase client is bundled in `vendor/supabase.min.js` (v2.120.1) and only loads in live mode.
+Free Supabase projects pause after a week without use: restore it in the Supabase dashboard before a training.
+
+Without a URL and key (or with `&transport=local` in the URL) the session runs over the browser's BroadcastChannel, which only reaches other tabs of the same browser on one computer. Use that to rehearse: open `?present` in one tab and the join link in two more.
+
 ## Editing content (no code changes needed)
 | File | What it holds |
 |---|---|

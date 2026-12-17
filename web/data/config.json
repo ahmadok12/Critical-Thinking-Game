@@ -29,5 +29,9 @@
     "title": "Your case file",
     "text": "Read the Abacus Motors case file before the questions. It stays open on the left during the game, so you can return to any tab at any time."
   },
-  "timerMinutes": 0
+  "timerMinutes": 0,
+  "live": {
+    "supabaseUrl": "",
+    "supabaseKey": ""
+  }
 }
